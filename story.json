@@ -1,0 +1,3247 @@
+{
+  "meta": {
+    "title": "Der kleine Glückshof",
+    "version": "2.1",
+    "target_age": 5,
+    "language": "de-DE",
+    "audio_base_dir": "assets/audio",
+    "audio_manifest": "assets/audio/audio_manifest.json",
+    "default_voice": "de-DE-SeraphinaMultilingualNeural",
+    "design_rules": {
+      "no_timers": true,
+      "no_energy_bar": true,
+      "no_wilting": true,
+      "no_fail_states": true,
+      "repeat_button_supported": true,
+      "icon_first_ui": true,
+      "interiors_enabled": true,
+      "unlimited_basic_seeds": true
+    }
+  },
+  "characters": {
+    "bibo": {
+      "name": "Bibo",
+      "species": "Igel-Gärtner",
+      "role": "Hauptbegleiter & bester Freund",
+      "visual": "Blaue Latzhose, kleiner Strohhut, rundliches freundliches Gesicht",
+      "has_voice": true,
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "rate": "+3%",
+      "pitch": "+2Hz"
+    },
+    "mila": {
+      "name": "Mila",
+      "species": "Kleines Huhn",
+      "role": "Erstes Hoftier & Eier-Lieferantin",
+      "visual": "Rundes cremefarbenes Gefieder, kleiner roter Kamm, fröhliche Augen",
+      "has_voice": true,
+      "voice": "de-DE-AmalaNeural",
+      "rate": "+4%",
+      "pitch": "+4Hz"
+    },
+    "lotta": {
+      "name": "Lotta",
+      "species": "Wolliges Schaf",
+      "role": "Blumen- & Web-Freundin",
+      "visual": "Flauschige weiße Wolle, bunte Blumen-Schleife am Ohr",
+      "has_voice": true,
+      "voice": "de-DE-KatjaNeural",
+      "rate": "+2%",
+      "pitch": "+2Hz"
+    },
+    "brumm": {
+      "name": "Brumm",
+      "species": "Gemütlicher Braunbär",
+      "role": "Handwerker & Holz-Meister",
+      "visual": "Braunes Fell, Stoff-Werkschürze, kleiner Holzbleistift hinterm Ohr, Hammer",
+      "has_voice": true,
+      "voice": "de-DE-ConradNeural",
+      "rate": "+0%",
+      "pitch": "-4Hz"
+    },
+    "pip": {
+      "name": "Pip",
+      "species": "Eichhörnchen-Bote",
+      "role": "Entdecker & Nachrichtenbringer",
+      "visual": "Buschiger Schwanz, kleine rote Kappe; zweite Sprite-Variante mit buntem Schal nach sq6",
+      "variants": [
+        "default",
+        "with_scarf"
+      ],
+      "has_voice": true,
+      "voice": "de-DE-KillianNeural",
+      "rate": "+5%",
+      "pitch": "+4Hz"
+    },
+    "zauberbaum": {
+      "name": "Alter Zauberbaum",
+      "species": "Herz des Hofes",
+      "role": "Magischer Baum in der Hofmitte",
+      "visual": "Großer Baum mit freundlichem Gesicht im Stamm; zwei Zustände: grau schlafend und bunt blühend",
+      "variants": [
+        "sleeping",
+        "blooming"
+      ],
+      "has_voice": true,
+      "voice": "de-DE-SeraphinaMultilingualNeural",
+      "rate": "-2%",
+      "pitch": "-3Hz"
+    },
+    "frida": {
+      "name": "Frida",
+      "species": "Dachs-Bäckerin",
+      "role": "Müllerin & Kuchen-Meisterin",
+      "visual": "Schwarz-weißes Dachsgesicht, weiße Kochmütze, geblümte Backschürze",
+      "has_voice": true,
+      "voice": "de-DE-KatjaNeural",
+      "rate": "+1%",
+      "pitch": "-3Hz"
+    },
+    "quaki": {
+      "name": "Quaki",
+      "species": "Teichfrosch",
+      "role": "Hüter des Waldteichs",
+      "visual": "Kleiner runder grüner Frosch mit Seerosenblatt als Hütchen",
+      "has_voice": true,
+      "voice": "de-DE-KillianNeural",
+      "rate": "+5%",
+      "pitch": "+6Hz"
+    },
+    "hoppel": {
+      "name": "Hoppel",
+      "species": "Weißes Kaninchen",
+      "role": "Geheimer Gartenfreund aus Nebenquest sq1",
+      "visual": "Weiches weißes Fell, lange Schlappohren, rosa Nase; nur Animationen und Stups-Geräusche",
+      "has_voice": false,
+      "voice": null,
+      "rate": "+0%",
+      "pitch": "+0Hz"
+    }
+  },
+  "items": {
+    "crops": [
+      {
+        "id": "carrot",
+        "name": "Karotte",
+        "growth_stages": 3
+      },
+      {
+        "id": "wheat",
+        "name": "Weizen",
+        "growth_stages": 3
+      },
+      {
+        "id": "strawberry",
+        "name": "Erdbeere",
+        "growth_stages": 3
+      },
+      {
+        "id": "sunflower",
+        "name": "Sonnenblume",
+        "growth_stages": 3
+      },
+      {
+        "id": "pumpkin",
+        "name": "Kürbis",
+        "growth_stages": 3
+      }
+    ],
+    "gatherables": [
+      {
+        "id": "wood",
+        "name": "Holz-Ast",
+        "respawn": true
+      },
+      {
+        "id": "pebble",
+        "name": "Flusskiesel",
+        "respawn": true
+      },
+      {
+        "id": "sparkle_pebble",
+        "name": "Glitzerkiesel",
+        "respawn": true
+      },
+      {
+        "id": "apple",
+        "name": "Apfel",
+        "respawn": true
+      },
+      {
+        "id": "wild_berry",
+        "name": "Waldbeere",
+        "respawn": true
+      },
+      {
+        "id": "meadow_flower",
+        "name": "Wiesenblume",
+        "respawn": true
+      },
+      {
+        "id": "mushroom",
+        "name": "Waldpilz",
+        "respawn": true
+      },
+      {
+        "id": "honey",
+        "name": "Honig",
+        "respawn": true
+      },
+      {
+        "id": "pond_water",
+        "name": "Teichwasser",
+        "respawn": true
+      }
+    ],
+    "animal_products": [
+      {
+        "id": "egg",
+        "name": "Ei",
+        "source": "mila",
+        "interior_spot": "heunest_mila"
+      },
+      {
+        "id": "wool",
+        "name": "Wolle",
+        "source": "lotta",
+        "interior_spot": "strohecke_lotta"
+      }
+    ],
+    "crafted": [
+      {
+        "id": "holzbrett",
+        "name": "Holzbrett",
+        "category": "material"
+      },
+      {
+        "id": "gartenweg",
+        "name": "Gartenweg",
+        "category": "deco"
+      },
+      {
+        "id": "zaun_set",
+        "name": "Zaun-Set",
+        "category": "build"
+      },
+      {
+        "id": "futterkrippe",
+        "name": "Futterkrippe",
+        "category": "build"
+      },
+      {
+        "id": "brueckenbalken_pack",
+        "name": "Brückenbalken-Pack",
+        "category": "build"
+      },
+      {
+        "id": "holzlaterne",
+        "name": "Holzlaterne",
+        "category": "deco"
+      },
+      {
+        "id": "gartenbank",
+        "name": "Gartenbank",
+        "category": "deco"
+      },
+      {
+        "id": "vogelhaus",
+        "name": "Vogelhaus",
+        "category": "side_quest"
+      },
+      {
+        "id": "vogelscheuche",
+        "name": "Vogelscheuche",
+        "category": "side_quest"
+      },
+      {
+        "id": "kleines_holzboot",
+        "name": "Kleines Holzboot",
+        "category": "side_quest"
+      },
+      {
+        "id": "mehl",
+        "name": "Mehl",
+        "category": "ingredient"
+      },
+      {
+        "id": "karotten_muffin",
+        "name": "Karotten-Muffin",
+        "category": "food"
+      },
+      {
+        "id": "beerenmarmelade",
+        "name": "Beerenmarmelade",
+        "category": "food"
+      },
+      {
+        "id": "fest_kuerbissuppe",
+        "name": "Fest-Kürbissuppe",
+        "category": "food"
+      },
+      {
+        "id": "honig_apfel_kuchen",
+        "name": "Honig-Apfel-Kuchen",
+        "category": "food"
+      },
+      {
+        "id": "pilzpfanne",
+        "name": "Pilzpfanne",
+        "category": "side_quest"
+      },
+      {
+        "id": "erdbeertoertchen",
+        "name": "Erdbeertörtchen",
+        "category": "side_quest"
+      },
+      {
+        "id": "blumenkranz",
+        "name": "Blumenkranz",
+        "category": "story"
+      },
+      {
+        "id": "gluecks_blueten_trank",
+        "name": "Glücks-Blüten-Trank",
+        "category": "story"
+      },
+      {
+        "id": "wimpelkette",
+        "name": "Wimpelkette",
+        "category": "deco"
+      },
+      {
+        "id": "bunter_schal",
+        "name": "Bunter Schal",
+        "category": "side_quest"
+      },
+      {
+        "id": "kuscheldecke",
+        "name": "Kuscheldecke",
+        "category": "side_quest"
+      }
+    ],
+    "tools_and_upgrades": [
+      {
+        "id": "watering_can",
+        "name": "Gießkanne",
+        "upgrade_id": "magic_watering_can",
+        "upgrade_name": "Glitzer-Gießkanne"
+      },
+      {
+        "id": "basket",
+        "name": "Erntekorb",
+        "upgrade_id": "big_picnic_basket",
+        "upgrade_name": "Großer Picknickkorb"
+      },
+      {
+        "id": "rake",
+        "name": "Harke",
+        "upgrade_id": "golden_rake",
+        "upgrade_name": "Gold-Harke"
+      }
+    ],
+    "deco_rewards": [
+      "kaninchen_schild",
+      "blaue_singvoegel",
+      "seerosen_laterne",
+      "mini_windmuehle",
+      "pilz_hocker",
+      "blumen_sonnenschirm",
+      "meisterbaecker_abzeichen"
+    ],
+    "bonus_items": [
+      {
+        "id": "sunflower_seed",
+        "name": "Sonnenblumen-Samen",
+        "category": "bonus"
+      }
+    ]
+  },
+  "locations": {
+    "hofmitte": {
+      "name": "Hofmitte",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": true,
+      "unlock_chapter": 1,
+      "description": "Zentraler Platz mit Wohnhaus (betretbar), großem Zauberbaum (schlafend/blühend), Brunnen, Dorf-Pinnwand und kleiner Werkzeugkiste.",
+      "landmarks": [
+        "wohnhaus",
+        "zauberbaum",
+        "brunnen",
+        "dorf_pinnwand",
+        "hof_werkzeugkiste"
+      ],
+      "doors": [
+        {
+          "id": "door_wohnhaus",
+          "landmark": "wohnhaus",
+          "target_location": "innen_wohnhaus",
+          "spawn_point": "tuer_hofmitte",
+          "label": "Ins Wohnhaus"
+        }
+      ],
+      "connections": [
+        "gemuesegarten",
+        "tierwiese",
+        "holzwerkstatt",
+        "kornfeld_apfelwiese",
+        "picknickwiese",
+        "innen_wohnhaus",
+        "innen_baumhaus"
+      ],
+      "intro_audio_id": "loc_hofmitte"
+    },
+    "innen_wohnhaus": {
+      "name": "Mein Wohnhaus",
+      "type": "interior",
+      "parent_location": "hofmitte",
+      "unlocked_at_start": true,
+      "unlock_chapter": 1,
+      "description": "Gemütliche Wohnstube mit weichem Bett (Speichern & Gute Nacht), rundem Teppich, kleinem Holztisch, Fenster mit Blick auf den Hof und freien Deko-Plätzen für Andenken und den Pilz-Hocker.",
+      "landmarks": [
+        "bett_speichern",
+        "teppich",
+        "stubentisch",
+        "andenken_wand",
+        "hocker_spot",
+        "tuer_hofmitte"
+      ],
+      "furniture": [
+        "bett_speichern",
+        "teppich",
+        "stubentisch",
+        "fenster_hofblick",
+        "kleiderhaken",
+        "regal_andenken"
+      ],
+      "interior_deco_slots": [
+        {
+          "id": "hocker_spot",
+          "accepted_items": [
+            "pilz_hocker"
+          ]
+        },
+        {
+          "id": "andenken_wand",
+          "accepted_items": [
+            "kaninchen_schild",
+            "meisterbaecker_abzeichen"
+          ]
+        },
+        {
+          "id": "tisch_deco_spot",
+          "accepted_items": [
+            "seerosen_laterne",
+            "mini_windmuehle",
+            "holzlaterne"
+          ]
+        },
+        {
+          "id": "fensterbank_spot",
+          "accepted_items": [
+            "meadow_flower",
+            "seerosen_laterne",
+            "sunflower"
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "id": "tuer_hofmitte",
+          "landmark": "tuer_hofmitte",
+          "target_location": "hofmitte",
+          "spawn_point": "door_wohnhaus",
+          "label": "Nach draußen"
+        }
+      ],
+      "connections": [
+        "hofmitte"
+      ],
+      "intro_audio_id": "loc_innen_wohnhaus"
+    },
+    "gemuesegarten": {
+      "name": "Gemüsegarten",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": true,
+      "unlock_chapter": 1,
+      "description": "Sonnige Anbaufläche mit 6-8 Beeten, Unkraut-/Ast-Spots, Wasserfass, Geräteschuppen, Gartenstufe, kleinem Apfelbaum am Rand (für sq1/sq2) und Kaninchenbusch.",
+      "landmarks": [
+        "beete_zone",
+        "wasserfass",
+        "geraeteschuppen",
+        "gartenstufe",
+        "rand_apfelbaum",
+        "hoppel_busch",
+        "garden_weeds",
+        "garden_path_spot"
+      ],
+      "doors": [],
+      "connections": [
+        "hofmitte",
+        "tierwiese",
+        "innen_gewaechshaus"
+      ],
+      "intro_audio_id": "loc_gemuesegarten"
+    },
+    "tierwiese": {
+      "name": "Tierwiese",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 2,
+      "description": "Grüne Weide mit kleinem Tierstall (betretbar), Schaf-Unterstand, Heuballen, reparierbarem Holzzaun und Futterkrippen-Spot.",
+      "landmarks": [
+        "huehnerstall",
+        "schaf_unterstand",
+        "heuballen",
+        "broken_fence",
+        "futterkrippe_spot",
+        "wiesenblumen_spot"
+      ],
+      "doors": [
+        {
+          "id": "door_tierstall",
+          "landmark": "huehnerstall",
+          "target_location": "innen_tierstall",
+          "spawn_point": "tuer_tierwiese",
+          "label": "In den Stall"
+        }
+      ],
+      "connections": [
+        "hofmitte",
+        "gemuesegarten",
+        "holzwerkstatt",
+        "innen_tierstall"
+      ],
+      "intro_audio_id": "loc_tierwiese"
+    },
+    "innen_tierstall": {
+      "name": "Gemütlicher Tierstall",
+      "type": "interior",
+      "parent_location": "tierwiese",
+      "unlocked_at_start": false,
+      "unlock_chapter": 2,
+      "description": "Warmer Holzstall mit weichem Heunest für Huhn Mila (Ei-Abholplatz), kuscheliger Strohecke für Schaf Lotta (Wolle-Abholplatz), kleinem Wassertrog und Stalllaterne.",
+      "landmarks": [
+        "heunest_mila",
+        "strohecke_lotta",
+        "stall_wassertrog",
+        "stall_laterne",
+        "tuer_tierwiese"
+      ],
+      "furniture": [
+        "heunest_mila",
+        "strohecke_lotta",
+        "stall_wassertrog",
+        "stall_laterne",
+        "holzbalken_deko"
+      ],
+      "interior_deco_slots": [
+        {
+          "id": "stall_wand_spot",
+          "accepted_items": [
+            "kaninchen_schild",
+            "blumenkranz"
+          ]
+        },
+        {
+          "id": "stroh_deco_spot",
+          "accepted_items": [
+            "kuscheldecke",
+            "holzlaterne"
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "id": "tuer_tierwiese",
+          "landmark": "tuer_tierwiese",
+          "target_location": "tierwiese",
+          "spawn_point": "door_tierstall",
+          "label": "Auf die Wiese"
+        }
+      ],
+      "connections": [
+        "tierwiese"
+      ],
+      "intro_audio_id": "loc_innen_tierstall"
+    },
+    "holzwerkstatt": {
+      "name": "Brumms Werkstatt",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 2,
+      "description": "Kleiner Werkstatthof vor Brumms Werkstatthütte (betretbar) mit Holzlager, Sägebock und Kiesel-Haufen.",
+      "landmarks": [
+        "werkstatthuette",
+        "holzlager",
+        "saegebock",
+        "kiesel_haufen",
+        "broken_bridge"
+      ],
+      "doors": [
+        {
+          "id": "door_werkstatt",
+          "landmark": "werkstatthuette",
+          "target_location": "innen_werkstatt",
+          "spawn_point": "tuer_holzwerkstatt",
+          "label": "In die Werkstatt"
+        }
+      ],
+      "connections": [
+        "hofmitte",
+        "tierwiese",
+        "waldteich",
+        "innen_werkstatt",
+        "glitzerhoehle"
+      ],
+      "intro_audio_id": "loc_holzwerkstatt"
+    },
+    "innen_werkstatt": {
+      "name": "Brumms Werkstatthütte",
+      "type": "interior",
+      "parent_location": "holzwerkstatt",
+      "unlocked_at_start": false,
+      "unlock_chapter": 2,
+      "description": "Trockene, gemütliche Holzhütte mit Brumms großer Werkbank, Werkzeugwand, Bauplan-Tafel, warmen Hängelaternen und Hobelspänen.",
+      "landmarks": [
+        "brumms_werkbank",
+        "werkzeugwand",
+        "bauplan_tafel",
+        "werkstatt_laternen",
+        "tuer_holzwerkstatt"
+      ],
+      "furniture": [
+        "brumms_werkbank",
+        "werkzeugwand",
+        "bauplan_tafel",
+        "werkstatt_laternen",
+        "regal_holzreste"
+      ],
+      "interior_deco_slots": [
+        {
+          "id": "werkstatt_wand_spot",
+          "accepted_items": [
+            "mini_windmuehle",
+            "holzlaterne"
+          ]
+        },
+        {
+          "id": "werkstatt_bank_spot",
+          "accepted_items": [
+            "pilz_hocker"
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "id": "tuer_holzwerkstatt",
+          "landmark": "tuer_holzwerkstatt",
+          "target_location": "holzwerkstatt",
+          "spawn_point": "door_werkstatt",
+          "label": "Nach draußen"
+        }
+      ],
+      "connections": [
+        "holzwerkstatt"
+      ],
+      "intro_audio_id": "loc_innen_werkstatt"
+    },
+    "kornfeld_apfelwiese": {
+      "name": "Kornfeld & Apfelwiese",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 3,
+      "description": "Goldenes Weizenfeld mit 2-3 schüttelbaren Apfelbäumen, Stellplatz für Vogelhaus und Vogelscheuche.",
+      "landmarks": [
+        "weizenfeld",
+        "apfelbaeume",
+        "vogelhaus_spot",
+        "vogelscheuche_spot"
+      ],
+      "doors": [],
+      "connections": [
+        "hofmitte",
+        "muehle_backkueche"
+      ],
+      "intro_audio_id": "loc_kornfeld_apfelwiese"
+    },
+    "muehle_backkueche": {
+      "name": "Fridas Mühle & Backküche",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 3,
+      "description": "Kleiner Vorplatz mit Windmühle (drehende Flügel) und dem Eingang zu Fridas gemütlicher Backstube.",
+      "landmarks": [
+        "fridas_muehle",
+        "backstube_haus",
+        "blumenkasten_muehle"
+      ],
+      "doors": [
+        {
+          "id": "door_backstube",
+          "landmark": "backstube_haus",
+          "target_location": "innen_backstube",
+          "spawn_point": "tuer_muehle",
+          "label": "In die Backstube"
+        }
+      ],
+      "connections": [
+        "kornfeld_apfelwiese",
+        "blumenhuegel",
+        "innen_backstube"
+      ],
+      "intro_audio_id": "loc_muehle_backkueche"
+    },
+    "innen_backstube": {
+      "name": "Fridas Backstube",
+      "type": "interior",
+      "parent_location": "muehle_backkueche",
+      "unlocked_at_start": false,
+      "unlock_chapter": 3,
+      "description": "Duftende Backstube mit warmem Stein-Backofen, blubberndem Kessel, Mehlsäcken, Vorratsregal, Backtisch und dem Ehrenplatz fürs Meisterbäcker-Abzeichen.",
+      "landmarks": [
+        "fridas_backkueche",
+        "steinofen",
+        "kessel",
+        "mehlsaecke",
+        "backtisch",
+        "abzeichen_spot",
+        "tuer_muehle"
+      ],
+      "furniture": [
+        "steinofen",
+        "kessel",
+        "mehlsaecke",
+        "vorratsregal",
+        "backtisch",
+        "kuchenhaube_deko"
+      ],
+      "interior_deco_slots": [
+        {
+          "id": "abzeichen_spot",
+          "accepted_items": [
+            "meisterbaecker_abzeichen"
+          ]
+        },
+        {
+          "id": "kuechenfenster_spot",
+          "accepted_items": [
+            "meadow_flower",
+            "sunflower",
+            "seerosen_laterne"
+          ]
+        },
+        {
+          "id": "tisch_kuchen_spot",
+          "accepted_items": [
+            "karotten_muffin",
+            "erdbeertoertchen",
+            "honig_apfel_kuchen"
+          ]
+        }
+      ],
+      "doors": [
+        {
+          "id": "tuer_muehle",
+          "landmark": "tuer_muehle",
+          "target_location": "muehle_backkueche",
+          "spawn_point": "door_backstube",
+          "label": "Zur Mühle"
+        }
+      ],
+      "connections": [
+        "muehle_backkueche"
+      ],
+      "intro_audio_id": "loc_innen_backstube"
+    },
+    "waldteich": {
+      "name": "Waldteich",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 3,
+      "description": "Bach mit Holzbrücke (kaputt/repariert), runder Seerosenteich, Wassersteg, Glitzerkiesel-Ufer und Boot-Stellplatz.",
+      "landmarks": [
+        "broken_bridge",
+        "teich_seerosen",
+        "wassersteg",
+        "glitzerkiesel_ufer",
+        "boot_spot"
+      ],
+      "doors": [],
+      "connections": [
+        "holzwerkstatt",
+        "beerenpfad",
+        "glitzersee"
+      ],
+      "intro_audio_id": "loc_waldteich"
+    },
+    "blumenhuegel": {
+      "name": "Blumenhügel",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 4,
+      "description": "Sonniger Hügel mit bunten Wiesenblumen, Bienenstock (Honig), Lottas Bastel- & Webtisch und Schmetterlingen.",
+      "landmarks": [
+        "bienenstock",
+        "lottas_basteltisch",
+        "wiesenblumen_zone"
+      ],
+      "doors": [],
+      "connections": [
+        "muehle_backkueche",
+        "beerenpfad"
+      ],
+      "intro_audio_id": "loc_blumenhuegel"
+    },
+    "beerenpfad": {
+      "name": "Beerenpfad",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 4,
+      "description": "Gemütlicher Waldweg mit Himbeer-/Brombeersträuchern, Lichtung für braune Waldpilze, roten Zier-Fliegenpilzen und Baumstamm.",
+      "landmarks": [
+        "berry_bushes",
+        "mushroom_spots",
+        "baumstamm"
+      ],
+      "doors": [],
+      "connections": [
+        "waldteich",
+        "blumenhuegel"
+      ],
+      "intro_audio_id": "loc_beerenpfad"
+    },
+    "picknickwiese": {
+      "name": "Picknickwiese",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 5,
+      "description": "Festplatz hinter dem Blütentor mit langer Festtafel, goldener Festglocke und Deko-Spots für Wimpel, Laterne, Bank und Sonnenschirm.",
+      "landmarks": [
+        "bluetentor",
+        "festtafel",
+        "party_bell",
+        "wimpel_spot",
+        "laterne_spot",
+        "bank_spot",
+        "schirm_spot"
+      ],
+      "doors": [],
+      "connections": [
+        "hofmitte"
+      ],
+      "intro_audio_id": "loc_picknickwiese"
+    },
+    "glitzersee": {
+      "name": "Glitzersee",
+      "type": "outdoor",
+      "parent_location": null,
+      "unlocked_at_start": false,
+      "unlock_chapter": 3,
+      "description": "Großer See mit rauschendem Wasserfall, rotem Kanu, Angelplatz und geheimer Blumen-Insel.",
+      "landmarks": [
+        "boot_steg",
+        "insel_steg",
+        "insel_truhe"
+      ],
+      "doors": [],
+      "connections": [
+        "waldteich"
+      ],
+      "intro_audio_id": "loc_glitzersee"
+    },
+    "glitzerhoehle": {
+      "name": "Glitzerhöhle",
+      "type": "interior",
+      "parent_location": "holzwerkstatt",
+      "unlocked_at_start": false,
+      "unlock_chapter": 2,
+      "description": "Gemütliche Fackel- und Kristallhöhle zum Steine-, Erz- und Kristallabbau.",
+      "landmarks": [
+        "cave_entrance"
+      ],
+      "doors": [],
+      "connections": [
+        "holzwerkstatt"
+      ],
+      "intro_audio_id": "loc_glitzerhoehle"
+    },
+    "innen_gewaechshaus": {
+      "name": "Gewächshaus",
+      "type": "interior",
+      "parent_location": "gemuesegarten",
+      "unlocked_at_start": true,
+      "unlock_chapter": 1,
+      "description": "Warmes Glas-Gewächshaus mit 12 beheizten Beeten, die sogar im tiefsten Winter blühen.",
+      "landmarks": [
+        "wasserfass_gh"
+      ],
+      "doors": [
+        {
+          "id": "tuer_gemuesegarten_gh",
+          "landmark": "gh_exit_mat",
+          "target_location": "gemuesegarten",
+          "spawn_point": "gg_greenhouse",
+          "label": "In den Garten"
+        }
+      ],
+      "connections": [
+        "gemuesegarten"
+      ],
+      "intro_audio_id": "loc_innen_gewaechshaus"
+    },
+    "innen_baumhaus": {
+      "name": "Baumhaus",
+      "type": "interior",
+      "parent_location": "hofmitte",
+      "unlocked_at_start": true,
+      "unlock_chapter": 1,
+      "description": "Gemütliches Baumhaus-Versteck mit Schatz-Fernglas, Sitzkissen und Sticker-Tafel.",
+      "landmarks": [
+        "baumhaus_fernglas",
+        "baumhaus_sticker_tafel"
+      ],
+      "doors": [
+        {
+          "id": "tuer_hofmitte_th",
+          "landmark": "th_exit_mat",
+          "target_location": "hofmitte",
+          "spawn_point": "hm_treehouse",
+          "label": "Zurück zum Hof"
+        }
+      ],
+      "connections": [
+        "hofmitte"
+      ],
+      "intro_audio_id": "loc_innen_baumhaus"
+    }
+  },
+  "crafting_stations": {
+    "brumms_werkbank": {
+      "name": "Brumms Werkbank",
+      "location": "innen_werkstatt",
+      "outdoor_hub": "holzwerkstatt",
+      "early_access_spot": "hof_werkzeugkiste",
+      "early_access_recipes": [
+        "holzbrett",
+        "gartenweg"
+      ],
+      "speaker": "brumm",
+      "recipes": [
+        {
+          "id": "holzbrett",
+          "name": "Holzbrett",
+          "output": {
+            "item": "holzbrett",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "wood",
+              "count": 2
+            }
+          ],
+          "category": "material",
+          "voice_text": "Für ein Holzbrett brauchst du zwei kleine Äste.",
+          "audio": "assets/audio/recipes/rec_holzbrett.mp3"
+        },
+        {
+          "id": "gartenweg",
+          "name": "Gartenweg",
+          "output": {
+            "item": "gartenweg",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "pebble",
+              "count": 2
+            }
+          ],
+          "category": "deco",
+          "voice_text": "Für einen Gartenweg brauchst du zwei Flusskiesel.",
+          "audio": "assets/audio/recipes/rec_gartenweg.mp3"
+        },
+        {
+          "id": "zaun_set",
+          "name": "Zaun-Set",
+          "output": {
+            "item": "zaun_set",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 2
+            }
+          ],
+          "category": "build",
+          "voice_text": "Für das Zaun-Set brauchst du zwei Holzbretter.",
+          "audio": "assets/audio/recipes/rec_zaun_set.mp3"
+        },
+        {
+          "id": "futterkrippe",
+          "name": "Futterkrippe",
+          "output": {
+            "item": "futterkrippe",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 2
+            },
+            {
+              "item": "wheat",
+              "count": 2
+            }
+          ],
+          "category": "build",
+          "voice_text": "Für die Futterkrippe brauchst du zwei Holzbretter und zwei Büschel Weizen.",
+          "audio": "assets/audio/recipes/rec_futterkrippe.mp3"
+        },
+        {
+          "id": "brueckenbalken_pack",
+          "name": "Brückenbalken-Pack",
+          "output": {
+            "item": "brueckenbalken_pack",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 3
+            },
+            {
+              "item": "pebble",
+              "count": 2
+            }
+          ],
+          "category": "build",
+          "voice_text": "Für das Brückenpaket brauchst du drei Holzbretter und zwei Flusskiesel.",
+          "audio": "assets/audio/recipes/rec_brueckenbalken_pack.mp3"
+        },
+        {
+          "id": "holzlaterne",
+          "name": "Holzlaterne",
+          "output": {
+            "item": "holzlaterne",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 2
+            },
+            {
+              "item": "sunflower",
+              "count": 1
+            }
+          ],
+          "category": "deco",
+          "voice_text": "Für eine Holzlaterne brauchst du zwei Holzbretter und eine Sonnenblume.",
+          "audio": "assets/audio/recipes/rec_holzlaterne.mp3"
+        },
+        {
+          "id": "gartenbank",
+          "name": "Gartenbank",
+          "output": {
+            "item": "gartenbank",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 3
+            },
+            {
+              "item": "wool",
+              "count": 1
+            }
+          ],
+          "category": "deco",
+          "voice_text": "Für die Gartenbank brauchst du drei Holzbretter und ein Wollknäuel.",
+          "audio": "assets/audio/recipes/rec_gartenbank.mp3"
+        },
+        {
+          "id": "vogelhaus",
+          "name": "Vogelhaus",
+          "output": {
+            "item": "vogelhaus",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 2
+            },
+            {
+              "item": "meadow_flower",
+              "count": 1
+            }
+          ],
+          "category": "side_quest",
+          "side_quest_id": "sq2",
+          "voice_text": "Für das Vogelhaus brauchst du zwei Holzbretter und eine bunte Blume.",
+          "audio": "assets/audio/recipes/rec_vogelhaus.mp3"
+        },
+        {
+          "id": "vogelscheuche",
+          "name": "Vogelscheuche",
+          "output": {
+            "item": "vogelscheuche",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 2
+            },
+            {
+              "item": "wheat",
+              "count": 1
+            },
+            {
+              "item": "wool",
+              "count": 1
+            }
+          ],
+          "category": "side_quest",
+          "side_quest_id": "sq4",
+          "voice_text": "Für die Vogelscheuche brauchst du zwei Holzbretter, Weizen und Wolle.",
+          "audio": "assets/audio/recipes/rec_vogelscheuche.mp3"
+        },
+        {
+          "id": "kleines_holzboot",
+          "name": "Kleines Holzboot",
+          "output": {
+            "item": "kleines_holzboot",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "holzbrett",
+              "count": 1
+            },
+            {
+              "item": "meadow_flower",
+              "count": 1
+            }
+          ],
+          "category": "side_quest",
+          "side_quest_id": "sq3",
+          "voice_text": "Für das kleine Boot brauchst du ein Holzbrett und eine Blume.",
+          "audio": "assets/audio/recipes/rec_kleines_holzboot.mp3"
+        }
+      ]
+    },
+    "fridas_muehle": {
+      "name": "Fridas Mühle",
+      "location": "muehle_backkueche",
+      "speaker": "frida",
+      "recipes": [
+        {
+          "id": "mehl",
+          "name": "Mehl",
+          "output": {
+            "item": "mehl",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "wheat",
+              "count": 2
+            }
+          ],
+          "category": "ingredient",
+          "voice_text": "Für einen Sack Mehl brauchst du zwei Büschel Weizen.",
+          "audio": "assets/audio/recipes/rec_mehl.mp3"
+        }
+      ]
+    },
+    "fridas_backkueche": {
+      "name": "Fridas Backküche & Kessel",
+      "location": "innen_backstube",
+      "outdoor_hub": "muehle_backkueche",
+      "speaker": "frida",
+      "recipes": [
+        {
+          "id": "karotten_muffin",
+          "name": "Karotten-Muffin",
+          "output": {
+            "item": "karotten_muffin",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "carrot",
+              "count": 1
+            },
+            {
+              "item": "mehl",
+              "count": 1
+            },
+            {
+              "item": "egg",
+              "count": 1
+            }
+          ],
+          "category": "food",
+          "voice_text": "Für den Karotten-Muffin brauchst du eine Karotte, Mehl und ein Ei.",
+          "audio": "assets/audio/recipes/rec_karotten_muffin.mp3"
+        },
+        {
+          "id": "beerenmarmelade",
+          "name": "Beerenmarmelade",
+          "output": {
+            "item": "beerenmarmelade",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "wild_berry",
+              "count": 2
+            },
+            {
+              "item": "honey",
+              "count": 1
+            }
+          ],
+          "category": "food",
+          "voice_text": "Für die Beerenmarmelade brauchst du zwei Waldbeeren und Honig.",
+          "audio": "assets/audio/recipes/rec_beerenmarmelade.mp3"
+        },
+        {
+          "id": "fest_kuerbissuppe",
+          "name": "Fest-Kürbissuppe",
+          "output": {
+            "item": "fest_kuerbissuppe",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "pumpkin",
+              "count": 1
+            },
+            {
+              "item": "carrot",
+              "count": 1
+            },
+            {
+              "item": "pond_water",
+              "count": 1
+            }
+          ],
+          "category": "food",
+          "voice_text": "Für die Kürbissuppe brauchst du einen Kürbis, eine Karotte und Teichwasser.",
+          "audio": "assets/audio/recipes/rec_fest_kuerbissuppe.mp3"
+        },
+        {
+          "id": "honig_apfel_kuchen",
+          "name": "Honig-Apfel-Kuchen",
+          "output": {
+            "item": "honig_apfel_kuchen",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "apple",
+              "count": 1
+            },
+            {
+              "item": "mehl",
+              "count": 1
+            },
+            {
+              "item": "honey",
+              "count": 1
+            },
+            {
+              "item": "egg",
+              "count": 1
+            }
+          ],
+          "category": "food",
+          "voice_text": "Für den großen Kuchen brauchst du einen Apfel, Mehl, Honig und ein Ei.",
+          "audio": "assets/audio/recipes/rec_honig_apfel_kuchen.mp3"
+        },
+        {
+          "id": "pilzpfanne",
+          "name": "Pilzpfanne",
+          "output": {
+            "item": "pilzpfanne",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "mushroom",
+              "count": 2
+            },
+            {
+              "item": "carrot",
+              "count": 1
+            }
+          ],
+          "category": "side_quest",
+          "side_quest_id": "sq5",
+          "voice_text": "Für Brumms Pilzpfanne brauchst du zwei Waldpilze und eine Karotte.",
+          "audio": "assets/audio/recipes/rec_pilzpfanne.mp3"
+        },
+        {
+          "id": "erdbeertoertchen",
+          "name": "Erdbeertörtchen",
+          "output": {
+            "item": "erdbeertoertchen",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "strawberry",
+              "count": 2
+            },
+            {
+              "item": "mehl",
+              "count": 1
+            }
+          ],
+          "category": "side_quest",
+          "side_quest_id": "sq8",
+          "voice_text": "Für die Erdbeertörtchen brauchst du zwei Erdbeeren und Mehl.",
+          "audio": "assets/audio/recipes/rec_erdbeertoertchen.mp3"
+        }
+      ]
+    },
+    "lottas_basteltisch": {
+      "name": "Lottas Bastel- & Webtisch",
+      "location": "blumenhuegel",
+      "speaker": "lotta",
+      "recipes": [
+        {
+          "id": "blumenkranz",
+          "name": "Blumenkranz",
+          "output": {
+            "item": "blumenkranz",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "meadow_flower",
+              "count": 3
+            }
+          ],
+          "category": "story",
+          "voice_text": "Für den Blumenkranz brauchst du drei bunte Wiesenblumen.",
+          "audio": "assets/audio/recipes/rec_blumenkranz.mp3"
+        },
+        {
+          "id": "gluecks_blueten_trank",
+          "name": "Glücks-Blüten-Trank",
+          "output": {
+            "item": "gluecks_blueten_trank",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "sunflower",
+              "count": 1
+            },
+            {
+              "item": "pond_water",
+              "count": 1
+            },
+            {
+              "item": "honey",
+              "count": 1
+            }
+          ],
+          "category": "story",
+          "voice_text": "Für den Glücks-Trank brauchst du eine Sonnenblume, Teichwasser und Honig.",
+          "audio": "assets/audio/recipes/rec_gluecks_blueten_trank.mp3"
+        },
+        {
+          "id": "wimpelkette",
+          "name": "Wimpelkette",
+          "output": {
+            "item": "wimpelkette",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "wool",
+              "count": 2
+            },
+            {
+              "item": "meadow_flower",
+              "count": 2
+            }
+          ],
+          "category": "deco",
+          "voice_text": "Für die Wimpelkette brauchst du zwei Wolle und zwei Wiesenblumen.",
+          "audio": "assets/audio/recipes/rec_wimpelkette.mp3"
+        },
+        {
+          "id": "bunter_schal",
+          "name": "Bunter Schal",
+          "output": {
+            "item": "bunter_schal",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "wool",
+              "count": 2
+            },
+            {
+              "item": "wild_berry",
+              "count": 1
+            }
+          ],
+          "category": "side_quest",
+          "side_quest_id": "sq6",
+          "voice_text": "Für Pips bunten Schal brauchst du zwei Wolle und eine Waldbeere.",
+          "audio": "assets/audio/recipes/rec_bunter_schal.mp3"
+        },
+        {
+          "id": "kuscheldecke",
+          "name": "Kuscheldecke",
+          "output": {
+            "item": "kuscheldecke",
+            "count": 1
+          },
+          "inputs": [
+            {
+              "item": "wool",
+              "count": 2
+            },
+            {
+              "item": "meadow_flower",
+              "count": 1
+            }
+          ],
+          "category": "side_quest",
+          "side_quest_id": "sq7",
+          "voice_text": "Für die Kuscheldecke brauchst du zwei Wolle und eine Wiesenblume.",
+          "audio": "assets/audio/recipes/rec_kuscheldecke.mp3"
+        }
+      ]
+    }
+  },
+  "chapters": [
+    {
+      "chapter_id": 1,
+      "title": "Guten Morgen, kleiner Hof!",
+      "summary": "Hof entdecken, aufräumen, erstes Holzbrett bauen, Karotten & Weizen anpflanzen und den ersten Gartenweg legen.",
+      "quests": [
+        {
+          "id": "c1_q1",
+          "trigger": "on_game_start",
+          "speaker": "bibo",
+          "location": "hofmitte",
+          "icon": "wave",
+          "highlight_target": "bibo",
+          "objective": {
+            "type": "talk",
+            "target": "bibo",
+            "count": 1
+          },
+          "text": "Hallo! Schön, dass du da bist! Ich bin Bibo. Unser kleiner Hof schläft noch ein bisschen – lass uns ihn zusammen aufwecken!",
+          "audio": "assets/audio/chapters/c1/c1_q1.mp3",
+          "hint_text": "Tipp mich hier beim großen Baum einfach an!",
+          "hint_audio": "assets/audio/chapters/c1/c1_q1_hint.mp3"
+        },
+        {
+          "id": "c1_q2",
+          "trigger": "on_quest_complete:c1_q1",
+          "speaker": "bibo",
+          "location": "gemuesegarten",
+          "icon": "weed",
+          "highlight_target": "garden_weeds",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "clear_weed",
+                "count": 4
+              },
+              {
+                "type": "collect",
+                "item": "wood",
+                "count": 2
+              }
+            ]
+          },
+          "text": "Im Gemüsegarten verstecken sich lustige Unkraut-Büschel und zwei kleine Äste. Räumen wir sie zusammen weg?",
+          "audio": "assets/audio/chapters/c1/c1_q2.mp3",
+          "hint_text": "Zupf die vier grünen Büschel weg und heb die zwei Äste auf.",
+          "hint_audio": "assets/audio/chapters/c1/c1_q2_hint.mp3"
+        },
+        {
+          "id": "c1_q3",
+          "trigger": "on_quest_complete:c1_q2",
+          "speaker": "bibo",
+          "location": "hofmitte",
+          "icon": "holzbrett",
+          "highlight_target": "hof_werkzeugkiste",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "craft",
+                "recipe": "holzbrett",
+                "count": 1
+              },
+              {
+                "type": "place",
+                "target": "gartenstufe",
+                "item": "holzbrett",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Super! Aus den zwei Ästen klopfen wir gleich ein kleines Holzbrett für unsere Gartenstufe!",
+          "audio": "assets/audio/chapters/c1/c1_q3.mp3",
+          "hint_text": "Öffne die kleine Werkzeugkiste und drück auf das Brett.",
+          "hint_audio": "assets/audio/chapters/c1/c1_q3_hint.mp3"
+        },
+        {
+          "id": "c1_q4",
+          "trigger": "on_quest_complete:c1_q3",
+          "speaker": "bibo",
+          "location": "gemuesegarten",
+          "icon": "seed_carrot",
+          "highlight_target": "beete_zone",
+          "objective": {
+            "type": "plant",
+            "item": "carrot",
+            "count": 3
+          },
+          "text": "Endlich Platz! Hier sind deine ersten Karotten-Samen. Steck drei Stück in die braune Erde!",
+          "audio": "assets/audio/chapters/c1/c1_q4.mp3",
+          "hint_text": "Wähl die Karotte aus und tipp auf drei freie Beete.",
+          "hint_audio": "assets/audio/chapters/c1/c1_q4_hint.mp3"
+        },
+        {
+          "id": "c1_q5",
+          "trigger": "on_quest_complete:c1_q4",
+          "speaker": "bibo",
+          "location": "gemuesegarten",
+          "icon": "watering_can",
+          "highlight_target": "wasserfass",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "fill_can",
+                "location": "gemuesegarten",
+                "count": 1
+              },
+              {
+                "type": "water",
+                "item": "carrot",
+                "count": 3
+              }
+            ]
+          },
+          "text": "Prima! Jetzt haben die Samen Durst. Füll die Gießkanne am Wasserfass und gieß alle drei!",
+          "audio": "assets/audio/chapters/c1/c1_q5.mp3",
+          "hint_text": "Erst ans Wasserfass tippen, dann die drei Beete nass machen.",
+          "hint_audio": "assets/audio/chapters/c1/c1_q5_hint.mp3"
+        },
+        {
+          "id": "c1_q6",
+          "trigger": "on_quest_complete:c1_q5",
+          "speaker": "bibo",
+          "location": "gemuesegarten",
+          "icon": "carrot",
+          "highlight_target": "beete_zone",
+          "objective": {
+            "type": "harvest",
+            "item": "carrot",
+            "count": 3
+          },
+          "text": "Hui, wie schnell sie gewachsen sind! Drei knackige Karotten sind fertig. Hol sie dir!",
+          "audio": "assets/audio/chapters/c1/c1_q6.mp3",
+          "hint_text": "Tipp einfach auf die fertigen orangen Karotten!",
+          "hint_audio": "assets/audio/chapters/c1/c1_q6_hint.mp3"
+        },
+        {
+          "id": "c1_q7",
+          "trigger": "on_quest_complete:c1_q6",
+          "speaker": "bibo",
+          "location": "gemuesegarten",
+          "icon": "wheat",
+          "highlight_target": "beete_zone",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "plant",
+                "item": "wheat",
+                "count": 2
+              },
+              {
+                "type": "water",
+                "item": "wheat",
+                "count": 2
+              }
+            ]
+          },
+          "text": "Wollen wir noch etwas Goldenes anbauen? Pflanz zwei Büschel Weizen dazu – daraus kann man später sogar backen!",
+          "audio": "assets/audio/chapters/c1/c1_q7.mp3",
+          "hint_text": "Such den gelben Weizen-Samen aus, säe ihn und gieß ihn.",
+          "hint_audio": "assets/audio/chapters/c1/c1_q7_hint.mp3"
+        },
+        {
+          "id": "c1_q8",
+          "trigger": "on_quest_complete:c1_q7",
+          "speaker": "bibo",
+          "location": "gemuesegarten",
+          "icon": "gartenweg",
+          "highlight_target": "hof_werkzeugkiste",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "collect",
+                "item": "pebble",
+                "count": 2
+              },
+              {
+                "type": "craft",
+                "recipe": "gartenweg",
+                "count": 1
+              },
+              {
+                "type": "place",
+                "target": "garden_path_spot",
+                "item": "gartenweg",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Schau, da liegen zwei glatte Steine! Lass uns daraus einen hübschen Gartenweg legen.",
+          "audio": "assets/audio/chapters/c1/c1_q8.mp3",
+          "hint_text": "Heb beide Steine auf und bau den ersten Gartenweg.",
+          "hint_audio": "assets/audio/chapters/c1/c1_q8_hint.mp3"
+        },
+        {
+          "id": "c1_q9",
+          "trigger": "on_quest_complete:c1_q8",
+          "speaker": "bibo",
+          "location": "hofmitte",
+          "icon": "butterfly",
+          "reward": {
+            "unlock_locations": [
+              "tierwiese",
+              "innen_tierstall",
+              "holzwerkstatt",
+              "innen_werkstatt"
+            ],
+            "unlock_side_quests": [
+              "sq1"
+            ],
+            "spawn": "butterflies"
+          },
+          "text": "Hurra, jetzt flattern schon die ersten Schmetterlinge! Und hörst du das Piepsen? Die Tierwiese ist aufgewacht!",
+          "audio": "assets/audio/chapters/c1/c1_q9.mp3"
+        }
+      ]
+    },
+    {
+      "chapter_id": 2,
+      "title": "Ein Zuhause für die Tiere",
+      "summary": "Huhn Mila und Schaf Lotta ziehen ein; du lernst Bär Brumm kennen und baust Zaun-Set und Futterkrippe.",
+      "quests": [
+        {
+          "id": "c2_q1",
+          "trigger": "on_chapter_start:2",
+          "speaker": "mila",
+          "location": "tierwiese",
+          "icon": "chicken",
+          "highlight_target": "mila",
+          "objective": {
+            "type": "talk",
+            "target": "mila",
+            "count": 1
+          },
+          "text": "Gack, gack! Hallo! Ich bin Mila. Riecht es hier etwa nach frischen Karotten?",
+          "audio": "assets/audio/chapters/c2/c2_q1.mp3",
+          "hint_text": "Komm rüber auf die grüne Tierwiese!",
+          "hint_audio": "assets/audio/chapters/c2/c2_q1_hint.mp3"
+        },
+        {
+          "id": "c2_q2",
+          "trigger": "on_quest_complete:c2_q1",
+          "speaker": "mila",
+          "location": "tierwiese",
+          "icon": "egg",
+          "highlight_target": "mila",
+          "objective": {
+            "type": "feed",
+            "target": "mila",
+            "item": "carrot",
+            "count": 1
+          },
+          "reward": {
+            "item": "egg",
+            "count": 1
+          },
+          "text": "Mmhh, danke schön! Ich ziehe gleich hier ein – schau mal, ich habe dir ein kleines Ei gelegt!",
+          "audio": "assets/audio/chapters/c2/c2_q2.mp3",
+          "hint_text": "Gib Mila eine deiner geernteten Karotten.",
+          "hint_audio": "assets/audio/chapters/c2/c2_q2_hint.mp3"
+        },
+        {
+          "id": "c2_q3",
+          "trigger": "on_quest_complete:c2_q2",
+          "speaker": "brumm",
+          "location": "holzwerkstatt",
+          "icon": "hammer",
+          "highlight_target": "brumm",
+          "objective": {
+            "type": "talk",
+            "target": "brumm",
+            "count": 1
+          },
+          "text": "Ho ho, hallo kleiner Baumeister! Ich bin Brumm. An meiner Werkbank basteln wir aus Ästen tolle Sachen für den Hof!",
+          "audio": "assets/audio/chapters/c2/c2_q3.mp3",
+          "hint_text": "Lauf nach rechts zu Brumms Holzwerkstatt.",
+          "hint_audio": "assets/audio/chapters/c2/c2_q3_hint.mp3"
+        },
+        {
+          "id": "c2_q4",
+          "trigger": "on_quest_complete:c2_q3",
+          "speaker": "brumm",
+          "location": "innen_werkstatt",
+          "icon": "zaun_set",
+          "highlight_target": "brumms_werkbank",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "collect",
+                "item": "wood",
+                "count": 4
+              },
+              {
+                "type": "craft",
+                "recipe": "holzbrett",
+                "count": 2
+              },
+              {
+                "type": "craft",
+                "recipe": "zaun_set",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Für Milas Wiese brauchen wir einen festen Zaun. Sammel vier Äste, säg zwei Bretter und bau ein Zaun-Set!",
+          "audio": "assets/audio/chapters/c2/c2_q4.mp3",
+          "hint_text": "Erst Äste sammeln, dann an meiner Werkbank Bretter und Zaun bauen.",
+          "hint_audio": "assets/audio/chapters/c2/c2_q4_hint.mp3"
+        },
+        {
+          "id": "c2_q5",
+          "trigger": "on_quest_complete:c2_q4",
+          "speaker": "bibo",
+          "location": "tierwiese",
+          "icon": "fence",
+          "highlight_target": "broken_fence",
+          "objective": {
+            "type": "repair",
+            "target": "broken_fence",
+            "item": "zaun_set",
+            "count": 2,
+            "uses_per_item": 2
+          },
+          "text": "Spitze! Jetzt setz das neue Zaun-Set an die beiden wackeligen Lücken auf der Wiese.",
+          "audio": "assets/audio/chapters/c2/c2_q5.mp3",
+          "hint_text": "Tipp auf die schiefen Zaunpfähle an der Tierwiese.",
+          "hint_audio": "assets/audio/chapters/c2/c2_q5_hint.mp3"
+        },
+        {
+          "id": "c2_q6",
+          "trigger": "on_quest_complete:c2_q5",
+          "speaker": "brumm",
+          "location": "innen_werkstatt",
+          "icon": "futterkrippe",
+          "highlight_target": "brumms_werkbank",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "craft",
+                "recipe": "futterkrippe",
+                "count": 1
+              },
+              {
+                "type": "place",
+                "target": "futterkrippe_spot",
+                "item": "futterkrippe",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Ich habe gehört, noch ein flauschiger Gast möchte herziehen! Bauen wir schnell eine gemütliche Futterkrippe.",
+          "audio": "assets/audio/chapters/c2/c2_q6.mp3",
+          "hint_text": "Ernte den Weizen im Garten, mach Bretter und bau die Krippe.",
+          "hint_audio": "assets/audio/chapters/c2/c2_q6_hint.mp3"
+        },
+        {
+          "id": "c2_q7",
+          "trigger": "on_quest_complete:c2_q6",
+          "speaker": "lotta",
+          "location": "tierwiese",
+          "icon": "sheep",
+          "highlight_target": "lotta",
+          "objective": {
+            "type": "talk",
+            "target": "lotta",
+            "count": 1
+          },
+          "text": "Mäh, hallo! Ich bin Lotta. Wie weich und schön ihr es hier habt! Ich träume von süßen roten Erdbeeren.",
+          "audio": "assets/audio/chapters/c2/c2_q7.mp3",
+          "hint_text": "Sprich mit der wolligen Lotta neben der neuen Futterkrippe.",
+          "hint_audio": "assets/audio/chapters/c2/c2_q7_hint.mp3"
+        },
+        {
+          "id": "c2_q8",
+          "trigger": "on_quest_complete:c2_q7",
+          "speaker": "bibo",
+          "location": "gemuesegarten",
+          "icon": "strawberry",
+          "highlight_target": "beete_zone",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "harvest",
+                "item": "strawberry",
+                "count": 3
+              },
+              {
+                "type": "feed",
+                "target": "lotta",
+                "item": "strawberry",
+                "count": 3
+              }
+            ]
+          },
+          "text": "Pflanz drei rote Erdbeeren im Garten, gieß sie gut und bring sie unserer neuen Freundin Lotta!",
+          "audio": "assets/audio/chapters/c2/c2_q8.mp3",
+          "hint_text": "Erdbeeren säen, gießen, ernten – und ab zu Lotta!",
+          "hint_audio": "assets/audio/chapters/c2/c2_q8_hint.mp3"
+        },
+        {
+          "id": "c2_q9",
+          "trigger": "on_quest_complete:c2_q8",
+          "speaker": "lotta",
+          "location": "tierwiese",
+          "icon": "wool",
+          "reward": {
+            "item": "wool",
+            "count": 2,
+            "unlock_locations": [
+              "kornfeld_apfelwiese",
+              "muehle_backkueche",
+              "innen_backstube"
+            ],
+            "unlock_side_quests": [
+              "sq2"
+            ]
+          },
+          "text": "So süß! Ich schenke dir zwei weiche Wollknäuel. Und schnupper mal – da oben riecht es schon nach warmem Kuchen!",
+          "audio": "assets/audio/chapters/c2/c2_q9.mp3"
+        }
+      ]
+    },
+    {
+      "chapter_id": 3,
+      "title": "Mehl, Äpfel und die kleine Brücke",
+      "summary": "Dachs-Bäckerin Frida zeigt dir Mühle und Backofen; danach baust du die Holzbrücke zum Waldteich und triffst Frosch Quaki.",
+      "quests": [
+        {
+          "id": "c3_q1",
+          "trigger": "on_chapter_start:3",
+          "speaker": "frida",
+          "location": "muehle_backkueche",
+          "icon": "mill",
+          "highlight_target": "frida",
+          "objective": {
+            "type": "talk",
+            "target": "frida",
+            "count": 1
+          },
+          "text": "Hallo Schatz! Ich bin Frida. In meiner Mühle wird aus Weizen feines Mehl – und im Ofen zaubern wir daraus Leckereien!",
+          "audio": "assets/audio/chapters/c3/c3_q1.mp3",
+          "hint_text": "Schau mal bei dem kleinen Windrad über dem Kornfeld vorbei.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q1_hint.mp3"
+        },
+        {
+          "id": "c3_q2",
+          "trigger": "on_quest_complete:c3_q1",
+          "speaker": "frida",
+          "location": "kornfeld_apfelwiese",
+          "icon": "apple",
+          "highlight_target": "apfelbaeume",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "harvest",
+                "item": "wheat",
+                "count": 4
+              },
+              {
+                "type": "collect",
+                "item": "apple",
+                "count": 2
+              }
+            ]
+          },
+          "text": "Auf dem Kornfeld wartet goldener Weizen auf dich! Ernte vier Büschel und schüttel auch zwei rote Äpfel vom Baum.",
+          "audio": "assets/audio/chapters/c3/c3_q2.mp3",
+          "hint_text": "Tipp auf den goldenen Weizen und dann an den Apfelbaum.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q2_hint.mp3"
+        },
+        {
+          "id": "c3_q3",
+          "trigger": "on_quest_complete:c3_q2",
+          "speaker": "frida",
+          "location": "muehle_backkueche",
+          "icon": "mehl",
+          "highlight_target": "fridas_muehle",
+          "objective": {
+            "type": "craft",
+            "recipe": "mehl",
+            "count": 2
+          },
+          "text": "Ab in die Mühle damit! Schau mal zu, wie sich die Flügel drehen und weiches Mehl herausrieselt.",
+          "audio": "assets/audio/chapters/c3/c3_q3.mp3",
+          "hint_text": "Leg den Weizen oben in Fridas Mühle.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q3_hint.mp3"
+        },
+        {
+          "id": "c3_q4",
+          "trigger": "on_quest_complete:c3_q3",
+          "speaker": "frida",
+          "location": "innen_backstube",
+          "icon": "karotten_muffin",
+          "highlight_target": "fridas_backkueche",
+          "objective": {
+            "type": "craft",
+            "recipe": "karotten_muffin",
+            "count": 1
+          },
+          "text": "Jetzt backen wir unseren allerersten Karotten-Muffin! Nimm eine Karotte, ein Mehl und ein Ei von Mila.",
+          "audio": "assets/audio/chapters/c3/c3_q4.mp3",
+          "hint_text": "Öffne den Backofen und tipp auf das Muffin-Bild.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q4_hint.mp3"
+        },
+        {
+          "id": "c3_q5",
+          "trigger": "on_quest_complete:c3_q4",
+          "speaker": "brumm",
+          "location": "holzwerkstatt",
+          "icon": "heart",
+          "highlight_target": "brumm",
+          "objective": {
+            "type": "give",
+            "target": "brumm",
+            "item": "karotten_muffin",
+            "count": 1
+          },
+          "text": "Mmmhh, duftet der herrlich! Jetzt hab ich richtig Bärenkraft, um die Brücke zum Waldteich zu bauen!",
+          "audio": "assets/audio/chapters/c3/c3_q5.mp3",
+          "hint_text": "Bring den warmen Muffin runter zu Brumm.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q5_hint.mp3"
+        },
+        {
+          "id": "c3_q6",
+          "trigger": "on_quest_complete:c3_q5",
+          "speaker": "brumm",
+          "location": "innen_werkstatt",
+          "icon": "brueckenbalken_pack",
+          "highlight_target": "brumms_werkbank",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "collect",
+                "item": "wood",
+                "count": 6
+              },
+              {
+                "type": "craft",
+                "recipe": "holzbrett",
+                "count": 3
+              },
+              {
+                "type": "collect",
+                "item": "pebble",
+                "count": 2
+              },
+              {
+                "type": "craft",
+                "recipe": "brueckenbalken_pack",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Hol uns drei Holzbretter und zwei glatte Flusskiesel – dann schnüren wir zusammen ein starkes Brückenpaket!",
+          "audio": "assets/audio/chapters/c3/c3_q6.mp3",
+          "hint_text": "Bau erst drei Holzbretter und dann an der Werkbank das Brückenpaket.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q6_hint.mp3"
+        },
+        {
+          "id": "c3_q7",
+          "trigger": "on_quest_complete:c3_q6",
+          "speaker": "brumm",
+          "location": "holzwerkstatt",
+          "icon": "bridge",
+          "highlight_target": "broken_bridge",
+          "objective": {
+            "type": "repair",
+            "target": "broken_bridge",
+            "item": "brueckenbalken_pack",
+            "count": 1
+          },
+          "reward": {
+            "unlock_locations": [
+              "waldteich"
+            ]
+          },
+          "text": "Auf geht’s! Klopf, klopf, klopf – die neue Holzbrücke liegt bombenfest!",
+          "audio": "assets/audio/chapters/c3/c3_q7.mp3",
+          "hint_text": "Tipp auf die kaputte Brücke beim glitzernden Bach.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q7_hint.mp3"
+        },
+        {
+          "id": "c3_q8",
+          "trigger": "on_quest_complete:c3_q7",
+          "speaker": "quaki",
+          "location": "waldteich",
+          "icon": "frog",
+          "highlight_target": "quaki",
+          "objective": {
+            "type": "talk",
+            "target": "quaki",
+            "count": 1
+          },
+          "text": "Quak, hallo! Ich bin Quaki! Endlich kommt mich mal wieder jemand auf meinen Seerosen besuchen!",
+          "audio": "assets/audio/chapters/c3/c3_q8.mp3",
+          "hint_text": "Lauf über die neue Brücke ans Teichufer.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q8_hint.mp3"
+        },
+        {
+          "id": "c3_q9",
+          "trigger": "on_quest_complete:c3_q8",
+          "speaker": "quaki",
+          "location": "waldteich",
+          "icon": "sparkle_pebble",
+          "highlight_target": "glitzerkiesel_ufer",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "collect",
+                "item": "pond_water",
+                "count": 1
+              },
+              {
+                "type": "collect",
+                "item": "sparkle_pebble",
+                "count": 2
+              }
+            ]
+          },
+          "reward": {
+            "upgrade": "magic_watering_can"
+          },
+          "text": "Unser Teichwasser ist besonders frisch! Bring mir zwei Glitzerkiesel, dann zaubert Brumm deine Gießkanne ganz glitzern!",
+          "audio": "assets/audio/chapters/c3/c3_q9.mp3",
+          "hint_text": "Hol Wasser am Steg und heb zwei funkelnde Steinchen auf.",
+          "hint_audio": "assets/audio/chapters/c3/c3_q9_hint.mp3"
+        },
+        {
+          "id": "c3_q10",
+          "trigger": "on_quest_complete:c3_q9",
+          "speaker": "bibo",
+          "location": "waldteich",
+          "icon": "sparkle",
+          "reward": {
+            "unlock_locations": [
+              "blumenhuegel",
+              "beerenpfad"
+            ],
+            "unlock_side_quests": [
+              "sq3",
+              "sq4"
+            ]
+          },
+          "text": "Deine neue Glitzer-Gießkanne ist traumhaft! Schau, die Wege zum Blumenhügel und zum Beerenpfad sind jetzt offen!",
+          "audio": "assets/audio/chapters/c3/c3_q10.mp3"
+        }
+      ]
+    },
+    {
+      "chapter_id": 4,
+      "title": "Der schlafende Zauberbaum",
+      "summary": "Mit Eichhörnchen Pip, Blumenkranz, Beerenmarmelade und Glücks-Blüten-Trank weckst du den großen Zauberbaum auf.",
+      "quests": [
+        {
+          "id": "c4_q1",
+          "trigger": "on_chapter_start:4",
+          "speaker": "pip",
+          "location": "blumenhuegel",
+          "icon": "squirrel",
+          "highlight_target": "pip",
+          "objective": {
+            "type": "talk",
+            "target": "pip",
+            "count": 1
+          },
+          "text": "Huiii, hallo! Ich bin Pip! Von den hohen Ästen aus habe ich gesehen: Unser alter Zauberbaum möchte bald aufwachen!",
+          "audio": "assets/audio/chapters/c4/c4_q1.mp3",
+          "hint_text": "Lauf hoch auf den bunten Blumenhügel.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q1_hint.mp3"
+        },
+        {
+          "id": "c4_q2",
+          "trigger": "on_quest_complete:c4_q1",
+          "speaker": "zauberbaum",
+          "location": "hofmitte",
+          "icon": "tree",
+          "highlight_target": "zauberbaum",
+          "objective": {
+            "type": "talk",
+            "target": "zauberbaum",
+            "count": 1
+          },
+          "text": "Gäähn… wie schön es hier nach Blumen und Kuchen duftet. Schenkt mir einen Kranz, ein Glas süße Marmelade und einen Schluck Blütentrank!",
+          "audio": "assets/audio/chapters/c4/c4_q2.mp3",
+          "hint_text": "Schau zurück zum großen grauen Baum in der Hofmitte.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q2_hint.mp3"
+        },
+        {
+          "id": "c4_q3",
+          "trigger": "on_quest_complete:c4_q2",
+          "speaker": "lotta",
+          "location": "blumenhuegel",
+          "icon": "blumenkranz",
+          "highlight_target": "lottas_basteltisch",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "collect",
+                "item": "meadow_flower",
+                "count": 3
+              },
+              {
+                "type": "craft",
+                "recipe": "blumenkranz",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Pflück drei bunte Wiesenblumen! An meinem Basteltisch binden wir daraus einen herrlichen Kranz.",
+          "audio": "assets/audio/chapters/c4/c4_q3.mp3",
+          "hint_text": "Erst drei Blumen sammeln, dann zu Lottas Basteltisch gehen.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q3_hint.mp3"
+        },
+        {
+          "id": "c4_q4",
+          "trigger": "on_quest_complete:c4_q3",
+          "speaker": "bibo",
+          "location": "hofmitte",
+          "icon": "blossom",
+          "highlight_target": "zauberbaum",
+          "objective": {
+            "type": "give",
+            "target": "zauberbaum",
+            "item": "blumenkranz",
+            "count": 1
+          },
+          "text": "Sieh nur – schon beim Blumenkranz streckt der große Baum seine erste bunte Knospe aus!",
+          "audio": "assets/audio/chapters/c4/c4_q4.mp3",
+          "hint_text": "Tipp mit dem Blumenkranz auf den großen Baum.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q4_hint.mp3"
+        },
+        {
+          "id": "c4_q5",
+          "trigger": "on_quest_complete:c4_q4",
+          "speaker": "pip",
+          "location": "beerenpfad",
+          "icon": "berry",
+          "highlight_target": "berry_bushes",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "collect",
+                "item": "wild_berry",
+                "count": 2
+              },
+              {
+                "type": "collect",
+                "item": "honey",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Auf dem Beerenpfad wachsen süße Waldbeeren! Und die lieben Bienen oben am Hügel schenken dir bestimmt einen Löffel Honig.",
+          "audio": "assets/audio/chapters/c4/c4_q5.mp3",
+          "hint_text": "Pflück zwei Beeren am Waldweg und hol Honig am Bienenstock.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q5_hint.mp3"
+        },
+        {
+          "id": "c4_q6",
+          "trigger": "on_quest_complete:c4_q5",
+          "speaker": "frida",
+          "location": "innen_backstube",
+          "icon": "beerenmarmelade",
+          "highlight_target": "kessel",
+          "objective": {
+            "type": "craft",
+            "recipe": "beerenmarmelade",
+            "count": 1
+          },
+          "text": "Rühr, rühr, rühr im Kessel! Mit Beeren und Honig kochen wir die leckerste Marmelade im ganzen Tal.",
+          "audio": "assets/audio/chapters/c4/c4_q6.mp3",
+          "hint_text": "Tipp an Fridas Kessel auf das Marmeladen-Glas.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q6_hint.mp3"
+        },
+        {
+          "id": "c4_q7",
+          "trigger": "on_quest_complete:c4_q6",
+          "speaker": "pip",
+          "location": "gemuesegarten",
+          "icon": "sunflower",
+          "highlight_target": "beete_zone",
+          "objective": {
+            "type": "harvest",
+            "item": "sunflower",
+            "count": 1
+          },
+          "text": "Für den Zaubertrank brauchen wir noch eine strahlende Sonnenblume. Mit deiner Glitzer-Gießkanne wächst sie extra hübsch!",
+          "audio": "assets/audio/chapters/c4/c4_q7.mp3",
+          "hint_text": "Säe eine Sonnenblume im Garten, gieß sie und ernte sie.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q7_hint.mp3"
+        },
+        {
+          "id": "c4_q8",
+          "trigger": "on_quest_complete:c4_q7",
+          "speaker": "lotta",
+          "location": "blumenhuegel",
+          "icon": "gluecks_blueten_trank",
+          "highlight_target": "lottas_basteltisch",
+          "objective": {
+            "type": "craft",
+            "recipe": "gluecks_blueten_trank",
+            "count": 1
+          },
+          "text": "Jetzt noch Sonnenblume, frisches Teichwasser und einen Tropfen Honig mischen – schau, wie golden der Trank leuchtet!",
+          "audio": "assets/audio/chapters/c4/c4_q8.mp3",
+          "hint_text": "Misch den goldenen Trank an Lottas Basteltisch.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q8_hint.mp3"
+        },
+        {
+          "id": "c4_q9",
+          "trigger": "on_quest_complete:c4_q8",
+          "speaker": "bibo",
+          "location": "hofmitte",
+          "icon": "watering_can",
+          "highlight_target": "zauberbaum",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "give",
+                "target": "zauberbaum",
+                "item": "beerenmarmelade",
+                "count": 1
+              },
+              {
+                "type": "give",
+                "target": "zauberbaum",
+                "item": "gluecks_blueten_trank",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Stell das Marmeladen-Glas lieb an den Stamm und gieß seine Wurzeln ganz sacht mit dem Glücks-Trank!",
+          "audio": "assets/audio/chapters/c4/c4_q9.mp3",
+          "hint_text": "Tipp erst mit der Marmelade, dann mit dem Trank auf den Baum.",
+          "hint_audio": "assets/audio/chapters/c4/c4_q9_hint.mp3"
+        },
+        {
+          "id": "c4_q10",
+          "trigger": "on_quest_complete:c4_q9",
+          "speaker": "zauberbaum",
+          "location": "hofmitte",
+          "icon": "blossom",
+          "reward": {
+            "transform": "zauberbaum_blooms",
+            "unlock_locations": [
+              "picknickwiese"
+            ],
+            "unlock_side_quests": [
+              "sq5",
+              "sq6",
+              "sq7",
+              "sq8"
+            ]
+          },
+          "text": "Wunderbar! Alle meine Blüten tanzen im Wind! Hinter mir liegt die Picknickwiese – lasst uns das größte Glückshof-Fest feiern!",
+          "audio": "assets/audio/chapters/c4/c4_q10.mp3"
+        }
+      ]
+    },
+    {
+      "chapter_id": 5,
+      "title": "Das große Glückshof-Fest",
+      "summary": "Du schmückst die Picknickwiese mit Wimpelkette, Holzlaterne und Gartenbank, kochst das Festmahl und läutest die goldene Glocke.",
+      "quests": [
+        {
+          "id": "c5_q1",
+          "trigger": "on_chapter_start:5",
+          "speaker": "bibo",
+          "location": "picknickwiese",
+          "icon": "garland",
+          "highlight_target": "festtafel",
+          "objective": {
+            "type": "visit",
+            "location": "picknickwiese",
+            "count": 1
+          },
+          "text": "Endlich auf der Picknickwiese! Alle unsere Freunde haben eine tolle Idee, damit unser Fest richtig kuschelig wird.",
+          "audio": "assets/audio/chapters/c5/c5_q1.mp3",
+          "hint_text": "Komm durch das bunte Blütentor auf die Picknickwiese!",
+          "hint_audio": "assets/audio/chapters/c5/c5_q1_hint.mp3"
+        },
+        {
+          "id": "c5_q2",
+          "trigger": "on_quest_complete:c5_q1",
+          "speaker": "lotta",
+          "location": "blumenhuegel",
+          "icon": "wimpelkette",
+          "highlight_target": "wimpel_spot",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "craft",
+                "recipe": "wimpelkette",
+                "count": 1
+              },
+              {
+                "type": "place",
+                "target": "wimpel_spot",
+                "item": "wimpelkette",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Ohne bunte Wimpel ist es kein richtiges Fest! Lass uns schnell eine fröhliche Wimpelkette knüpfen.",
+          "audio": "assets/audio/chapters/c5/c5_q2.mp3",
+          "hint_text": "Sammel Wolle und Blumen und bastel an Lottas Tisch die Wimpelkette.",
+          "hint_audio": "assets/audio/chapters/c5/c5_q2_hint.mp3"
+        },
+        {
+          "id": "c5_q3",
+          "trigger": "on_quest_complete:c5_q2",
+          "speaker": "brumm",
+          "location": "innen_werkstatt",
+          "icon": "holzlaterne",
+          "highlight_target": "laterne_spot",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "craft",
+                "recipe": "holzlaterne",
+                "count": 1
+              },
+              {
+                "type": "place",
+                "target": "laterne_spot",
+                "item": "holzlaterne",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Damit es abends warm und golden leuchtet, bauen wir eine schicke Holzlaterne für die Festwiese!",
+          "audio": "assets/audio/chapters/c5/c5_q3.mp3",
+          "hint_text": "Säg zwei Bretter und bau mit einer Sonnenblume die Laterne.",
+          "hint_audio": "assets/audio/chapters/c5/c5_q3_hint.mp3"
+        },
+        {
+          "id": "c5_q4",
+          "trigger": "on_quest_complete:c5_q3",
+          "speaker": "brumm",
+          "location": "innen_werkstatt",
+          "icon": "gartenbank",
+          "highlight_target": "bank_spot",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "craft",
+                "recipe": "gartenbank",
+                "count": 1
+              },
+              {
+                "type": "place",
+                "target": "bank_spot",
+                "item": "gartenbank",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Und noch eine weiche Gartenbank, damit sich alle beim Geschichten-Erzählen hinsetzen können!",
+          "audio": "assets/audio/chapters/c5/c5_q4.mp3",
+          "hint_text": "Bau an der Werkbank die Gartenbank und stell sie auf die Wiese.",
+          "hint_audio": "assets/audio/chapters/c5/c5_q4_hint.mp3"
+        },
+        {
+          "id": "c5_q5",
+          "trigger": "on_quest_complete:c5_q4",
+          "speaker": "frida",
+          "location": "gemuesegarten",
+          "icon": "pumpkin",
+          "highlight_target": "beete_zone",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "harvest",
+                "item": "pumpkin",
+                "count": 1
+              },
+              {
+                "type": "harvest",
+                "item": "carrot",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Jetzt zum Festessen! Ich brauche einen richtig runden, lustigen Kürbis und eine frische Karotte aus deinem Garten.",
+          "audio": "assets/audio/chapters/c5/c5_q5.mp3",
+          "hint_text": "Pflanz einen Kürbis im Garten, gieß ihn und hol beide Gemüse ab.",
+          "hint_audio": "assets/audio/chapters/c5/c5_q5_hint.mp3"
+        },
+        {
+          "id": "c5_q6",
+          "trigger": "on_quest_complete:c5_q5",
+          "speaker": "frida",
+          "location": "innen_backstube",
+          "icon": "fest_kuerbissuppe",
+          "highlight_target": "kessel",
+          "objective": {
+            "type": "craft",
+            "recipe": "fest_kuerbissuppe",
+            "count": 1
+          },
+          "text": "Hinein in den großen Kessel! Die Kürbissuppe blubbert so gemütlich und riecht bis zum Teich.",
+          "audio": "assets/audio/chapters/c5/c5_q6.mp3",
+          "hint_text": "Koche die Kürbissuppe in Fridas Kessel.",
+          "hint_audio": "assets/audio/chapters/c5/c5_q6_hint.mp3"
+        },
+        {
+          "id": "c5_q7",
+          "trigger": "on_quest_complete:c5_q6",
+          "speaker": "frida",
+          "location": "innen_backstube",
+          "icon": "honig_apfel_kuchen",
+          "highlight_target": "steinofen",
+          "objective": {
+            "type": "craft",
+            "recipe": "honig_apfel_kuchen",
+            "count": 1
+          },
+          "text": "Zum Nachtisch unser Meisterstück: ein großer Honig-Apfel-Kuchen für alle Freunde!",
+          "audio": "assets/audio/chapters/c5/c5_q7.mp3",
+          "hint_text": "Hol Apfel, Mehl, Honig und ein Ei und back den großen Kuchen.",
+          "hint_audio": "assets/audio/chapters/c5/c5_q7_hint.mp3"
+        },
+        {
+          "id": "c5_q8",
+          "trigger": "on_quest_complete:c5_q7",
+          "speaker": "pip",
+          "location": "picknickwiese",
+          "icon": "bell",
+          "highlight_target": "party_bell",
+          "objective": {
+            "type": "multi",
+            "tasks": [
+              {
+                "type": "place",
+                "target": "festtafel",
+                "item": "fest_kuerbissuppe",
+                "count": 1
+              },
+              {
+                "type": "place",
+                "target": "festtafel",
+                "item": "honig_apfel_kuchen",
+                "count": 1
+              },
+              {
+                "type": "ring_bell",
+                "target": "party_bell",
+                "count": 1
+              }
+            ]
+          },
+          "text": "Stell Suppe und Kuchen auf den langen Tisch – und dann läute ganz fest unsere goldene Festglocke!",
+          "audio": "assets/audio/chapters/c5/c5_q8.mp3",
+          "hint_text": "Tipp erst auf den Festtisch und dann auf die goldene Glocke.",
+          "hint_audio": "assets/audio/chapters/c5/c5_q8_hint.mp3"
+        },
+        {
+          "id": "c5_q9",
+          "trigger": "on_quest_complete:c5_q8",
+          "speaker": "bibo",
+          "location": "picknickwiese",
+          "icon": "confetti",
+          "reward": {
+            "effect": "confetti_and_party_music",
+            "unlock": "endless_mode"
+          },
+          "text": "Hurra! Du hast den allerschönsten Glückshof der Welt gezaubert! Danke, dass du unser bester Freund bist!",
+          "audio": "assets/audio/chapters/c5/c5_q9.mp3"
+        },
+        {
+          "id": "c5_q10",
+          "trigger": "on_quest_complete:c5_q9",
+          "speaker": "zauberbaum",
+          "location": "picknickwiese",
+          "icon": "star",
+          "text": "Jetzt kannst du hier weiterspielen, so lange du magst. Es warten noch viele kleine Wünsche an der Tafel auf dich!",
+          "audio": "assets/audio/chapters/c5/c5_q10.mp3"
+        }
+      ]
+    }
+  ],
+  "side_quests": [
+    {
+      "id": "sq1",
+      "title": "Wer knabbert im Garten?",
+      "available_from_chapter": 2,
+      "giver": "bibo",
+      "location": "gemuesegarten",
+      "icon": "rabbit",
+      "highlight_target": "hoppel_busch",
+      "objective": {
+        "type": "place_in_basket",
+        "target": "hoppel_busch",
+        "items": [
+          {
+            "item": "carrot",
+            "count": 2
+          },
+          {
+            "item": "apple",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "unlock_character": "hoppel",
+        "deco": "kaninchen_schild"
+      },
+      "start_text": "Psst! Hinter dem Gartenbusch hoppelt ein scheues weißes Kaninchen! Leg zwei Karotten und einen Apfel vom Randbaum ins Körbchen.",
+      "audio": "assets/audio/side_quests/sq1_start.mp3",
+      "hint_text": "Leg zwei Karotten und einen roten Apfel in das Körbchen am Busch.",
+      "hint_audio": "assets/audio/side_quests/sq1_hint.mp3",
+      "complete_text": "Hui, schau mal! Das kleine Kaninchen Hoppel bleibt jetzt für immer bei uns!",
+      "complete_audio": "assets/audio/side_quests/sq1_done.mp3"
+    },
+    {
+      "id": "sq2",
+      "title": "Ein Haus für die Singvögel",
+      "available_from_chapter": 3,
+      "giver": "mila",
+      "location": "gemuesegarten",
+      "icon": "vogelhaus",
+      "highlight_target": "rand_apfelbaum",
+      "objective": {
+        "type": "multi",
+        "tasks": [
+          {
+            "type": "craft",
+            "recipe": "vogelhaus",
+            "count": 1
+          },
+          {
+            "type": "place",
+            "target": "rand_apfelbaum",
+            "item": "vogelhaus",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "spawn": "blaue_singvoegel",
+        "ambient_sound": "birds"
+      },
+      "start_text": "Gack, gack! Die kleinen blauen Vögel suchen ein gemütliches Häuschen. Bauen wir an Brumms Werkbank ein Vogelhaus für den Apfelbaum?",
+      "audio": "assets/audio/side_quests/sq2_start.mp3",
+      "hint_text": "Bastel das Vogelhaus bei Brumm und häng es in den Apfelbaum.",
+      "hint_audio": "assets/audio/side_quests/sq2_hint.mp3",
+      "complete_text": "Zwitscher, zwitscher! Hörst du, wie fröhlich die Vögelchen über unserem Hof singen?",
+      "complete_audio": "assets/audio/side_quests/sq2_done.mp3"
+    },
+    {
+      "id": "sq3",
+      "title": "Ein Boot für Frosch Quaki",
+      "available_from_chapter": 4,
+      "giver": "quaki",
+      "location": "waldteich",
+      "icon": "kleines_holzboot",
+      "highlight_target": "boot_spot",
+      "objective": {
+        "type": "multi",
+        "tasks": [
+          {
+            "type": "craft",
+            "recipe": "kleines_holzboot",
+            "count": 1
+          },
+          {
+            "type": "place",
+            "target": "boot_spot",
+            "item": "kleines_holzboot",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "animation": "quaki_sails",
+        "deco": "seerosen_laterne"
+      },
+      "start_text": "Quak! Ich wollte schon immer einmal Kapitän sein! Baust du mir ein kleines Holzboot für den Teich?",
+      "audio": "assets/audio/side_quests/sq3_start.mp3",
+      "hint_text": "Mach bei Brumm ein kleines Boot und setz es ins Teichwasser.",
+      "hint_audio": "assets/audio/side_quests/sq3_hint.mp3",
+      "complete_text": "Quak, ahoi! Ich bin der glücklichste Frosch-Kapitän der Welt! Hier ist eine leuchtende Seerose für dich!",
+      "complete_audio": "assets/audio/side_quests/sq3_done.mp3"
+    },
+    {
+      "id": "sq4",
+      "title": "Die lustige Vogelscheuche",
+      "available_from_chapter": 4,
+      "giver": "frida",
+      "location": "kornfeld_apfelwiese",
+      "icon": "vogelscheuche",
+      "highlight_target": "vogelscheuche_spot",
+      "objective": {
+        "type": "multi",
+        "tasks": [
+          {
+            "type": "craft",
+            "recipe": "vogelscheuche",
+            "count": 1
+          },
+          {
+            "type": "place",
+            "target": "vogelscheuche_spot",
+            "item": "vogelscheuche",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "deco": "mini_windmuehle"
+      },
+      "start_text": "Ein kleiner Aufpasser mit lustigem Hut würde unserem Kornfeld gut stehen! Basteln wir eine freundliche Vogelscheuche?",
+      "audio": "assets/audio/side_quests/sq4_start.mp3",
+      "hint_text": "Bau die Vogelscheuche an Brumms Werkbank und stell sie ins Kornfeld.",
+      "hint_audio": "assets/audio/side_quests/sq4_hint.mp3",
+      "complete_text": "Hihi, schau mal wie freundlich sie winkt! Als Dankeschön bekommst du eine kleine Mini-Windmühle!",
+      "complete_audio": "assets/audio/side_quests/sq4_done.mp3"
+    },
+    {
+      "id": "sq5",
+      "title": "Brumms liebste Pilzpfanne",
+      "available_from_chapter": 5,
+      "giver": "brumm",
+      "location": "holzwerkstatt",
+      "icon": "pilzpfanne",
+      "highlight_target": "mushroom_spots",
+      "objective": {
+        "type": "multi",
+        "tasks": [
+          {
+            "type": "collect",
+            "item": "mushroom",
+            "count": 2
+          },
+          {
+            "type": "craft",
+            "recipe": "pilzpfanne",
+            "count": 1
+          },
+          {
+            "type": "give",
+            "target": "brumm",
+            "item": "pilzpfanne",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "upgrade": "big_picnic_basket",
+        "deco": "pilz_hocker"
+      },
+      "start_text": "Nach so viel Hämmern knurrt mein Bärenbauch! Findest du zwei braune Waldpilze auf dem Beerenpfad für eine leckere Pilzpfanne?",
+      "audio": "assets/audio/side_quests/sq5_start.mp3",
+      "hint_text": "Sammel zwei braune Pilze am Beerenpfad, koch sie bei Frida und bring sie Brumm.",
+      "hint_audio": "assets/audio/side_quests/sq5_hint.mp3",
+      "complete_text": "Mmmhh, genau wie früher! Dafür schenke ich dir einen großen Picknickkorb und einen Pilz-Hocker!",
+      "complete_audio": "assets/audio/side_quests/sq5_done.mp3"
+    },
+    {
+      "id": "sq6",
+      "title": "Ein bunter Schal für Pip",
+      "available_from_chapter": 5,
+      "giver": "pip",
+      "location": "blumenhuegel",
+      "icon": "bunter_schal",
+      "highlight_target": "lottas_basteltisch",
+      "objective": {
+        "type": "multi",
+        "tasks": [
+          {
+            "type": "craft",
+            "recipe": "bunter_schal",
+            "count": 1
+          },
+          {
+            "type": "give",
+            "target": "pip",
+            "item": "bunter_schal",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "character_variant": {
+          "character": "pip",
+          "variant": "with_scarf"
+        },
+        "item": "sunflower_seed",
+        "count": 3
+      },
+      "start_text": "Hui, wenn der Wind über die Bäume pustet, kitzelt es am Hals! Webst du mir mit Lotta einen bunten Beeren-Schal?",
+      "audio": "assets/audio/side_quests/sq6_start.mp3",
+      "hint_text": "Bastel an Lottas Tisch den bunten Schal und schenk ihn Pip.",
+      "hint_audio": "assets/audio/side_quests/sq6_hint.mp3",
+      "complete_text": "Ui, wie kuschelig und schick! Den zieh ich nie wieder aus! Hier sind drei Sonnenblumen-Samen für dich!",
+      "complete_audio": "assets/audio/side_quests/sq6_done.mp3"
+    },
+    {
+      "id": "sq7",
+      "title": "Picknick-Kuscheldecke",
+      "available_from_chapter": 5,
+      "giver": "lotta",
+      "location": "blumenhuegel",
+      "icon": "kuscheldecke",
+      "highlight_target": "lottas_basteltisch",
+      "objective": {
+        "type": "multi",
+        "tasks": [
+          {
+            "type": "craft",
+            "recipe": "kuscheldecke",
+            "count": 1
+          },
+          {
+            "type": "give",
+            "target": "lotta",
+            "item": "kuscheldecke",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "upgrade": "golden_rake",
+        "deco": "blumen_sonnenschirm"
+      },
+      "start_text": "Für die Picknickwiese fehlt noch eine richtig weiche Decke zum Drauflegen. Machen wir zusammen eine Kuscheldecke?",
+      "audio": "assets/audio/side_quests/sq7_start.mp3",
+      "hint_text": "Web die Kuscheldecke an meinem Tisch und gib sie mir.",
+      "hint_audio": "assets/audio/side_quests/sq7_hint.mp3",
+      "complete_text": "Mäh, so flauschig weich! Nimm meine Gold-Harke und den hübschen Blumen-Sonnenschirm dazu!",
+      "complete_audio": "assets/audio/side_quests/sq7_done.mp3"
+    },
+    {
+      "id": "sq8",
+      "title": "Erdbeertörtchen für alle",
+      "available_from_chapter": 5,
+      "giver": "frida",
+      "location": "innen_backstube",
+      "icon": "erdbeertoertchen",
+      "highlight_target": "fridas_backkueche",
+      "objective": {
+        "type": "multi",
+        "tasks": [
+          {
+            "type": "craft",
+            "recipe": "erdbeertoertchen",
+            "count": 2
+          },
+          {
+            "type": "give",
+            "target": "mila",
+            "item": "erdbeertoertchen",
+            "count": 1
+          },
+          {
+            "type": "give",
+            "target": "lotta",
+            "item": "erdbeertoertchen",
+            "count": 1
+          }
+        ]
+      },
+      "reward": {
+        "deco": "meisterbaecker_abzeichen",
+        "effect": "heart_confetti"
+      },
+      "start_text": "Mila und Lotta lieben Erdbeeren! Backen wir zwei kleine Törtchen und überraschen sie auf der Tierwiese?",
+      "audio": "assets/audio/side_quests/sq8_start.mp3",
+      "hint_text": "Back zwei Erdbeertörtchen im Ofen und bring je eins zu Mila und Lotta.",
+      "hint_audio": "assets/audio/side_quests/sq8_hint.mp3",
+      "complete_text": "So eine liebe Überraschung! Ab heute hängt dein glänzendes Meisterbäcker-Abzeichen an meinem Ofen!",
+      "complete_audio": "assets/audio/side_quests/sq8_done.mp3"
+    }
+  ],
+  "location_intros": [
+    {
+      "id": "loc_hofmitte",
+      "speaker": "bibo",
+      "location": "hofmitte",
+      "text": "Das ist die Hofmitte. Von hier aus kannst du überall hinlaufen!",
+      "audio": "assets/audio/locations/loc_hofmitte.mp3"
+    },
+    {
+      "id": "loc_innen_wohnhaus",
+      "speaker": "bibo",
+      "location": "innen_wohnhaus",
+      "text": "Willkommen in deinem gemütlichen Zuhause! Hier kannst du Andenken aufstellen – und im weichen Bett schlafen wir, wenn wir Pause machen.",
+      "audio": "assets/audio/locations/loc_innen_wohnhaus.mp3"
+    },
+    {
+      "id": "loc_gemuesegarten",
+      "speaker": "bibo",
+      "location": "gemuesegarten",
+      "text": "Willkommen im Gemüsegarten! Hier wachsen die leckersten Sachen.",
+      "audio": "assets/audio/locations/loc_gemuesegarten.mp3"
+    },
+    {
+      "id": "loc_tierwiese",
+      "speaker": "mila",
+      "location": "tierwiese",
+      "text": "Auf der Tierwiese ist es schön weich und grün!",
+      "audio": "assets/audio/locations/loc_tierwiese.mp3"
+    },
+    {
+      "id": "loc_innen_tierstall",
+      "speaker": "mila",
+      "location": "innen_tierstall",
+      "text": "Gack, gack! Wie warm und kuschelig es hier im Stall auf dem weichen Heu ist!",
+      "audio": "assets/audio/locations/loc_innen_tierstall.mp3"
+    },
+    {
+      "id": "loc_holzwerkstatt",
+      "speaker": "brumm",
+      "location": "holzwerkstatt",
+      "text": "Willkommen in meiner Werkstatt! Hier riecht es immer gut nach frischem Holz.",
+      "audio": "assets/audio/locations/loc_holzwerkstatt.mp3"
+    },
+    {
+      "id": "loc_innen_werkstatt",
+      "speaker": "brumm",
+      "location": "innen_werkstatt",
+      "text": "Ho ho, komm rein ins Trockene! Hier an meiner großen Werkbank bauen wir alles zusammen.",
+      "audio": "assets/audio/locations/loc_innen_werkstatt.mp3"
+    },
+    {
+      "id": "loc_kornfeld_apfelwiese",
+      "speaker": "frida",
+      "location": "kornfeld_apfelwiese",
+      "text": "Schau mal, wie golden der Weizen hier in der Sonne glänzt!",
+      "audio": "assets/audio/locations/loc_kornfeld_apfelwiese.mp3"
+    },
+    {
+      "id": "loc_muehle_backkueche",
+      "speaker": "frida",
+      "location": "muehle_backkueche",
+      "text": "In meiner Mühle drehen sich die Flügel und im Ofen duftet es wunderbar!",
+      "audio": "assets/audio/locations/loc_muehle_backkueche.mp3"
+    },
+    {
+      "id": "loc_innen_backstube",
+      "speaker": "frida",
+      "location": "innen_backstube",
+      "text": "Hui, mach die Tür zu, es duftet nach frischem Kuchen! Hier drinnen wird gebacken und gerührt.",
+      "audio": "assets/audio/locations/loc_innen_backstube.mp3"
+    },
+    {
+      "id": "loc_waldteich",
+      "speaker": "quaki",
+      "location": "waldteich",
+      "text": "Quak! Psst, am Waldteich glitzert das Wasser immer herrlich ruhig!",
+      "audio": "assets/audio/locations/loc_waldteich.mp3"
+    },
+    {
+      "id": "loc_blumenhuegel",
+      "speaker": "lotta",
+      "location": "blumenhuegel",
+      "text": "Oh, so viele Farben! Der Blumenhügel ist mein allerliebster Ort.",
+      "audio": "assets/audio/locations/loc_blumenhuegel.mp3"
+    },
+    {
+      "id": "loc_beerenpfad",
+      "speaker": "pip",
+      "location": "beerenpfad",
+      "text": "Hier verstecken sich die süßesten Beeren und braune Pilze im ganzen Wald!",
+      "audio": "assets/audio/locations/loc_beerenpfad.mp3"
+    },
+    {
+      "id": "loc_picknickwiese",
+      "speaker": "bibo",
+      "location": "picknickwiese",
+      "text": "Auf der Picknickwiese ist immer Platz für eine Pause und ein lustiges Fest!",
+      "audio": "assets/audio/locations/loc_picknickwiese.mp3"
+    },
+    {
+      "id": "loc_glitzersee",
+      "speaker": "quaki",
+      "location": "glitzersee",
+      "text": "Quak, willkommen am großen Glitzersee! Hier kannst du mit dem roten Boot paddeln, bunte Fische angeln und die geheime Blumen-Insel besuchen!",
+      "audio": "assets/audio/locations/loc_glitzersee.mp3"
+    },
+    {
+      "id": "loc_glitzerhoehle",
+      "speaker": "brumm",
+      "location": "glitzerhoehle",
+      "text": "Ho ho, willkommen in unserer gemütlichen Glitzerhöhle! Klopf einfach an die Steine und funkelnden Kristalle, morgen wachsen wieder neue!",
+      "audio": "assets/audio/locations/loc_glitzerhoehle.mp3"
+    },
+    {
+      "id": "loc_innen_gewaechshaus",
+      "speaker": "bibo",
+      "location": "innen_gewaechshaus",
+      "text": "Hui, ist es hier schön warm! In unserem Gewächshaus wachsen deine Pflanzen sogar mitten im Winter!",
+      "audio": "assets/audio/locations/loc_innen_gewaechshaus.mp3"
+    },
+    {
+      "id": "loc_innen_baumhaus",
+      "speaker": "pip",
+      "location": "innen_baumhaus",
+      "text": "Willkommen in deinem geheimen Baumhaus! Durch das Fernglas siehst du, wo heute Schätze funkeln!",
+      "audio": "assets/audio/locations/loc_innen_baumhaus.mp3"
+    }
+  ],
+  "ambient_lines": [
+    {
+      "id": "amb_plant_1",
+      "trigger": "on_plant",
+      "speaker": "bibo",
+      "text": "Plopp! Da schläft der kleine Samen in der Erde.",
+      "audio": "assets/audio/ambient/amb_plant_1.mp3"
+    },
+    {
+      "id": "amb_plant_2",
+      "trigger": "on_plant",
+      "speaker": "bibo",
+      "text": "Toll eingepflanzt! Jetzt noch ein bisschen Wasser dazu.",
+      "audio": "assets/audio/ambient/amb_plant_2.mp3"
+    },
+    {
+      "id": "amb_water_1",
+      "trigger": "on_water",
+      "speaker": "bibo",
+      "text": "Plitsch, platsch! Jetzt trinkt die Pflanze ganz zufrieden.",
+      "audio": "assets/audio/ambient/amb_water_1.mp3"
+    },
+    {
+      "id": "amb_water_2",
+      "trigger": "on_water",
+      "speaker": "lotta",
+      "text": "Ui, das glitzert aber schön im Sonnenlicht!",
+      "audio": "assets/audio/ambient/amb_water_2.mp3"
+    },
+    {
+      "id": "amb_harvest_1",
+      "trigger": "on_harvest",
+      "speaker": "bibo",
+      "text": "Plopp! Was für eine tolle Ernte!",
+      "audio": "assets/audio/ambient/amb_harvest_1.mp3"
+    },
+    {
+      "id": "amb_harvest_2",
+      "trigger": "on_harvest",
+      "speaker": "pip",
+      "text": "Jippie! Die sieht richtig knackig und lecker aus!",
+      "audio": "assets/audio/ambient/amb_harvest_2.mp3"
+    },
+    {
+      "id": "amb_craft_wood",
+      "trigger": "on_craft:brumms_werkbank",
+      "speaker": "brumm",
+      "text": "Klopf, klopf, fertig! Richtig gute Handwerksarbeit!",
+      "audio": "assets/audio/ambient/amb_craft_wood.mp3"
+    },
+    {
+      "id": "amb_craft_mill",
+      "trigger": "on_craft:fridas_muehle",
+      "speaker": "frida",
+      "text": "Rumpel, pumpel – schon rieselt frisches, weißes Mehl!",
+      "audio": "assets/audio/ambient/amb_craft_mill.mp3"
+    },
+    {
+      "id": "amb_craft_bake",
+      "trigger": "on_craft:fridas_backkueche",
+      "speaker": "frida",
+      "text": "Ding! Mmmhh, wie das hier duftet!",
+      "audio": "assets/audio/ambient/amb_craft_bake.mp3"
+    },
+    {
+      "id": "amb_craft_loom",
+      "trigger": "on_craft:lottas_basteltisch",
+      "speaker": "lotta",
+      "text": "Mäh, wie hübsch und bunt das geworden ist!",
+      "audio": "assets/audio/ambient/amb_craft_loom.mp3"
+    },
+    {
+      "id": "amb_pet_mila",
+      "trigger": "on_pet:mila",
+      "speaker": "mila",
+      "text": "Gack, gack, das kitzelt unter den Federn!",
+      "audio": "assets/audio/ambient/amb_pet_mila.mp3"
+    },
+    {
+      "id": "amb_pet_lotta",
+      "trigger": "on_pet:lotta",
+      "speaker": "lotta",
+      "text": "Mäh! Ich liebe es, wenn du meine weiche Wolle streichelst.",
+      "audio": "assets/audio/ambient/amb_pet_lotta.mp3"
+    },
+    {
+      "id": "amb_pet_hoppel",
+      "trigger": "on_pet:hoppel",
+      "speaker": "bibo",
+      "text": "Hihi, Hoppel wackelt ganz fröhlich mit seinen langen Ohren!",
+      "audio": "assets/audio/ambient/amb_pet_hoppel.mp3"
+    },
+    {
+      "id": "amb_collect_egg_nest",
+      "trigger": "on_collect:egg",
+      "speaker": "mila",
+      "text": "Gack, gack! Im warmen Heunest wartet ein frisches Ei auf dich!",
+      "audio": "assets/audio/ambient/amb_collect_egg_nest.mp3"
+    },
+    {
+      "id": "amb_collect_wool_corner",
+      "trigger": "on_collect:wool",
+      "speaker": "lotta",
+      "text": "Mäh! Hier in meiner Strohecke habe ich ein ganz weiches Wollknäuel für dich!",
+      "audio": "assets/audio/ambient/amb_collect_wool_corner.mp3"
+    },
+    {
+      "id": "amb_bed_save",
+      "trigger": "on_interact:bett_speichern",
+      "speaker": "bibo",
+      "text": "Zeit für ein kleines Nickerchen? Dein ganzer Hof ist sicher gespeichert!",
+      "audio": "assets/audio/ambient/amb_bed_save.mp3"
+    },
+    {
+      "id": "amb_board_hint",
+      "trigger": "on_side_quest_available",
+      "speaker": "bibo",
+      "text": "Schau mal an die kleine Pinnwand in der Hofmitte – dort wartet ein neuer Wunsch!",
+      "audio": "assets/audio/ambient/amb_board_hint.mp3"
+    },
+    {
+      "id": "amb_deco_placed",
+      "trigger": "on_deco_placed",
+      "speaker": "lotta",
+      "text": "Oh, genau an der Stelle sieht es richtig gemütlich aus!",
+      "audio": "assets/audio/ambient/amb_deco_placed.mp3"
+    },
+    {
+      "id": "amb_idle_hint",
+      "trigger": "on_idle_long",
+      "speaker": "bibo",
+      "text": "Lass dir ganz viel Zeit! Wenn du wissen willst, was als Nächstes dran ist, tipp einfach auf den kleinen Lautsprecher!",
+      "audio": "assets/audio/ambient/amb_idle_hint.mp3"
+    },
+    {
+      "id": "amb_good_night",
+      "trigger": "on_save_and_quit",
+      "speaker": "bibo",
+      "text": "Bis zum nächsten Mal! Deine Pflanzen warten hier ganz brav auf dich. Schlaf schön!",
+      "audio": "assets/audio/ambient/amb_good_night.mp3"
+    },
+    {
+      "id": "m4_verkaufsbox",
+      "trigger": "on_open:verkaufsbox",
+      "speaker": "bibo",
+      "text": "Leg einfach alles rein, was du verkaufen möchtest. Abends wird die Box geleert und du bekommst Goldmünzen!",
+      "audio": "assets/audio/ambient/m4_verkaufsbox.mp3"
+    },
+    {
+      "id": "m4_day_end",
+      "trigger": "on_day_end",
+      "speaker": "zauberbaum",
+      "text": "Gute Nacht, kleiner Hof. Alle gegossenen Pflanzen wachsen bis morgen weiter und die Verkaufsbox schenkt dir funkelndes Gold.",
+      "audio": "assets/audio/ambient/m4_day_end.mp3"
+    },
+    {
+      "id": "m4_boat_start",
+      "trigger": "on_boat_start",
+      "speaker": "quaki",
+      "text": "Ahoi, wie schön das Boot wippt! Paddel hinüber zur kleinen Blumen-Insel in der Mitte!",
+      "audio": "assets/audio/ambient/m4_boat_start.mp3"
+    },
+    {
+      "id": "m4_fish_catch",
+      "trigger": "on_fish_catch",
+      "speaker": "quaki",
+      "text": "Platsch und hurra, du hast einen tollen Fisch gefangen! Der schwimmt später auch in deinem Aquarium!",
+      "audio": "assets/audio/ambient/m4_fish_catch.mp3"
+    },
+    {
+      "id": "m4_evening_fish_hint",
+      "trigger": "on_evening_fish_hint",
+      "speaker": "pip",
+      "text": "Sieh mal abends am Glitzersee nach, dort habe ich besonders seltene Fische springen sehen!",
+      "audio": "assets/audio/ambient/m4_evening_fish_hint.mp3"
+    },
+    {
+      "id": "m4_mine_crystal",
+      "trigger": "on_mine_crystal",
+      "speaker": "brumm",
+      "text": "Wow, was für ein funkelnder Kristall! Der glitzert im Kristall-Regal einfach wunderbar!",
+      "audio": "assets/audio/ambient/m4_mine_crystal.mp3"
+    },
+    {
+      "id": "m4_house_2",
+      "trigger": "on_house_upgrade_2",
+      "speaker": "brumm",
+      "text": "Ho ho, dein neues großes Bauernhaus mit Küche ist fertig! Viel Freude darin!",
+      "audio": "assets/audio/ambient/m4_house_2.mp3"
+    },
+    {
+      "id": "m4_house_3",
+      "trigger": "on_house_upgrade_3",
+      "speaker": "brumm",
+      "text": "Hurra, die prächtige grüne Glückshof-Villa ist fertig! Mit Spielecke und großer Treppe!",
+      "audio": "assets/audio/ambient/m4_house_3.mp3"
+    },
+    {
+      "id": "m4_aquarium",
+      "trigger": "on_buy:aquarium",
+      "speaker": "quaki",
+      "text": "Oh wie toll, dein eigenes Aquarium steht im Haus! Alle deine gefangenen Fische schwimmen jetzt dort!",
+      "audio": "assets/audio/ambient/m4_aquarium.mp3"
+    },
+    {
+      "id": "m4_crystal_shelf",
+      "trigger": "on_buy:crystal_shelf",
+      "speaker": "brumm",
+      "text": "Ein schickes Holzregal für deine ganzen Schätze aus der Glitzerhöhle!",
+      "audio": "assets/audio/ambient/m4_crystal_shelf.mp3"
+    },
+    {
+      "id": "m4_island_chest",
+      "trigger": "on_island_chest",
+      "speaker": "pip",
+      "text": "Ui, eine echte Schatztruhe auf der Blumen-Insel! Morgen liegt wieder ein neuer Schatz darin!",
+      "audio": "assets/audio/ambient/m4_island_chest.mp3"
+    },
+    {
+      "id": "m4b_season_spring",
+      "trigger": "on_season:spring",
+      "speaker": "bibo",
+      "text": "Der Frühling ist da! Überall auf dem Glückshof tanzen bunte Blütenblätter!",
+      "audio": "assets/audio/ambient/m4b_season_spring.mp3"
+    },
+    {
+      "id": "m4b_season_summer",
+      "trigger": "on_season:summer",
+      "speaker": "bibo",
+      "text": "Hurra, Sommer! Die Sonne strahlt warm und die Schmetterlinge sind unterwegs!",
+      "audio": "assets/audio/ambient/m4b_season_summer.mp3"
+    },
+    {
+      "id": "m4b_season_autumn",
+      "trigger": "on_season:autumn",
+      "speaker": "lotta",
+      "text": "Mäh, der Herbst ist so schön golden! Die bunten Blätter fallen von den Bäumen!",
+      "audio": "assets/audio/ambient/m4b_season_autumn.mp3"
+    },
+    {
+      "id": "m4b_season_winter",
+      "trigger": "on_season:winter",
+      "speaker": "brumm",
+      "text": "Ho ho, es schneit auf dem Glückshof! Bau einen Schneemann oder schau ins warme Gewächshaus!",
+      "audio": "assets/audio/ambient/m4b_season_winter.mp3"
+    },
+    {
+      "id": "m4b_weather_rain",
+      "trigger": "on_weather:rain",
+      "speaker": "quaki",
+      "text": "Quak, heute regnet es sanft! Deine Beete draußen sind schon alle von allein gegossen!",
+      "audio": "assets/audio/ambient/m4b_weather_rain.mp3"
+    },
+    {
+      "id": "m4b_weather_snow",
+      "trigger": "on_weather:snow",
+      "speaker": "pip",
+      "text": "Schneeflocken! Draußen glitzert alles weiß wie Puderzucker!",
+      "audio": "assets/audio/ambient/m4b_weather_snow.mp3"
+    },
+    {
+      "id": "m4b_pony_ride",
+      "trigger": "on_pony_ride",
+      "speaker": "bibo",
+      "text": "Hopp, auf geht es mit Pony Sternchen! Jetzt saust du richtig schnell über die Wiesen!",
+      "audio": "assets/audio/ambient/m4b_pony_ride.mp3"
+    },
+    {
+      "id": "m4b_treasure_dig",
+      "trigger": "on_treasure_dig",
+      "speaker": "pip",
+      "text": "Ui, du hast einen echten Schatz ausgegraben! Schnell ab ins Sammelalbum!",
+      "audio": "assets/audio/ambient/m4b_treasure_dig.mp3"
+    },
+    {
+      "id": "m4b_wish_done",
+      "trigger": "on_wish_done",
+      "speaker": "frida",
+      "text": "Dankeschön, du bist ein wunderbarer Freund! Hier ist deine Belohnung!",
+      "audio": "assets/audio/ambient/m4b_wish_done.mp3"
+    },
+    {
+      "id": "m4b_sticker_new",
+      "trigger": "on_sticker_new",
+      "speaker": "mila",
+      "text": "Gack, ein neuer Glitzer-Sticker für dein Album!",
+      "audio": "assets/audio/ambient/m4b_sticker_new.mp3"
+    }
+  ]
+}

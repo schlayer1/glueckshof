@@ -1,0 +1,16 @@
+/node_modules/
+/dist/
+/.venv/
+.DS_Store
+*.log
+*.apk
+*.jks
+*.keystore
+keystore.properties
+/assets/
+/Sounds/
+/cozy_farm_tileset_v1/
+/Wilderness_*
+/Bildschirmfoto*.png
+/1A661166-07B2-40FB-9264-F11129641F1E.JPEG
+/B9487C85-FD1C-4EFA-B54C-20FE80C226D5.GIF

@@ -1,0 +1,1288 @@
+{
+  "title": "Der kleine Glückshof",
+  "version": "2.1",
+  "total_clips": 183,
+  "clips": {
+    "c1_q1": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q1.mp3",
+      "text": "Hallo! Schön, dass du da bist! Ich bin Bibo. Unser kleiner Hof schläft noch ein bisschen – lass uns ihn zusammen aufwecken!"
+    },
+    "c1_q1_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q1_hint.mp3",
+      "text": "Tipp mich hier beim großen Baum einfach an!"
+    },
+    "c1_q2": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q2.mp3",
+      "text": "Im Gemüsegarten verstecken sich lustige Unkraut-Büschel und zwei kleine Äste. Räumen wir sie zusammen weg?"
+    },
+    "c1_q2_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q2_hint.mp3",
+      "text": "Zupf die vier grünen Büschel weg und heb die zwei Äste auf."
+    },
+    "c1_q3": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q3.mp3",
+      "text": "Super! Aus den zwei Ästen klopfen wir gleich ein kleines Holzbrett für unsere Gartenstufe!"
+    },
+    "c1_q3_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q3_hint.mp3",
+      "text": "Öffne die kleine Werkzeugkiste und drück auf das Brett."
+    },
+    "c1_q4": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q4.mp3",
+      "text": "Endlich Platz! Hier sind deine ersten Karotten-Samen. Steck drei Stück in die braune Erde!"
+    },
+    "c1_q4_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q4_hint.mp3",
+      "text": "Wähl die Karotte aus und tipp auf drei freie Beete."
+    },
+    "c1_q5": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q5.mp3",
+      "text": "Prima! Jetzt haben die Samen Durst. Füll die Gießkanne am Wasserfass und gieß alle drei!"
+    },
+    "c1_q5_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q5_hint.mp3",
+      "text": "Erst ans Wasserfass tippen, dann die drei Beete nass machen."
+    },
+    "c1_q6": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q6.mp3",
+      "text": "Hui, wie schnell sie gewachsen sind! Drei knackige Karotten sind fertig. Hol sie dir!"
+    },
+    "c1_q6_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q6_hint.mp3",
+      "text": "Tipp einfach auf die fertigen orangen Karotten!"
+    },
+    "c1_q7": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q7.mp3",
+      "text": "Wollen wir noch etwas Goldenes anbauen? Pflanz zwei Büschel Weizen dazu – daraus kann man später sogar backen!"
+    },
+    "c1_q7_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q7_hint.mp3",
+      "text": "Such den gelben Weizen-Samen aus, säe ihn und gieß ihn."
+    },
+    "c1_q8": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q8.mp3",
+      "text": "Schau, da liegen zwei glatte Steine! Lass uns daraus einen hübschen Gartenweg legen."
+    },
+    "c1_q8_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q8_hint.mp3",
+      "text": "Heb beide Steine auf und bau den ersten Gartenweg."
+    },
+    "c1_q9": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c1/c1_q9.mp3",
+      "text": "Hurra, jetzt flattern schon die ersten Schmetterlinge! Und hörst du das Piepsen? Die Tierwiese ist aufgewacht!"
+    },
+    "c2_q1": {
+      "section": "chapters",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/chapters/c2/c2_q1.mp3",
+      "text": "Gack, gack! Hallo! Ich bin Mila. Riecht es hier etwa nach frischen Karotten?"
+    },
+    "c2_q1_hint": {
+      "section": "chapters",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/chapters/c2/c2_q1_hint.mp3",
+      "text": "Komm rüber auf die grüne Tierwiese!"
+    },
+    "c2_q2": {
+      "section": "chapters",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/chapters/c2/c2_q2.mp3",
+      "text": "Mmhh, danke schön! Ich ziehe gleich hier ein – schau mal, ich habe dir ein kleines Ei gelegt!"
+    },
+    "c2_q2_hint": {
+      "section": "chapters",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/chapters/c2/c2_q2_hint.mp3",
+      "text": "Gib Mila eine deiner geernteten Karotten."
+    },
+    "c2_q3": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c2/c2_q3.mp3",
+      "text": "Ho ho, hallo kleiner Baumeister! Ich bin Brumm. An meiner Werkbank basteln wir aus Ästen tolle Sachen für den Hof!"
+    },
+    "c2_q3_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c2/c2_q3_hint.mp3",
+      "text": "Lauf nach rechts zu Brumms Holzwerkstatt."
+    },
+    "c2_q4": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c2/c2_q4.mp3",
+      "text": "Für Milas Wiese brauchen wir einen festen Zaun. Sammel vier Äste, säg zwei Bretter und bau ein Zaun-Set!"
+    },
+    "c2_q4_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c2/c2_q4_hint.mp3",
+      "text": "Erst Äste sammeln, dann an meiner Werkbank Bretter und Zaun bauen."
+    },
+    "c2_q5": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c2/c2_q5.mp3",
+      "text": "Spitze! Jetzt setz das neue Zaun-Set an die beiden wackeligen Lücken auf der Wiese."
+    },
+    "c2_q5_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c2/c2_q5_hint.mp3",
+      "text": "Tipp auf die schiefen Zaunpfähle an der Tierwiese."
+    },
+    "c2_q6": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c2/c2_q6.mp3",
+      "text": "Ich habe gehört, noch ein flauschiger Gast möchte herziehen! Bauen wir schnell eine gemütliche Futterkrippe."
+    },
+    "c2_q6_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c2/c2_q6_hint.mp3",
+      "text": "Ernte den Weizen im Garten, mach Bretter und bau die Krippe."
+    },
+    "c2_q7": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c2/c2_q7.mp3",
+      "text": "Mäh, hallo! Ich bin Lotta. Wie weich und schön ihr es hier habt! Ich träume von süßen roten Erdbeeren."
+    },
+    "c2_q7_hint": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c2/c2_q7_hint.mp3",
+      "text": "Sprich mit der wolligen Lotta neben der neuen Futterkrippe."
+    },
+    "c2_q8": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c2/c2_q8.mp3",
+      "text": "Pflanz drei rote Erdbeeren im Garten, gieß sie gut und bring sie unserer neuen Freundin Lotta!"
+    },
+    "c2_q8_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c2/c2_q8_hint.mp3",
+      "text": "Erdbeeren säen, gießen, ernten – und ab zu Lotta!"
+    },
+    "c2_q9": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c2/c2_q9.mp3",
+      "text": "So süß! Ich schenke dir zwei weiche Wollknäuel. Und schnupper mal – da oben riecht es schon nach warmem Kuchen!"
+    },
+    "c3_q1": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q1.mp3",
+      "text": "Hallo Schatz! Ich bin Frida. In meiner Mühle wird aus Weizen feines Mehl – und im Ofen zaubern wir daraus Leckereien!"
+    },
+    "c3_q1_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q1_hint.mp3",
+      "text": "Schau mal bei dem kleinen Windrad über dem Kornfeld vorbei."
+    },
+    "c3_q2": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q2.mp3",
+      "text": "Auf dem Kornfeld wartet goldener Weizen auf dich! Ernte vier Büschel und schüttel auch zwei rote Äpfel vom Baum."
+    },
+    "c3_q2_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q2_hint.mp3",
+      "text": "Tipp auf den goldenen Weizen und dann an den Apfelbaum."
+    },
+    "c3_q3": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q3.mp3",
+      "text": "Ab in die Mühle damit! Schau mal zu, wie sich die Flügel drehen und weiches Mehl herausrieselt."
+    },
+    "c3_q3_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q3_hint.mp3",
+      "text": "Leg den Weizen oben in Fridas Mühle."
+    },
+    "c3_q4": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q4.mp3",
+      "text": "Jetzt backen wir unseren allerersten Karotten-Muffin! Nimm eine Karotte, ein Mehl und ein Ei von Mila."
+    },
+    "c3_q4_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c3/c3_q4_hint.mp3",
+      "text": "Öffne den Backofen und tipp auf das Muffin-Bild."
+    },
+    "c3_q5": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c3/c3_q5.mp3",
+      "text": "Mmmhh, duftet der herrlich! Jetzt hab ich richtig Bärenkraft, um die Brücke zum Waldteich zu bauen!"
+    },
+    "c3_q5_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c3/c3_q5_hint.mp3",
+      "text": "Bring den warmen Muffin runter zu Brumm."
+    },
+    "c3_q6": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c3/c3_q6.mp3",
+      "text": "Hol uns drei Holzbretter und zwei glatte Flusskiesel – dann schnüren wir zusammen ein starkes Brückenpaket!"
+    },
+    "c3_q6_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c3/c3_q6_hint.mp3",
+      "text": "Bau erst drei Holzbretter und dann an der Werkbank das Brückenpaket."
+    },
+    "c3_q7": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c3/c3_q7.mp3",
+      "text": "Auf geht’s! Klopf, klopf, klopf – die neue Holzbrücke liegt bombenfest!"
+    },
+    "c3_q7_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c3/c3_q7_hint.mp3",
+      "text": "Tipp auf die kaputte Brücke beim glitzernden Bach."
+    },
+    "c3_q8": {
+      "section": "chapters",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c3/c3_q8.mp3",
+      "text": "Quak, hallo! Ich bin Quaki! Endlich kommt mich mal wieder jemand auf meinen Seerosen besuchen!"
+    },
+    "c3_q8_hint": {
+      "section": "chapters",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c3/c3_q8_hint.mp3",
+      "text": "Lauf über die neue Brücke ans Teichufer."
+    },
+    "c3_q9": {
+      "section": "chapters",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c3/c3_q9.mp3",
+      "text": "Unser Teichwasser ist besonders frisch! Bring mir zwei Glitzerkiesel, dann zaubert Brumm deine Gießkanne ganz glitzern!"
+    },
+    "c3_q9_hint": {
+      "section": "chapters",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c3/c3_q9_hint.mp3",
+      "text": "Hol Wasser am Steg und heb zwei funkelnde Steinchen auf."
+    },
+    "c3_q10": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c3/c3_q10.mp3",
+      "text": "Deine neue Glitzer-Gießkanne ist traumhaft! Schau, die Wege zum Blumenhügel und zum Beerenpfad sind jetzt offen!"
+    },
+    "c4_q1": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c4/c4_q1.mp3",
+      "text": "Huiii, hallo! Ich bin Pip! Von den hohen Ästen aus habe ich gesehen: Unser alter Zauberbaum möchte bald aufwachen!"
+    },
+    "c4_q1_hint": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c4/c4_q1_hint.mp3",
+      "text": "Lauf hoch auf den bunten Blumenhügel."
+    },
+    "c4_q2": {
+      "section": "chapters",
+      "speaker": "zauberbaum",
+      "voice": "de-DE-SeraphinaMultilingualNeural",
+      "audio": "assets/audio/chapters/c4/c4_q2.mp3",
+      "text": "Gäähn… wie schön es hier nach Blumen und Kuchen duftet. Schenkt mir einen Kranz, ein Glas süße Marmelade und einen Schluck Blütentrank!"
+    },
+    "c4_q2_hint": {
+      "section": "chapters",
+      "speaker": "zauberbaum",
+      "voice": "de-DE-SeraphinaMultilingualNeural",
+      "audio": "assets/audio/chapters/c4/c4_q2_hint.mp3",
+      "text": "Schau zurück zum großen grauen Baum in der Hofmitte."
+    },
+    "c4_q3": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c4/c4_q3.mp3",
+      "text": "Pflück drei bunte Wiesenblumen! An meinem Basteltisch binden wir daraus einen herrlichen Kranz."
+    },
+    "c4_q3_hint": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c4/c4_q3_hint.mp3",
+      "text": "Erst drei Blumen sammeln, dann zu Lottas Basteltisch gehen."
+    },
+    "c4_q4": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c4/c4_q4.mp3",
+      "text": "Sieh nur – schon beim Blumenkranz streckt der große Baum seine erste bunte Knospe aus!"
+    },
+    "c4_q4_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c4/c4_q4_hint.mp3",
+      "text": "Tipp mit dem Blumenkranz auf den großen Baum."
+    },
+    "c4_q5": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c4/c4_q5.mp3",
+      "text": "Auf dem Beerenpfad wachsen süße Waldbeeren! Und die lieben Bienen oben am Hügel schenken dir bestimmt einen Löffel Honig."
+    },
+    "c4_q5_hint": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c4/c4_q5_hint.mp3",
+      "text": "Pflück zwei Beeren am Waldweg und hol Honig am Bienenstock."
+    },
+    "c4_q6": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c4/c4_q6.mp3",
+      "text": "Rühr, rühr, rühr im Kessel! Mit Beeren und Honig kochen wir die leckerste Marmelade im ganzen Tal."
+    },
+    "c4_q6_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c4/c4_q6_hint.mp3",
+      "text": "Tipp an Fridas Kessel auf das Marmeladen-Glas."
+    },
+    "c4_q7": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c4/c4_q7.mp3",
+      "text": "Für den Zaubertrank brauchen wir noch eine strahlende Sonnenblume. Mit deiner Glitzer-Gießkanne wächst sie extra hübsch!"
+    },
+    "c4_q7_hint": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c4/c4_q7_hint.mp3",
+      "text": "Säe eine Sonnenblume im Garten, gieß sie und ernte sie."
+    },
+    "c4_q8": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c4/c4_q8.mp3",
+      "text": "Jetzt noch Sonnenblume, frisches Teichwasser und einen Tropfen Honig mischen – schau, wie golden der Trank leuchtet!"
+    },
+    "c4_q8_hint": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c4/c4_q8_hint.mp3",
+      "text": "Misch den goldenen Trank an Lottas Basteltisch."
+    },
+    "c4_q9": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c4/c4_q9.mp3",
+      "text": "Stell das Marmeladen-Glas lieb an den Stamm und gieß seine Wurzeln ganz sacht mit dem Glücks-Trank!"
+    },
+    "c4_q9_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c4/c4_q9_hint.mp3",
+      "text": "Tipp erst mit der Marmelade, dann mit dem Trank auf den Baum."
+    },
+    "c4_q10": {
+      "section": "chapters",
+      "speaker": "zauberbaum",
+      "voice": "de-DE-SeraphinaMultilingualNeural",
+      "audio": "assets/audio/chapters/c4/c4_q10.mp3",
+      "text": "Wunderbar! Alle meine Blüten tanzen im Wind! Hinter mir liegt die Picknickwiese – lasst uns das größte Glückshof-Fest feiern!"
+    },
+    "c5_q1": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c5/c5_q1.mp3",
+      "text": "Endlich auf der Picknickwiese! Alle unsere Freunde haben eine tolle Idee, damit unser Fest richtig kuschelig wird."
+    },
+    "c5_q1_hint": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c5/c5_q1_hint.mp3",
+      "text": "Komm durch das bunte Blütentor auf die Picknickwiese!"
+    },
+    "c5_q2": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q2.mp3",
+      "text": "Ohne bunte Wimpel ist es kein richtiges Fest! Lass uns schnell eine fröhliche Wimpelkette knüpfen."
+    },
+    "c5_q2_hint": {
+      "section": "chapters",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q2_hint.mp3",
+      "text": "Sammel Wolle und Blumen und bastel an Lottas Tisch die Wimpelkette."
+    },
+    "c5_q3": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c5/c5_q3.mp3",
+      "text": "Damit es abends warm und golden leuchtet, bauen wir eine schicke Holzlaterne für die Festwiese!"
+    },
+    "c5_q3_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c5/c5_q3_hint.mp3",
+      "text": "Säg zwei Bretter und bau mit einer Sonnenblume die Laterne."
+    },
+    "c5_q4": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c5/c5_q4.mp3",
+      "text": "Und noch eine weiche Gartenbank, damit sich alle beim Geschichten-Erzählen hinsetzen können!"
+    },
+    "c5_q4_hint": {
+      "section": "chapters",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/chapters/c5/c5_q4_hint.mp3",
+      "text": "Bau an der Werkbank die Gartenbank und stell sie auf die Wiese."
+    },
+    "c5_q5": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q5.mp3",
+      "text": "Jetzt zum Festessen! Ich brauche einen richtig runden, lustigen Kürbis und eine frische Karotte aus deinem Garten."
+    },
+    "c5_q5_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q5_hint.mp3",
+      "text": "Pflanz einen Kürbis im Garten, gieß ihn und hol beide Gemüse ab."
+    },
+    "c5_q6": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q6.mp3",
+      "text": "Hinein in den großen Kessel! Die Kürbissuppe blubbert so gemütlich und riecht bis zum Teich."
+    },
+    "c5_q6_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q6_hint.mp3",
+      "text": "Koche die Kürbissuppe in Fridas Kessel."
+    },
+    "c5_q7": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q7.mp3",
+      "text": "Zum Nachtisch unser Meisterstück: ein großer Honig-Apfel-Kuchen für alle Freunde!"
+    },
+    "c5_q7_hint": {
+      "section": "chapters",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/chapters/c5/c5_q7_hint.mp3",
+      "text": "Hol Apfel, Mehl, Honig und ein Ei und back den großen Kuchen."
+    },
+    "c5_q8": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c5/c5_q8.mp3",
+      "text": "Stell Suppe und Kuchen auf den langen Tisch – und dann läute ganz fest unsere goldene Festglocke!"
+    },
+    "c5_q8_hint": {
+      "section": "chapters",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/chapters/c5/c5_q8_hint.mp3",
+      "text": "Tipp erst auf den Festtisch und dann auf die goldene Glocke."
+    },
+    "c5_q9": {
+      "section": "chapters",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/chapters/c5/c5_q9.mp3",
+      "text": "Hurra! Du hast den allerschönsten Glückshof der Welt gezaubert! Danke, dass du unser bester Freund bist!"
+    },
+    "c5_q10": {
+      "section": "chapters",
+      "speaker": "zauberbaum",
+      "voice": "de-DE-SeraphinaMultilingualNeural",
+      "audio": "assets/audio/chapters/c5/c5_q10.mp3",
+      "text": "Jetzt kannst du hier weiterspielen, so lange du magst. Es warten noch viele kleine Wünsche an der Tafel auf dich!"
+    },
+    "sq1_start": {
+      "section": "side_quests",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/side_quests/sq1_start.mp3",
+      "text": "Psst! Hinter dem Gartenbusch hoppelt ein scheues weißes Kaninchen! Leg zwei Karotten und einen Apfel vom Randbaum ins Körbchen."
+    },
+    "sq1_hint": {
+      "section": "side_quests",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/side_quests/sq1_hint.mp3",
+      "text": "Leg zwei Karotten und einen roten Apfel in das Körbchen am Busch."
+    },
+    "sq1_done": {
+      "section": "side_quests",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/side_quests/sq1_done.mp3",
+      "text": "Hui, schau mal! Das kleine Kaninchen Hoppel bleibt jetzt für immer bei uns!"
+    },
+    "sq2_start": {
+      "section": "side_quests",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/side_quests/sq2_start.mp3",
+      "text": "Gack, gack! Die kleinen blauen Vögel suchen ein gemütliches Häuschen. Bauen wir an Brumms Werkbank ein Vogelhaus für den Apfelbaum?"
+    },
+    "sq2_hint": {
+      "section": "side_quests",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/side_quests/sq2_hint.mp3",
+      "text": "Bastel das Vogelhaus bei Brumm und häng es in den Apfelbaum."
+    },
+    "sq2_done": {
+      "section": "side_quests",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/side_quests/sq2_done.mp3",
+      "text": "Zwitscher, zwitscher! Hörst du, wie fröhlich die Vögelchen über unserem Hof singen?"
+    },
+    "sq3_start": {
+      "section": "side_quests",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/side_quests/sq3_start.mp3",
+      "text": "Quak! Ich wollte schon immer einmal Kapitän sein! Baust du mir ein kleines Holzboot für den Teich?"
+    },
+    "sq3_hint": {
+      "section": "side_quests",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/side_quests/sq3_hint.mp3",
+      "text": "Mach bei Brumm ein kleines Boot und setz es ins Teichwasser."
+    },
+    "sq3_done": {
+      "section": "side_quests",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/side_quests/sq3_done.mp3",
+      "text": "Quak, ahoi! Ich bin der glücklichste Frosch-Kapitän der Welt! Hier ist eine leuchtende Seerose für dich!"
+    },
+    "sq4_start": {
+      "section": "side_quests",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq4_start.mp3",
+      "text": "Ein kleiner Aufpasser mit lustigem Hut würde unserem Kornfeld gut stehen! Basteln wir eine freundliche Vogelscheuche?"
+    },
+    "sq4_hint": {
+      "section": "side_quests",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq4_hint.mp3",
+      "text": "Bau die Vogelscheuche an Brumms Werkbank und stell sie ins Kornfeld."
+    },
+    "sq4_done": {
+      "section": "side_quests",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq4_done.mp3",
+      "text": "Hihi, schau mal wie freundlich sie winkt! Als Dankeschön bekommst du eine kleine Mini-Windmühle!"
+    },
+    "sq5_start": {
+      "section": "side_quests",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/side_quests/sq5_start.mp3",
+      "text": "Nach so viel Hämmern knurrt mein Bärenbauch! Findest du zwei braune Waldpilze auf dem Beerenpfad für eine leckere Pilzpfanne?"
+    },
+    "sq5_hint": {
+      "section": "side_quests",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/side_quests/sq5_hint.mp3",
+      "text": "Sammel zwei braune Pilze am Beerenpfad, koch sie bei Frida und bring sie Brumm."
+    },
+    "sq5_done": {
+      "section": "side_quests",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/side_quests/sq5_done.mp3",
+      "text": "Mmmhh, genau wie früher! Dafür schenke ich dir einen großen Picknickkorb und einen Pilz-Hocker!"
+    },
+    "sq6_start": {
+      "section": "side_quests",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/side_quests/sq6_start.mp3",
+      "text": "Hui, wenn der Wind über die Bäume pustet, kitzelt es am Hals! Webst du mir mit Lotta einen bunten Beeren-Schal?"
+    },
+    "sq6_hint": {
+      "section": "side_quests",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/side_quests/sq6_hint.mp3",
+      "text": "Bastel an Lottas Tisch den bunten Schal und schenk ihn Pip."
+    },
+    "sq6_done": {
+      "section": "side_quests",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/side_quests/sq6_done.mp3",
+      "text": "Ui, wie kuschelig und schick! Den zieh ich nie wieder aus! Hier sind drei Sonnenblumen-Samen für dich!"
+    },
+    "sq7_start": {
+      "section": "side_quests",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq7_start.mp3",
+      "text": "Für die Picknickwiese fehlt noch eine richtig weiche Decke zum Drauflegen. Machen wir zusammen eine Kuscheldecke?"
+    },
+    "sq7_hint": {
+      "section": "side_quests",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq7_hint.mp3",
+      "text": "Web die Kuscheldecke an meinem Tisch und gib sie mir."
+    },
+    "sq7_done": {
+      "section": "side_quests",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq7_done.mp3",
+      "text": "Mäh, so flauschig weich! Nimm meine Gold-Harke und den hübschen Blumen-Sonnenschirm dazu!"
+    },
+    "sq8_start": {
+      "section": "side_quests",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq8_start.mp3",
+      "text": "Mila und Lotta lieben Erdbeeren! Backen wir zwei kleine Törtchen und überraschen sie auf der Tierwiese?"
+    },
+    "sq8_hint": {
+      "section": "side_quests",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq8_hint.mp3",
+      "text": "Back zwei Erdbeertörtchen im Ofen und bring je eins zu Mila und Lotta."
+    },
+    "sq8_done": {
+      "section": "side_quests",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/side_quests/sq8_done.mp3",
+      "text": "So eine liebe Überraschung! Ab heute hängt dein glänzendes Meisterbäcker-Abzeichen an meinem Ofen!"
+    },
+    "rec_holzbrett": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_holzbrett.mp3",
+      "text": "Für ein Holzbrett brauchst du zwei kleine Äste."
+    },
+    "rec_gartenweg": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_gartenweg.mp3",
+      "text": "Für einen Gartenweg brauchst du zwei Flusskiesel."
+    },
+    "rec_zaun_set": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_zaun_set.mp3",
+      "text": "Für das Zaun-Set brauchst du zwei Holzbretter."
+    },
+    "rec_futterkrippe": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_futterkrippe.mp3",
+      "text": "Für die Futterkrippe brauchst du zwei Holzbretter und zwei Büschel Weizen."
+    },
+    "rec_brueckenbalken_pack": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_brueckenbalken_pack.mp3",
+      "text": "Für das Brückenpaket brauchst du drei Holzbretter und zwei Flusskiesel."
+    },
+    "rec_holzlaterne": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_holzlaterne.mp3",
+      "text": "Für eine Holzlaterne brauchst du zwei Holzbretter und eine Sonnenblume."
+    },
+    "rec_gartenbank": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_gartenbank.mp3",
+      "text": "Für die Gartenbank brauchst du drei Holzbretter und ein Wollknäuel."
+    },
+    "rec_vogelhaus": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_vogelhaus.mp3",
+      "text": "Für das Vogelhaus brauchst du zwei Holzbretter und eine bunte Blume."
+    },
+    "rec_vogelscheuche": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_vogelscheuche.mp3",
+      "text": "Für die Vogelscheuche brauchst du zwei Holzbretter, Weizen und Wolle."
+    },
+    "rec_kleines_holzboot": {
+      "section": "recipes",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/recipes/rec_kleines_holzboot.mp3",
+      "text": "Für das kleine Boot brauchst du ein Holzbrett und eine Blume."
+    },
+    "rec_mehl": {
+      "section": "recipes",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_mehl.mp3",
+      "text": "Für einen Sack Mehl brauchst du zwei Büschel Weizen."
+    },
+    "rec_karotten_muffin": {
+      "section": "recipes",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_karotten_muffin.mp3",
+      "text": "Für den Karotten-Muffin brauchst du eine Karotte, Mehl und ein Ei."
+    },
+    "rec_beerenmarmelade": {
+      "section": "recipes",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_beerenmarmelade.mp3",
+      "text": "Für die Beerenmarmelade brauchst du zwei Waldbeeren und Honig."
+    },
+    "rec_fest_kuerbissuppe": {
+      "section": "recipes",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_fest_kuerbissuppe.mp3",
+      "text": "Für die Kürbissuppe brauchst du einen Kürbis, eine Karotte und Teichwasser."
+    },
+    "rec_honig_apfel_kuchen": {
+      "section": "recipes",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_honig_apfel_kuchen.mp3",
+      "text": "Für den großen Kuchen brauchst du einen Apfel, Mehl, Honig und ein Ei."
+    },
+    "rec_pilzpfanne": {
+      "section": "recipes",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_pilzpfanne.mp3",
+      "text": "Für Brumms Pilzpfanne brauchst du zwei Waldpilze und eine Karotte."
+    },
+    "rec_erdbeertoertchen": {
+      "section": "recipes",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_erdbeertoertchen.mp3",
+      "text": "Für die Erdbeertörtchen brauchst du zwei Erdbeeren und Mehl."
+    },
+    "rec_blumenkranz": {
+      "section": "recipes",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_blumenkranz.mp3",
+      "text": "Für den Blumenkranz brauchst du drei bunte Wiesenblumen."
+    },
+    "rec_gluecks_blueten_trank": {
+      "section": "recipes",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_gluecks_blueten_trank.mp3",
+      "text": "Für den Glücks-Trank brauchst du eine Sonnenblume, Teichwasser und Honig."
+    },
+    "rec_wimpelkette": {
+      "section": "recipes",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_wimpelkette.mp3",
+      "text": "Für die Wimpelkette brauchst du zwei Wolle und zwei Wiesenblumen."
+    },
+    "rec_bunter_schal": {
+      "section": "recipes",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_bunter_schal.mp3",
+      "text": "Für Pips bunten Schal brauchst du zwei Wolle und eine Waldbeere."
+    },
+    "rec_kuscheldecke": {
+      "section": "recipes",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/recipes/rec_kuscheldecke.mp3",
+      "text": "Für die Kuscheldecke brauchst du zwei Wolle und eine Wiesenblume."
+    },
+    "loc_hofmitte": {
+      "section": "locations",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/locations/loc_hofmitte.mp3",
+      "text": "Das ist die Hofmitte. Von hier aus kannst du überall hinlaufen!"
+    },
+    "loc_innen_wohnhaus": {
+      "section": "locations",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/locations/loc_innen_wohnhaus.mp3",
+      "text": "Willkommen in deinem gemütlichen Zuhause! Hier kannst du Andenken aufstellen – und im weichen Bett schlafen wir, wenn wir Pause machen."
+    },
+    "loc_gemuesegarten": {
+      "section": "locations",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/locations/loc_gemuesegarten.mp3",
+      "text": "Willkommen im Gemüsegarten! Hier wachsen die leckersten Sachen."
+    },
+    "loc_tierwiese": {
+      "section": "locations",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/locations/loc_tierwiese.mp3",
+      "text": "Auf der Tierwiese ist es schön weich und grün!"
+    },
+    "loc_innen_tierstall": {
+      "section": "locations",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/locations/loc_innen_tierstall.mp3",
+      "text": "Gack, gack! Wie warm und kuschelig es hier im Stall auf dem weichen Heu ist!"
+    },
+    "loc_holzwerkstatt": {
+      "section": "locations",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/locations/loc_holzwerkstatt.mp3",
+      "text": "Willkommen in meiner Werkstatt! Hier riecht es immer gut nach frischem Holz."
+    },
+    "loc_innen_werkstatt": {
+      "section": "locations",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/locations/loc_innen_werkstatt.mp3",
+      "text": "Ho ho, komm rein ins Trockene! Hier an meiner großen Werkbank bauen wir alles zusammen."
+    },
+    "loc_kornfeld_apfelwiese": {
+      "section": "locations",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/locations/loc_kornfeld_apfelwiese.mp3",
+      "text": "Schau mal, wie golden der Weizen hier in der Sonne glänzt!"
+    },
+    "loc_muehle_backkueche": {
+      "section": "locations",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/locations/loc_muehle_backkueche.mp3",
+      "text": "In meiner Mühle drehen sich die Flügel und im Ofen duftet es wunderbar!"
+    },
+    "loc_innen_backstube": {
+      "section": "locations",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/locations/loc_innen_backstube.mp3",
+      "text": "Hui, mach die Tür zu, es duftet nach frischem Kuchen! Hier drinnen wird gebacken und gerührt."
+    },
+    "loc_waldteich": {
+      "section": "locations",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/locations/loc_waldteich.mp3",
+      "text": "Quak! Psst, am Waldteich glitzert das Wasser immer herrlich ruhig!"
+    },
+    "loc_blumenhuegel": {
+      "section": "locations",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/locations/loc_blumenhuegel.mp3",
+      "text": "Oh, so viele Farben! Der Blumenhügel ist mein allerliebster Ort."
+    },
+    "loc_beerenpfad": {
+      "section": "locations",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/locations/loc_beerenpfad.mp3",
+      "text": "Hier verstecken sich die süßesten Beeren und braune Pilze im ganzen Wald!"
+    },
+    "loc_picknickwiese": {
+      "section": "locations",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/locations/loc_picknickwiese.mp3",
+      "text": "Auf der Picknickwiese ist immer Platz für eine Pause und ein lustiges Fest!"
+    },
+    "loc_glitzersee": {
+      "section": "locations",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/locations/loc_glitzersee.mp3",
+      "text": "Quak, willkommen am großen Glitzersee! Hier kannst du mit dem roten Boot paddeln, bunte Fische angeln und die geheime Blumen-Insel besuchen!"
+    },
+    "loc_glitzerhoehle": {
+      "section": "locations",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/locations/loc_glitzerhoehle.mp3",
+      "text": "Ho ho, willkommen in unserer gemütlichen Glitzerhöhle! Klopf einfach an die Steine und funkelnden Kristalle, morgen wachsen wieder neue!"
+    },
+    "amb_plant_1": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_plant_1.mp3",
+      "text": "Plopp! Da schläft der kleine Samen in der Erde."
+    },
+    "amb_plant_2": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_plant_2.mp3",
+      "text": "Toll eingepflanzt! Jetzt noch ein bisschen Wasser dazu."
+    },
+    "amb_water_1": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_water_1.mp3",
+      "text": "Plitsch, platsch! Jetzt trinkt die Pflanze ganz zufrieden."
+    },
+    "amb_water_2": {
+      "section": "ambient",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/ambient/amb_water_2.mp3",
+      "text": "Ui, das glitzert aber schön im Sonnenlicht!"
+    },
+    "amb_harvest_1": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_harvest_1.mp3",
+      "text": "Plopp! Was für eine tolle Ernte!"
+    },
+    "amb_harvest_2": {
+      "section": "ambient",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/ambient/amb_harvest_2.mp3",
+      "text": "Jippie! Die sieht richtig knackig und lecker aus!"
+    },
+    "amb_craft_wood": {
+      "section": "ambient",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/ambient/amb_craft_wood.mp3",
+      "text": "Klopf, klopf, fertig! Richtig gute Handwerksarbeit!"
+    },
+    "amb_craft_mill": {
+      "section": "ambient",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/ambient/amb_craft_mill.mp3",
+      "text": "Rumpel, pumpel – schon rieselt frisches, weißes Mehl!"
+    },
+    "amb_craft_bake": {
+      "section": "ambient",
+      "speaker": "frida",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/ambient/amb_craft_bake.mp3",
+      "text": "Ding! Mmmhh, wie das hier duftet!"
+    },
+    "amb_craft_loom": {
+      "section": "ambient",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/ambient/amb_craft_loom.mp3",
+      "text": "Mäh, wie hübsch und bunt das geworden ist!"
+    },
+    "amb_pet_mila": {
+      "section": "ambient",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/ambient/amb_pet_mila.mp3",
+      "text": "Gack, gack, das kitzelt unter den Federn!"
+    },
+    "amb_pet_lotta": {
+      "section": "ambient",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/ambient/amb_pet_lotta.mp3",
+      "text": "Mäh! Ich liebe es, wenn du meine weiche Wolle streichelst."
+    },
+    "amb_pet_hoppel": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_pet_hoppel.mp3",
+      "text": "Hihi, Hoppel wackelt ganz fröhlich mit seinen langen Ohren!"
+    },
+    "amb_collect_egg_nest": {
+      "section": "ambient",
+      "speaker": "mila",
+      "voice": "de-DE-AmalaNeural",
+      "audio": "assets/audio/ambient/amb_collect_egg_nest.mp3",
+      "text": "Gack, gack! Im warmen Heunest wartet ein frisches Ei auf dich!"
+    },
+    "amb_collect_wool_corner": {
+      "section": "ambient",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/ambient/amb_collect_wool_corner.mp3",
+      "text": "Mäh! Hier in meiner Strohecke habe ich ein ganz weiches Wollknäuel für dich!"
+    },
+    "amb_bed_save": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_bed_save.mp3",
+      "text": "Zeit für ein kleines Nickerchen? Dein ganzer Hof ist sicher gespeichert!"
+    },
+    "amb_board_hint": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_board_hint.mp3",
+      "text": "Schau mal an die kleine Pinnwand in der Hofmitte – dort wartet ein neuer Wunsch!"
+    },
+    "amb_deco_placed": {
+      "section": "ambient",
+      "speaker": "lotta",
+      "voice": "de-DE-KatjaNeural",
+      "audio": "assets/audio/ambient/amb_deco_placed.mp3",
+      "text": "Oh, genau an der Stelle sieht es richtig gemütlich aus!"
+    },
+    "amb_idle_hint": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_idle_hint.mp3",
+      "text": "Lass dir ganz viel Zeit! Wenn du wissen willst, was als Nächstes dran ist, tipp einfach auf den kleinen Lautsprecher!"
+    },
+    "amb_good_night": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/amb_good_night.mp3",
+      "text": "Bis zum nächsten Mal! Deine Pflanzen warten hier ganz brav auf dich. Schlaf schön!"
+    },
+    "m4_verkaufsbox": {
+      "section": "ambient",
+      "speaker": "bibo",
+      "voice": "de-DE-FlorianMultilingualNeural",
+      "audio": "assets/audio/ambient/m4_verkaufsbox.mp3",
+      "text": "Leg einfach alles rein, was du verkaufen möchtest. Abends wird die Box geleert und du bekommst Goldmünzen!"
+    },
+    "m4_day_end": {
+      "section": "ambient",
+      "speaker": "zauberbaum",
+      "voice": "de-DE-SeraphinaMultilingualNeural",
+      "audio": "assets/audio/ambient/m4_day_end.mp3",
+      "text": "Gute Nacht, kleiner Hof. Alle gegossenen Pflanzen wachsen bis morgen weiter und die Verkaufsbox schenkt dir funkelndes Gold."
+    },
+    "m4_boat_start": {
+      "section": "ambient",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/ambient/m4_boat_start.mp3",
+      "text": "Ahoi, wie schön das Boot wippt! Paddel hinüber zur kleinen Blumen-Insel in der Mitte!"
+    },
+    "m4_fish_catch": {
+      "section": "ambient",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/ambient/m4_fish_catch.mp3",
+      "text": "Platsch und hurra, du hast einen tollen Fisch gefangen! Der schwimmt später auch in deinem Aquarium!"
+    },
+    "m4_evening_fish_hint": {
+      "section": "ambient",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/ambient/m4_evening_fish_hint.mp3",
+      "text": "Sieh mal abends am Glitzersee nach, dort habe ich besonders seltene Fische springen sehen!"
+    },
+    "m4_mine_crystal": {
+      "section": "ambient",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/ambient/m4_mine_crystal.mp3",
+      "text": "Wow, was für ein funkelnder Kristall! Der glitzert im Kristall-Regal einfach wunderbar!"
+    },
+    "m4_house_2": {
+      "section": "ambient",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/ambient/m4_house_2.mp3",
+      "text": "Ho ho, dein neues großes Bauernhaus mit Küche ist fertig! Viel Freude darin!"
+    },
+    "m4_house_3": {
+      "section": "ambient",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/ambient/m4_house_3.mp3",
+      "text": "Hurra, die prächtige grüne Glückshof-Villa ist fertig! Mit Spielecke und großer Treppe!"
+    },
+    "m4_aquarium": {
+      "section": "ambient",
+      "speaker": "quaki",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/ambient/m4_aquarium.mp3",
+      "text": "Oh wie toll, dein eigenes Aquarium steht im Haus! Alle deine gefangenen Fische schwimmen jetzt dort!"
+    },
+    "m4_crystal_shelf": {
+      "section": "ambient",
+      "speaker": "brumm",
+      "voice": "de-DE-ConradNeural",
+      "audio": "assets/audio/ambient/m4_crystal_shelf.mp3",
+      "text": "Ein schickes Holzregal für deine ganzen Schätze aus der Glitzerhöhle!"
+    },
+    "m4_island_chest": {
+      "section": "ambient",
+      "speaker": "pip",
+      "voice": "de-DE-KillianNeural",
+      "audio": "assets/audio/ambient/m4_island_chest.mp3",
+      "text": "Ui, eine echte Schatztruhe auf der Blumen-Insel! Morgen liegt wieder ein neuer Schatz darin!"
+    }
+  }
+}

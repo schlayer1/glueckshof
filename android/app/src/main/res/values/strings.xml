@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Der kleine Glückshof</string>
+    <string name="title_activity_main">Der kleine Glückshof</string>
+    <string name="package_name">de.glueckshof.levi</string>
+    <string name="custom_url_scheme">de.glueckshof.levi</string>
+</resources>

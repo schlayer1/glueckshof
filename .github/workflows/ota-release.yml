@@ -1,0 +1,163 @@
+name: OTA Live Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'README.md'
+      - '*.md'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Optionale Versionsnummer (leer = automatische Patch-Erhöhung)'
+        required: false
+        default: ''
+      notes:
+        description: 'Kurze Beschreibung für das Update'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish-ota:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck & run test suite
+        run: npx tsc --noEmit && npm test
+
+      - name: Determine next OTA version
+        id: ver
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          INPUT_NOTES: ${{ github.event.inputs.notes }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          node - <<'EOF'
+          const fs = require('fs');
+          const https = require('https');
+
+          function cmp(a, b) {
+            const pa = a.replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+            const pb = b.replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+            for (let i = 0; i < 3; i++) {
+              if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+              if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+            }
+            return 0;
+          }
+
+          function bumpPatch(v) {
+            const p = v.replace(/^v/i, '').split('.').map(n => parseInt(n, 10) || 0);
+            return `${p[0] || 0}.${p[1] || 0}.${(p[2] || 0) + 1}`;
+          }
+
+          function fetchJson(url) {
+            return new Promise((resolve) => {
+              https.get(url, (res) => {
+                if (res.statusCode !== 200) { resolve(null); return; }
+                let raw = '';
+                res.on('data', (c) => (raw += c));
+                res.on('end', () => {
+                  try { resolve(JSON.parse(raw)); } catch { resolve(null); }
+                });
+              }).on('error', () => resolve(null));
+            });
+          }
+
+          (async () => {
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            const pkgVer = (pkg.version || '0.1.0').replace(/^v/i, '');
+            const otaUrl = `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY}/ota/version.json?t=${Date.now()}`;
+            const curOta = await fetchJson(otaUrl);
+            const curVer = curOta?.version?.replace(/^v/i, '') || null;
+
+            let nextVer = (process.env.INPUT_VERSION || '').trim().replace(/^v/i, '');
+            if (!nextVer) {
+              if (!curVer) {
+                nextVer = pkgVer;
+              } else if (cmp(pkgVer, curVer) > 0) {
+                nextVer = pkgVer;
+              } else {
+                nextVer = bumpPatch(curVer);
+              }
+            }
+
+            const notes = (process.env.INPUT_NOTES || process.env.COMMIT_MSG || `Update v${nextVer}`)
+              .split('\n')[0]
+              .trim();
+
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${nextVer}\n`);
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `notes=${notes}\n`);
+            console.log(`Resolved OTA version: v${nextVer} (pkg=${pkgVer}, liveOta=${curVer || 'none'})`);
+          })();
+          EOF
+
+      - name: Build Capacitor bundle & zip
+        env:
+          OTA_VER: ${{ steps.ver.outputs.version }}
+        run: |
+          CAPACITOR_BUILD=true VITE_APP_VERSION="$OTA_VER" npx vite build
+          (cd dist && zip -qr ../bundle.zip .)
+          ls -lh bundle.zip
+
+      - name: Publish GitHub Release v${{ steps.ver.outputs.version }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OTA_VER: ${{ steps.ver.outputs.version }}
+          OTA_NOTES: ${{ steps.ver.outputs.notes }}
+        run: |
+          TAG="v${OTA_VER}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" bundle.zip --clobber
+          else
+            gh release create "$TAG" bundle.zip --title "Der kleine Glückshof ${TAG}" --notes "$OTA_NOTES"
+          fi
+
+      - name: Update ota/version.json
+        env:
+          OTA_VER: ${{ steps.ver.outputs.version }}
+          OTA_NOTES: ${{ steps.ver.outputs.notes }}
+        run: |
+          BUNDLE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/v${OTA_VER}/bundle.zip"
+          PUBLISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git ls-remote --exit-code --heads origin ota >/dev/null 2>&1; then
+            git fetch origin ota
+            git checkout -B ota origin/ota
+          else
+            git checkout --orphan ota
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          node -e "
+            const fs = require('fs');
+            fs.writeFileSync('version.json', JSON.stringify({
+              version: process.argv[1],
+              url: process.argv[2],
+              notes: process.argv[3],
+              publishedAt: process.argv[4]
+            }, null, 2) + '\n');
+          " "$OTA_VER" "$BUNDLE_URL" "$OTA_NOTES" "$PUBLISHED_AT"
+
+          git add version.json
+          if ! git diff --cached --quiet; then
+            git commit -m "OTA v${OTA_VER}"
+            git push origin ota
+          fi
