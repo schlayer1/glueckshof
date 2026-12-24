@@ -67,16 +67,9 @@ jobs:
           }
 
           function fetchJson(url) {
-            return new Promise((resolve) => {
-              https.get(url, (res) => {
-                if (res.statusCode !== 200) { resolve(null); return; }
-                let raw = '';
-                res.on('data', (c) => (raw += c));
-                res.on('end', () => {
-                  try { resolve(JSON.parse(raw)); } catch { resolve(null); }
-                });
-              }).on('error', () => resolve(null));
-            });
+            return fetch(url, { signal: AbortSignal.timeout(5000) })
+              .then((res) => (res.ok ? res.json() : null))
+              .catch(() => null);
           }
 
           (async () => {
@@ -104,6 +97,7 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `version=${nextVer}\n`);
             fs.appendFileSync(process.env.GITHUB_OUTPUT, `notes=${notes}\n`);
             console.log(`Resolved OTA version: v${nextVer} (pkg=${pkgVer}, liveOta=${curVer || 'none'})`);
+            process.exit(0);
           })();
           EOF
 
