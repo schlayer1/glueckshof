@@ -1,0 +1,6 @@
+{
+  "version": "0.1.0",
+  "url": "https://github.com/schlayer1/glueckshof/releases/download/v0.1.0/bundle.zip",
+  "notes": "Fix Node 22 fetch timeout in OTA version step",
+  "publishedAt": "2026-12-24T12:24:45Z"
+}
