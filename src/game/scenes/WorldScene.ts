@@ -29,6 +29,7 @@ import {
   canCompleteBasketSideQuest,
   completeActiveQuest,
   consumeRepairItem,
+  describeActiveQuestStep,
   emitAction,
   getNextHopLocation,
   isDialogueOnlyQuest,
@@ -93,9 +94,14 @@ export class WorldScene extends Phaser.Scene {
   private weedSprites = new Map<string, Phaser.GameObjects.Sprite>();
   private pickupSprites = new Map<string, Phaser.GameObjects.Sprite>();
   private questArrow!: Phaser.GameObjects.Image;
+  private edgeBadge!: Phaser.GameObjects.Container;
   private edgePointer!: Phaser.GameObjects.Image;
+  private edgeBadgeIcon!: Phaser.GameObjects.Image;
+  private edgeBadgeLabel!: Phaser.GameObjects.Text;
   private tapMarker!: Phaser.GameObjects.Graphics;
   private highlightRing!: Phaser.GameObjects.Graphics;
+  private playerShadow!: Phaser.GameObjects.Ellipse;
+  private movingShadows: Array<{ target: Phaser.GameObjects.Sprite; shadow: Phaser.GameObjects.Ellipse; offsetY: number }> = [];
 
   private hud!: HudOverlay;
   private dialogue!: DialogueOverlay;
@@ -346,12 +352,25 @@ export class WorldScene extends Phaser.Scene {
     this.worldGroup = this.add.group();
     this.tapMarker = this.add.graphics().setDepth(950);
     this.highlightRing = this.add.graphics().setDepth(8);
-    this.questArrow = this.add.image(0, 0, 'fx_arrow').setDepth(9999).setVisible(false);
-    this.edgePointer = this.add
-      .image(0, 0, 'fx_arrow')
+    this.questArrow = this.add.image(0, 0, 'fx_arrow').setScale(1.35).setDepth(9999).setVisible(false);
+
+    const badgeBg = this.add.circle(0, 0, 20, 0xffe680, 0.96).setStrokeStyle(3, 0x3a212e);
+    this.edgeBadgeIcon = this.add.image(0, 0, 'fx_arrow').setDisplaySize(24, 24);
+    this.edgePointer = this.add.image(0, -28, 'fx_arrow').setScale(1.2);
+    this.edgeBadgeLabel = this.add
+      .text(0, 26, '', {
+        fontFamily: 'system-ui, sans-serif',
+        fontSize: '12px',
+        fontStyle: 'bold',
+        color: '#fff6e0',
+        backgroundColor: '#3a212e',
+        padding: { x: 6, y: 2 },
+      })
+      .setOrigin(0.5, 0);
+    this.edgeBadge = this.add
+      .container(0, 0, [badgeBg, this.edgeBadgeIcon, this.edgePointer, this.edgeBadgeLabel])
       .setScrollFactor(0)
       .setDepth(9998)
-      .setScale(1.1)
       .setVisible(false);
     this.eveningTint = this.add
       .rectangle(0, 0, 4000, 3000, 0xff8c42, 0)
@@ -528,6 +547,7 @@ export class WorldScene extends Phaser.Scene {
   private loadMap(locId: string, spawnTx: number, spawnTy: number): void {
     this.worldGroup.clear(true, true);
     this.pollenSprites = [];
+    this.movingShadows = [];
     this.interactables = [];
     this.propSprites.clear();
     this.plotSoilSprites.clear();
@@ -713,6 +733,38 @@ export class WorldScene extends Phaser.Scene {
       }
       if (prop.id === 'insel_truhe' && this.state.islandChestOpenedDay === this.state.dayNumber) {
         sp.setAlpha(0.65);
+      }
+
+      // Ground contact shadow for upright props (skip ground-flat, wall-mounted, ghost spots & pre-shadowed NPCs)
+      const isWallMount = map.type === 'interior' && prop.y <= 3.2;
+      const isPreShadowedNpc = ['bibo', 'brumm', 'frida', 'pip', 'bibo_fest', 'brumm_fest', 'frida_fest', 'pip_fest', 'ws_brumm', 'bs_frida'].includes(prop.id);
+      const isGhostSpot =
+        prop.id === 'futterkrippe_spot' ||
+        prop.id === 'vogelscheuche_spot' ||
+        prop.id === 'boot_spot' ||
+        prop.id === 'wimpel_spot' ||
+        prop.id === 'laterne_spot' ||
+        prop.id === 'bank_spot' ||
+        prop.id === 'schirm_spot';
+      if (prop.layer !== 'ground' && !isWallMount && !isPreShadowedNpc && !isGhostSpot) {
+        const isTree = tex.includes('tree_') || tex.includes('zauberbaum');
+        const isBuilding = tex.includes('house') || tex.includes('barn') || tex.includes('coop') || tex.includes('shed') || tex.includes('greenhouse') || tex.includes('cottage') || tex.includes('lodge') || tex.includes('treehouse') || tex.includes('windmill') || tex.includes('cave_granite') || tex.includes('cave_snowy');
+        const rawW = sp.displayWidth || 16;
+        const sw = isTree
+          ? Phaser.Math.Clamp(rawW * 0.62, 16, 46)
+          : isBuilding
+            ? Phaser.Math.Clamp(rawW * 0.86, 26, 86)
+            : Phaser.Math.Clamp(rawW * 0.78, 10, 44);
+        const sh = isTree
+          ? Phaser.Math.Clamp(sw * 0.32, 6, 13)
+          : isBuilding
+            ? Phaser.Math.Clamp(sw * 0.24, 9, 18)
+            : Phaser.Math.Clamp(sw * 0.34, 4, 12);
+        const shadowY = prop.y * TILE_SIZE - (prop.originY === 0.5 ? 0 : 1);
+        const shObj = this.add
+          .ellipse(prop.x * TILE_SIZE, shadowY, sw, sh, 0x1a1317, isBuilding ? 0.26 : 0.22)
+          .setDepth(Math.max(4, sp.depth - 0.5));
+        this.worldGroup.add(shObj);
       }
 
       // Translucent cue ghosts until placed!
@@ -1048,6 +1100,21 @@ export class WorldScene extends Phaser.Scene {
       sp.play(animKey);
       this.worldGroup.add(sp);
 
+      const isGroundAnimal =
+        /^(cow|sheep|pig|dog|cat|chicken|chick|bunny|frog)/.test(rawName) ||
+        ['mountain_goat_walk', 'hedgehog_walk', 'fawn_walk', 'red_fox_idle', 'otter_walk', 'turtle_walk', 'snowy_owl_idle'].includes(rawName);
+      if (isGroundAnimal) {
+        const sw = Phaser.Math.Clamp((sp.displayWidth || 18) * 0.72, 10, 32);
+        const sh = Phaser.Math.Clamp(sw * 0.34, 4, 10);
+        const shadow = this.add
+          .ellipse(wx, wy - 1, sw, sh, 0x1a1317, 0.24)
+          .setDepth(Math.max(4, sp.depth - 0.5));
+        this.worldGroup.add(shadow);
+        if (ap.patrol) {
+          this.movingShadows.push({ target: sp, shadow, offsetY: -1 });
+        }
+      }
+
       if (ap.glow && this.textures.exists(ap.glow)) {
         const g = this.add
           .image(wx, wy - 10, ap.glow)
@@ -1199,6 +1266,10 @@ export class WorldScene extends Phaser.Scene {
       const sp = this.add.sprite(wx, wy, tex).setDepth(wy);
       if (pk.item === 'wood') sp.setScale(0.72);
       this.worldGroup.add(sp);
+      const pkShadow = this.add
+        .ellipse(wx, wy + 5, 11, 4, 0x1a1317, 0.2)
+        .setDepth(Math.max(4, wy - 0.5));
+      this.worldGroup.add(pkShadow);
       this.pickupSprites.set(pk.id, sp);
       this.tweens.add({
         targets: sp,
@@ -1237,7 +1308,12 @@ export class WorldScene extends Phaser.Scene {
       }
     }
 
-    // 11. Levi player sprite
+    // 11. Levi player sprite + contact shadow
+    this.playerShadow = this.add
+      .ellipse(spawnTx * TILE_SIZE, spawnTy * TILE_SIZE, 14, 5.5, 0x1a1317, 0.26)
+      .setDepth(Math.max(4, spawnTy * TILE_SIZE - 0.5));
+    this.worldGroup.add(this.playerShadow);
+
     this.player = this.add
       .sprite(spawnTx * TILE_SIZE, spawnTy * TILE_SIZE, 'char_farmer_idle_down')
       .setOrigin(0.5, 0.92)
@@ -1273,6 +1349,24 @@ export class WorldScene extends Phaser.Scene {
     const w = map.width;
     const h = map.height;
     const tileKey = getSeasonalTileKey(this.getCurrentSeason());
+
+    if (map.tiledTileLayers && map.tiledTileLayers.length > 0) {
+      const sortedLayers = [...map.tiledTileLayers].sort((a, b) => a.depth - b.depth);
+      const rt = this.add.renderTexture(0, 0, w * TILE_SIZE, h * TILE_SIZE).setOrigin(0, 0).setDepth(0);
+      rt.beginDraw();
+      for (const layer of sortedLayers) {
+        for (let ty = 0; ty < h; ty++) {
+          for (let tx = 0; tx < w; tx++) {
+            const gid = layer.data[ty * w + tx] ?? 0;
+            if (gid <= 0) continue;
+            rt.batchDrawFrame(tileKey, gid - 1, tx * TILE_SIZE, ty * TILE_SIZE);
+          }
+        }
+      }
+      rt.endDraw();
+      this.worldGroup.add(rt);
+      return;
+    }
 
     for (let ty = 0; ty < h; ty++) {
       for (let tx = 0; tx < w; tx++) {
@@ -1331,6 +1425,11 @@ export class WorldScene extends Phaser.Scene {
     const isCave = map.id === 'glitzerhoehle';
     const isGh = map.id === 'innen_gewaechshaus';
     const isTh = map.id === 'innen_baumhaus';
+    const rt = this.add
+      .renderTexture(0, 0, map.width * TILE_SIZE, map.height * TILE_SIZE)
+      .setOrigin(0, 0)
+      .setDepth(0);
+    rt.beginDraw();
     for (let ty = 0; ty < map.height; ty++) {
       for (let tx = 0; tx < map.width; tx++) {
         let key = isCave
@@ -1343,7 +1442,7 @@ export class WorldScene extends Phaser.Scene {
         if (ty === 0) key = isCave ? 'cave_wall_top' : isGh ? 'gh_wall_top' : isTh ? 'th_wall_top' : 'int_wall_top';
         else if (ty === 1) key = isCave ? 'cave_wall_mid' : isGh ? 'gh_wall_top' : isTh ? 'th_wall_top' : 'int_wall_mid';
         else if (ty === 2) key = isCave ? 'cave_wall_base' : isGh ? 'gh_wall_base' : isTh ? 'th_wall_base' : 'int_wall_base';
-        this.worldGroup.add(this.add.image(tx * TILE_SIZE + 8, ty * TILE_SIZE + 8, key).setDepth(0));
+        rt.batchDrawFrame(key, undefined, tx * TILE_SIZE, ty * TILE_SIZE);
       }
     }
     if (isCave && map.hasPond) {
@@ -1351,10 +1450,12 @@ export class WorldScene extends Phaser.Scene {
       for (let ty = 0; ty < map.height; ty++) {
         for (let tx = 0; tx < map.width; tx++) {
           if (!fn(tx, ty)) continue;
-          this.worldGroup.add(this.add.image(tx * TILE_SIZE + 8, ty * TILE_SIZE + 8, 'cave_water').setDepth(2));
+          rt.batchDrawFrame('cave_water', undefined, tx * TILE_SIZE, ty * TILE_SIZE);
         }
       }
     }
+    rt.endDraw();
+    this.worldGroup.add(rt);
     if (map.hasStraw) {
       // Draw warm wooden-bordered golden straw bedding without exterior grass edge tiles!
       const fn = map.hasStraw;
@@ -3060,24 +3161,120 @@ export class WorldScene extends Phaser.Scene {
     return false;
   }
 
+  private resolvePhaserIconKey(iconId: string): string {
+    const candidates = [
+      iconId,
+      `prop_${iconId}`,
+      `prop_icon_${iconId}`,
+      `ex_${iconId}`,
+      iconId === 'wild_berry' ? 'ex_red_berries' : '',
+      iconId === 'honey' ? 'ex_honey_jar' : '',
+      iconId === 'mushroom' ? 'ex_mushroom_brown' : '',
+      iconId === 'wood' ? 'prop_log' : '',
+      iconId === 'pebble' ? 'prop_pebbles' : '',
+      iconId === 'meadow_flower' ? 'prop_flowers_mixed' : '',
+      iconId === 'weed' ? 'prop_grass_tall' : '',
+      iconId === 'sunflower' ? 'prop_sunflower' : '',
+      iconId === 'watering_can_full' ? 'watering_can' : '',
+      'fx_arrow',
+    ];
+    for (const c of candidates) {
+      if (c && this.textures.exists(c)) return c;
+    }
+    return 'fx_arrow';
+  }
+
+  private playFootstepForPosition(): void {
+    if (this.isBoating) return;
+    const jitter = 0.94 + Math.random() * 0.12;
+    if (this.isRidingPony) {
+      audioManager.playSfx('step_dirt', { playbackRate: 0.78 + Math.random() * 0.1, volumeScale: 0.85 });
+      return;
+    }
+
+    const tx = Math.floor(this.player.x / TILE_SIZE);
+    const ty = Math.floor(this.player.y / TILE_SIZE);
+
+    // Outdoor wooden piers & repaired bridge
+    const onWoodDock =
+      (this.mapDef.id === 'holzwerkstatt' &&
+        this.state.worldFlags.repairedTargets.includes('broken_bridge') &&
+        tx >= 38 &&
+        tx <= 42 &&
+        ty >= 17 &&
+        ty <= 21) ||
+      (this.mapDef.id === 'waldteich' && tx >= 15 && tx <= 18 && ty >= 18 && ty <= 21) ||
+      (this.mapDef.id === 'glitzersee' &&
+        ((tx >= 23 && tx <= 25 && ty >= 10 && ty <= 13) ||
+          (tx >= 23 && tx <= 25 && ty >= 17 && ty <= 19)));
+    if (onWoodDock) {
+      audioManager.playSfx('step_wood', { playbackRate: jitter });
+      return;
+    }
+
+    if (this.mapDef.type === 'interior') {
+      if (this.mapDef.id === 'glitzerhoehle') {
+        audioManager.playSfx('step_dirt', { playbackRate: 1.14 + Math.random() * 0.1, volumeScale: 0.9 });
+        return;
+      }
+      if (this.mapDef.id === 'innen_tierstall' && this.mapDef.hasStraw?.(tx, ty)) {
+        audioManager.playSfx('step_grass', { playbackRate: 0.84 + Math.random() * 0.08, volumeScale: 0.82 });
+        return;
+      }
+      if (this.mapDef.id === 'innen_gewaechshaus') {
+        const onPlot = this.mapDef.gardenPlots?.some((p) => p.tx === tx && p.ty === ty);
+        audioManager.playSfx('step_dirt', {
+          playbackRate: onPlot ? jitter : 1.12 + Math.random() * 0.08,
+          volumeScale: 0.9,
+        });
+        return;
+      }
+      audioManager.playSfx('step_wood', { playbackRate: jitter });
+      return;
+    }
+
+    if (this.mapDef.hasCobble?.(tx, ty)) {
+      audioManager.playSfx('step_dirt', { playbackRate: 1.14 + Math.random() * 0.1, volumeScale: 0.92 });
+      return;
+    }
+    if (this.mapDef.hasStraw?.(tx, ty)) {
+      audioManager.playSfx('step_grass', { playbackRate: 0.85 + Math.random() * 0.08, volumeScale: 0.82 });
+      return;
+    }
+    const onPlot = this.mapDef.gardenPlots?.some((p) => p.tx === tx && p.ty === ty);
+    if (this.mapDef.hasPath?.(tx, ty) || this.mapDef.hasDecoFarm?.(tx, ty) || onPlot) {
+      audioManager.playSfx('step_dirt', { playbackRate: jitter });
+      return;
+    }
+    const isWinter = this.getCurrentSeason() === 'winter';
+    audioManager.playSfx('step_grass', { playbackRate: isWinter ? 1.08 + Math.random() * 0.08 : jitter });
+  }
+
   private updateQuestHighlight(time: number): void {
     this.highlightRing.clear();
     const resolved = resolveActiveQuestTarget(this.state);
     if (!resolved) {
       this.questArrow.setVisible(false);
-      this.edgePointer.setVisible(false);
+      this.edgeBadge.setVisible(false);
       return;
     }
 
+    const stepSummary = describeActiveQuestStep(this.state);
     let targetPos: { x: number; y: number } | null = null;
+    let badgeText = stepSummary?.label ?? '';
+    let badgeIconKey = this.resolvePhaserIconKey(stepSummary?.icon ?? 'fx_arrow');
 
     if (resolved.location !== this.state.currentLocation) {
       const hop = getNextHopLocation(this.state, this.state.currentLocation, resolved.location);
       const ex =
-        this.mapDef.exits.find((e) => !e.locked && e.targetLocation === hop) ??
-        this.mapDef.exits.find((e) => !e.locked && e.targetLocation === resolved.location) ??
-        this.mapDef.exits.find((e) => !e.locked);
-      if (ex) targetPos = { x: (ex.x + ex.w / 2) * TILE_SIZE, y: (ex.y + ex.h / 2) * TILE_SIZE };
+        this.mapDef.exits.find((e) => this.isExitCurrentlyUnlocked(e) && e.targetLocation === hop) ??
+        this.mapDef.exits.find((e) => this.isExitCurrentlyUnlocked(e) && e.targetLocation === resolved.location) ??
+        this.mapDef.exits.find((e) => this.isExitCurrentlyUnlocked(e));
+      if (ex) {
+        targetPos = { x: (ex.x + ex.w / 2) * TILE_SIZE, y: (ex.y + ex.h / 2) * TILE_SIZE };
+        badgeText = `→ ${ex.label}`;
+        badgeIconKey = this.resolvePhaserIconKey('door');
+      }
     } else if (resolved.targetKind === 'weed') {
       const firstWeed = this.weedSprites.values().next().value as Phaser.GameObjects.Sprite | undefined;
       if (firstWeed) targetPos = { x: firstWeed.x, y: firstWeed.y };
@@ -3115,7 +3312,7 @@ export class WorldScene extends Phaser.Scene {
 
     if (!targetPos) {
       this.questArrow.setVisible(false);
-      this.edgePointer.setVisible(false);
+      this.edgeBadge.setVisible(false);
       return;
     }
 
@@ -3127,28 +3324,43 @@ export class WorldScene extends Phaser.Scene {
       targetPos.y <= view.bottom - 12;
 
     if (inView) {
-      this.edgePointer.setVisible(false);
-      const bob = Math.sin(time * 0.006) * 5;
-      this.questArrow.setPosition(targetPos.x, targetPos.y - 26 + bob).setVisible(true);
-      const pulse = 11 + Math.sin(time * 0.005) * 3;
-      this.highlightRing.lineStyle(2.5, 0xffe478, 0.9);
-      this.highlightRing.strokeEllipse(targetPos.x, targetPos.y + 4, pulse * 2.1, pulse * 1.0);
+      this.edgeBadge.setVisible(false);
+      const bob = Math.sin(time * 0.0065) * 5.5;
+      this.questArrow.setPosition(targetPos.x, targetPos.y - 28 + bob).setVisible(true);
+      const pulse = 11 + Math.sin(time * 0.0055) * 3.5;
+      this.highlightRing.lineStyle(3, 0xffe478, 0.95);
+      this.highlightRing.strokeEllipse(targetPos.x, targetPos.y + 4, pulse * 2.2, pulse * 1.05);
+      this.highlightRing.lineStyle(1.5, 0xfff8d6, 0.65);
+      this.highlightRing.strokeEllipse(targetPos.x, targetPos.y + 4, pulse * 2.7, pulse * 1.3);
     } else {
       this.questArrow.setVisible(false);
       const ang = Math.atan2(targetPos.y - this.player.y, targetPos.x - this.player.x);
       const sw = this.scale.width;
       const sh = this.scale.height;
       const cx = sw / 2 + Math.cos(ang) * (sw * 0.34);
-      const cy = sh / 2 + Math.sin(ang) * (sh * 0.28);
-      this.edgePointer
-        .setPosition(Phaser.Math.Clamp(cx, 120, sw - 120), Phaser.Math.Clamp(cy, 110, sh - 130))
-        .setRotation(ang - Math.PI / 2)
+      const cy = sh / 2 + Math.sin(ang) * (sh * 0.27);
+      const pulse = 1 + Math.sin(time * 0.006) * 0.06;
+      this.edgeBadge
+        .setPosition(Phaser.Math.Clamp(cx, 128, sw - 128), Phaser.Math.Clamp(cy, 118, sh - 140))
+        .setScale(pulse)
         .setVisible(true);
+      this.edgeBadgeIcon.setTexture(badgeIconKey).setDisplaySize(22, 22);
+      this.edgePointer
+        .setPosition(Math.cos(ang) * 28, Math.sin(ang) * 28)
+        .setRotation(ang - Math.PI / 2);
+      this.edgeBadgeLabel.setText(badgeText);
     }
   }
 
   public update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000;
+
+    for (const ms of this.movingShadows) {
+      if (!ms.target.active) continue;
+      ms.shadow
+        .setPosition(ms.target.x, ms.target.y + ms.offsetY)
+        .setDepth(Math.max(4, ms.target.depth - 0.5));
+    }
 
     // Gentle Harvest Moon day/evening cycle (pauses during dialogues/modals)
     if (!this.isAnyModalOpen() && !this.transitioning) {
@@ -3263,15 +3475,8 @@ export class WorldScene extends Phaser.Scene {
       this.stepTimer += dt;
       if (this.stepTimer > (this.isRidingPony ? 0.22 : boosted ? 0.25 : 0.31)) {
         this.stepTimer = 0;
-        if (this.mapDef.type === 'interior') {
-          audioManager.playSfx('step_wood');
-        } else {
-          const tx = Math.floor(this.player.x / TILE_SIZE);
-          const ty = Math.floor(this.player.y / TILE_SIZE);
-          const onPath = Boolean(this.mapDef.hasPath?.(tx, ty) || this.mapDef.hasCobble?.(tx, ty));
-          audioManager.playSfx(onPath ? 'step_dirt' : 'step_grass');
-        }
-        if (boosted) {
+        this.playFootstepForPosition();
+        if (boosted && !this.isBoating) {
           this.spawnSparkles(this.player.x, this.player.y - 2, 0xffe478);
         }
       }
@@ -3285,6 +3490,23 @@ export class WorldScene extends Phaser.Scene {
     }
 
     this.player.setDepth(this.player.y + (this.isRidingPony ? 4 : 0));
+    if (this.playerShadow) {
+      if (this.isBoating) {
+        this.playerShadow.setVisible(false);
+      } else if (this.isRidingPony && this.ponySprite) {
+        this.playerShadow
+          .setVisible(true)
+          .setPosition(this.player.x, this.player.y + 10)
+          .setSize(26, 9)
+          .setDepth(Math.max(4, this.ponySprite.depth - 0.5));
+      } else {
+        this.playerShadow
+          .setVisible(true)
+          .setPosition(this.player.x, this.player.y)
+          .setSize(14, 5.5)
+          .setDepth(Math.max(4, this.player.depth - 0.5));
+      }
+    }
     if (this.isRidingPony && this.ponySprite) {
       this.ponySprite.setPosition(this.player.x, this.player.y + 11).setDepth(this.player.y);
     }

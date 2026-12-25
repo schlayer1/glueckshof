@@ -1,4 +1,6 @@
 import type { WorldMapDef } from './worldData';
+import glitzerseeTmjRaw from './tiled/glitzersee.tmj?raw';
+import { parseTmjMap } from './tmjLoader';
 
 const inEllipse = (x: number, y: number, cx: number, cy: number, rx: number, ry: number): boolean => {
   const dx = (x - cx) / rx;
@@ -6,151 +8,10 @@ const inEllipse = (x: number, y: number, cx: number, cy: number, rx: number, ry:
   return dx * dx + dy * dy <= 1.0;
 };
 
-const inRect = (x: number, y: number, x1: number, y1: number, x2: number, y2: number): boolean =>
-  x >= x1 && x <= x2 && y >= y1 && y <= y2;
-
 // ===========================================================================
-// 1. GLITZERSEE (48 x 36) — Wasserfall, Bootfahren, Angeln & geheime Blumen-Insel!
+// 1. GLITZERSEE (48 x 36) — Loaded from src/game/maps/tiled/glitzersee.tmj
 // ===========================================================================
-export const glitzerseeMap: WorldMapDef = {
-  id: 'glitzersee',
-  name: 'Glitzersee',
-  type: 'outdoor',
-  width: 48,
-  height: 36,
-  defaultSpawn: { x: 24.0, y: 9.0 },
-  hasCliff: (_tx, ty) => ty <= 2,
-  // Vast navigable lake with a secret central flower island!
-  hasPond: (tx, ty) =>
-    inEllipse(tx, ty, 24, 21.5, 16.5, 10.5) &&
-    !inEllipse(tx, ty, 24, 21.5, 4.6, 3.2),
-  hasPath: (tx, ty) =>
-    inRect(tx, ty, 22, 3, 25, 12) ||
-    inRect(tx, ty, 17, 8, 31, 10),
-  colliders: [
-    { x: 0, y: 0, w: 21, h: 4 },
-    { x: 27, y: 0, w: 21, h: 4 },
-    { x: 0, y: 34.8, w: 48, h: 1.2 },
-    { x: 0, y: 0, w: 1.2, h: 36 },
-    { x: 46.8, y: 0, w: 1.2, h: 36 },
-  ],
-  exits: [
-    {
-      id: 'gs_to_waldteich',
-      targetLocation: 'waldteich',
-      spawnX: 23.5,
-      spawnY: 31.2,
-      x: 21,
-      y: 3.0,
-      w: 5,
-      h: 1.8,
-      label: 'Waldteich',
-    },
-  ],
-  props: [
-    // Northern pine/birch cliff forest
-    { id: 'gs_p1', texture: 'prop_tree_pine', x: 4, y: 3.4 },
-    { id: 'gs_p2', texture: 'prop_tree_birch', x: 11, y: 3.3 },
-    { id: 'gs_p3', texture: 'prop_tree_oak', x: 17, y: 3.4 },
-    { id: 'gs_p4', texture: 'prop_tree_oak_b', x: 31, y: 3.4 },
-    { id: 'gs_p5', texture: 'prop_tree_pine', x: 38, y: 3.4 },
-    { id: 'gs_p6', texture: 'prop_tree_birch', x: 44, y: 3.3 },
-    // North pier & moored red canoe (enter/exit boating!)
-    {
-      id: 'gs_dock_north',
-      texture: 'ex_dock_up_long',
-      x: 24.0,
-      y: 12.6,
-      originY: 0.5,
-      layer: 'ground',
-      interactive: 'fishing_spot',
-      label: 'Angeln',
-    },
-    {
-      id: 'boot_steg',
-      texture: 'ex_canoe_red',
-      x: 26.8,
-      y: 13.0,
-      originY: 0.5,
-      layer: 'ground',
-      interactive: 'canoe_dock',
-      label: 'Boot fahren',
-    },
-    // Fishing gear & sign on shore
-    { id: 'gs_fish_sign', texture: 'ex_sign_fish', x: 20.6, y: 10.6, interactive: 'fishing_spot', label: 'Angeln' },
-    { id: 'gs_rod', texture: 'ex_fishing_rod', x: 21.8, y: 11.4, interactive: 'fishing_spot', label: 'Angeln' },
-    { id: 'gs_rack', texture: 'ex_fish_drying_rack', x: 18.6, y: 10.0, solid: { w: 1.8, h: 0.8 } },
-    { id: 'gs_water_sign', texture: 'ex_sign_water', x: 27.6, y: 10.2 },
-    // Secret central flower island: return dock + golden treasure chest!
-    {
-      id: 'insel_steg',
-      texture: 'ex_dock_up_long',
-      x: 24.0,
-      y: 18.2,
-      originY: 0.5,
-      layer: 'ground',
-      interactive: 'canoe_dock',
-      label: 'Anlegen / Ablegen',
-    },
-    {
-      id: 'insel_truhe',
-      texture: 'ex_chest_oak',
-      x: 24.0,
-      y: 22.0,
-      solid: { w: 1.2, h: 0.8 },
-      interactive: 'island_chest',
-      label: 'Schatztruhe',
-    },
-    { id: 'gs_is_fl1', texture: 'prop_flowers_pink', x: 21.8, y: 20.6, layer: 'ground' },
-    { id: 'gs_is_fl2', texture: 'prop_flowers_yellow', x: 26.2, y: 21.4, layer: 'ground' },
-    { id: 'gs_is_fl3', texture: 'prop_flowers_blue', x: 23.2, y: 23.2, layer: 'ground' },
-    { id: 'gs_is_tree', texture: 'prop_tree_blossom', x: 25.8, y: 20.4, solid: { w: 1.1, h: 0.7 } },
-    // Lily pads & shoreline reeds
-    { id: 'gs_l1', texture: 'ex_lily_pads_2', x: 14.5, y: 18.5, layer: 'ground' },
-    { id: 'gs_l2', texture: 'prop_lily_flower', x: 32.8, y: 18.0, layer: 'ground' },
-    { id: 'gs_l3', texture: 'ex_lily_pads_2', x: 16.5, y: 26.5, layer: 'ground' },
-    { id: 'gs_l4', texture: 'prop_lily_flower', x: 31.8, y: 26.8, layer: 'ground' },
-    { id: 'gs_r1', texture: 'prop_reeds', x: 9.2, y: 20.2 },
-    { id: 'gs_r2', texture: 'prop_reeds', x: 38.6, y: 19.6 },
-    { id: 'gs_r3', texture: 'prop_reeds', x: 11.4, y: 26.8 },
-    { id: 'gs_r4', texture: 'prop_reeds', x: 36.8, y: 27.6 },
-    // Shore boulders, trees, bench & cozy lit wood lamp posts
-    { id: 'gs_rk1', texture: 'prop_rock_mossy', x: 10.5, y: 13.5, solid: { w: 1.2, h: 0.6 } },
-    { id: 'gs_rk2', texture: 'prop_boulder', x: 37.5, y: 13.0, solid: { w: 1.8, h: 0.9 } },
-    { id: 'gs_bench', texture: 'prop_bench', x: 29.8, y: 10.6, solid: { w: 1.6, h: 0.6 } },
-    { id: 'gs_t1', texture: 'prop_tree_pine', x: 5.5, y: 15.0, solid: { w: 1.1, h: 0.8, offsetY: -0.2 } },
-    { id: 'gs_t2', texture: 'prop_tree_birch', x: 5.2, y: 26.0, solid: { w: 1.1, h: 0.8, offsetY: -0.2 } },
-    { id: 'gs_t3', texture: 'prop_tree_oak', x: 43.0, y: 16.2, solid: { w: 1.3, h: 0.8, offsetY: -0.2 } },
-    { id: 'gs_t4', texture: 'prop_tree_blossom', x: 42.5, y: 27.2, solid: { w: 1.3, h: 0.8, offsetY: -0.2 } },
-    { id: 'gs_t5', texture: 'prop_tree_pine', x: 15.0, y: 33.2, solid: { w: 1.1, h: 0.8, offsetY: -0.2 } },
-    { id: 'gs_t6', texture: 'prop_tree_birch', x: 34.0, y: 33.2, solid: { w: 1.1, h: 0.8, offsetY: -0.2 } },
-    { id: 'gs_lamp1', texture: 'prop_lamp_post', x: 20.8, y: 8.6, solid: { w: 0.5, h: 0.5 } },
-    { id: 'gs_lamp2', texture: 'prop_lamp_post', x: 27.2, y: 8.6, solid: { w: 0.5, h: 0.5 } },
-    // Quaki visits the big lake for evening fish tips!
-    { id: 'quaki_gs', texture: 'anim_frog_idle', x: 28.4, y: 11.4, interactive: 'quaki', label: 'Quaki' },
-  ],
-  animated: [
-    // Roaring waterfall cascading from north-west cliff into the lake
-    { id: 'gs_waterfall', anim: 'extra:waterfall_wide_granite', x: 13.0, y: 12.2, depth: 12 },
-    { id: 'gs_ws1', anim: 'extra:water_sparkle', x: 18.0, y: 18.5, depth: 9 },
-    { id: 'gs_ws2', anim: 'extra:water_sparkle', x: 30.0, y: 20.0, depth: 9 },
-    { id: 'gs_ws3', anim: 'extra:water_sparkle', x: 24.0, y: 28.2, depth: 9 },
-    { id: 'gs_fj1', anim: 'extra:fish_jump_goldfish', x: 16.0, y: 22.0, depth: 220 },
-    { id: 'gs_fj2', anim: 'extra:fish_jump_salmon', x: 33.0, y: 22.5, depth: 225 },
-    { id: 'gs_swan', anim: 'extra:swan_swim', x: 31.2, y: 16.0, patrol: { dx: 36, dy: 8, duration: 4800 } },
-    { id: 'gs_duckling', anim: 'extra:duckling_swim', x: 28.4, y: 16.8, patrol: { dx: 26, dy: 6, duration: 4100 } },
-    { id: 'gs_otter', anim: 'extra:otter_walk', x: 13.5, y: 16.8, patrol: { dx: 26, dy: 0, duration: 4200 } },
-    { id: 'gs_turtle', anim: 'extra:turtle_walk', x: 33.5, y: 11.0, patrol: { dx: -24, dy: 0, duration: 6000 } },
-    { id: 'gs_df1', anim: 'extra:dragonfly_blue', x: 19.0, y: 17.5, depth: 910, patrol: { dx: 38, dy: -16, duration: 2800 } },
-    { id: 'gs_df2', anim: 'extra:dragonfly_green', x: 30.5, y: 25.0, depth: 910, patrol: { dx: -32, dy: 18, duration: 3100 } },
-    { id: 'gs_ff1', anim: 'fireflies', x: 24.0, y: 20.0, depth: 920 },
-  ],
-  glows: [
-    { key: 'glow_lamp_64', x: 20.8, y: 7.5, alpha: 0.36 },
-    { key: 'glow_lamp_64', x: 27.2, y: 7.5, alpha: 0.36 },
-    { key: 'glow_lamp_128', x: 24.0, y: 21.0, alpha: 0.2 },
-  ],
-};
+export const glitzerseeMap: WorldMapDef = parseTmjMap(glitzerseeTmjRaw);
 
 // ===========================================================================
 // 2. GLITZERHÖHLE (32 x 24) — Fackeln, Granit, Kupfer, Gold & funkelnde Kristalle

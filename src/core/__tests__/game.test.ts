@@ -12,6 +12,7 @@ import {
   completeActiveQuest,
   consumeRepairItem,
   craftRecipe,
+  describeActiveQuestStep,
   emitAction,
   getNextHopLocation,
   resolveActiveQuestTarget,
@@ -792,5 +793,40 @@ describe('Der kleine Glückshof – Story, Audio & Quest Engine', () => {
     expect(compareSemver('v1.0.0', '0.9.9')).toBe(1);
     expect(compareSemver('0.1.0', '0.1.0')).toBe(0);
     expect(compareSemver('0.1.0', '0.1.1')).toBe(-1);
+  });
+
+  it('produces kid-friendly HUD step summaries, hotbar suggestions, and open north garden path', async () => {
+    const { WORLD_MAPS } = await import('../../game/maps/worldData');
+    const state = createInitialState();
+
+    // c1_q1 starts at hofmitte talking to bibo
+    const step1 = describeActiveQuestStep(state);
+    expect(step1?.label).toBe('Mit Bibo sprechen');
+    expect(step1?.isOtherLocation).toBe(false);
+
+    // c1_q4 (untilled plots -> suggests hoe, tilled -> suggests seed_carrot)
+    state.activeQuestId = 'c1_q4';
+    state.currentLocation = 'hofmitte';
+    const step4a = describeActiveQuestStep(state);
+    expect(step4a?.isOtherLocation).toBe(true);
+    expect(step4a?.targetLocation).toBe('gemuesegarten');
+    expect(step4a?.suggestedHotbar).toBe('hoe');
+
+    state.gardenPlots[0].tilled = true;
+    const step4b = describeActiveQuestStep(state);
+    expect(step4b?.suggestedHotbar).toBe('seed_carrot');
+
+    // c1_q5 (dry carrots with empty watering can -> wasserfass + watering_can)
+    state.activeQuestId = 'c1_q5';
+    state.wateringCanCharges = 0;
+    const step5 = describeActiveQuestStep(state);
+    expect(step5?.label).toBe('Gießkanne füllen');
+    expect(step5?.suggestedHotbar).toBe('watering_can');
+
+    // Gemüsegarten north fence has an open gate at x=22..24 leading to Tierwiese
+    const gg = WORLD_MAPS.gemuesegarten;
+    const northFenceBlocking = (gg.fences ?? []).some((f) => f.ty === 10 && f.tx >= 22 && f.tx <= 24);
+    expect(northFenceBlocking).toBe(false);
+    expect(gg.hasPath?.(23, 8)).toBe(true);
   });
 });

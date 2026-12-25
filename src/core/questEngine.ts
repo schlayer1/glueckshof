@@ -1,5 +1,5 @@
 import { addItem, getItemCount, removeItem, type GameState } from './gameState';
-import { getNextQuestInfo, getQuestInfo, getRecipeInfo, getSideQuest, story } from './storyLoader';
+import { getItemName, getNextQuestInfo, getQuestInfo, getRecipeInfo, getSideQuest, story } from './storyLoader';
 import type { ObjectiveTask, QuestDef, QuestReward, SideQuestDef } from './storyTypes';
 
 export type GameAction =
@@ -260,6 +260,7 @@ export interface ResolvedQuestTarget {
   targetId?: string;
   item?: string;
   hintToast?: string;
+  suggestedHotbar?: string;
 }
 
 function resolveGardenCropTarget(state: GameState, crop: string): ResolvedQuestTarget {
@@ -268,13 +269,29 @@ function resolveGardenCropTarget(state: GameState, crop: string): ResolvedQuestT
   const dry = state.gardenPlots.find((p) => p.cropId === crop && !p.watered);
   if (dry) {
     if (state.wateringCanCharges <= 0) {
-      return { location: 'gemuesegarten', targetKind: 'prop', targetId: 'wasserfass' };
+      return {
+        location: 'gemuesegarten',
+        targetKind: 'prop',
+        targetId: 'wasserfass',
+        suggestedHotbar: 'watering_can',
+      };
     }
-    return { location: 'gemuesegarten', targetKind: 'plot_dry', item: crop };
+    return {
+      location: 'gemuesegarten',
+      targetKind: 'plot_dry',
+      item: crop,
+      suggestedHotbar: 'watering_can',
+    };
   }
   const growing = state.gardenPlots.find((p) => p.cropId === crop && p.watered && p.stage < 3);
   if (growing) return { location: 'gemuesegarten', targetKind: 'plot_ripe', item: crop };
-  return { location: 'gemuesegarten', targetKind: 'plot_empty', item: crop };
+  const emptyPlot = state.gardenPlots.find((p) => !p.cropId);
+  return {
+    location: 'gemuesegarten',
+    targetKind: 'plot_empty',
+    item: crop,
+    suggestedHotbar: emptyPlot && !emptyPlot.tilled ? 'hoe' : `seed_${crop}`,
+  };
 }
 
 function pickPickupLocation(state: GameState, item: string | undefined): string {
@@ -553,15 +570,38 @@ export function resolveActiveQuestTarget(state: GameState): ResolvedQuestTarget 
       }
       return { location: quest.location, targetKind: 'prop', targetId: task.target, item: task.item };
     }
-    case 'plant':
-      return { location: 'gemuesegarten', targetKind: 'plot_empty', item: task.item };
+    case 'plant': {
+      const crop = task.item ?? 'carrot';
+      const emptyPlot = state.gardenPlots.find((p) => !p.cropId);
+      return {
+        location: 'gemuesegarten',
+        targetKind: 'plot_empty',
+        item: crop,
+        suggestedHotbar: emptyPlot && !emptyPlot.tilled ? 'hoe' : `seed_${crop}`,
+      };
+    }
     case 'fill_can':
-      return { location: 'gemuesegarten', targetKind: 'prop', targetId: 'wasserfass' };
+      return {
+        location: 'gemuesegarten',
+        targetKind: 'prop',
+        targetId: 'wasserfass',
+        suggestedHotbar: 'watering_can',
+      };
     case 'water':
       if (state.wateringCanCharges <= 0) {
-        return { location: 'gemuesegarten', targetKind: 'prop', targetId: 'wasserfass' };
+        return {
+          location: 'gemuesegarten',
+          targetKind: 'prop',
+          targetId: 'wasserfass',
+          suggestedHotbar: 'watering_can',
+        };
       }
-      return { location: 'gemuesegarten', targetKind: 'plot_dry', item: task.item };
+      return {
+        location: 'gemuesegarten',
+        targetKind: 'plot_dry',
+        item: task.item,
+        suggestedHotbar: 'watering_can',
+      };
     case 'harvest':
       if (task.item === 'wheat' && quest.location === 'kornfeld_apfelwiese') {
         return { location: 'kornfeld_apfelwiese', targetKind: 'wheat_field', item: 'wheat' };
@@ -582,6 +622,125 @@ export function resolveActiveQuestTarget(state: GameState): ResolvedQuestTarget 
     default:
       return { location: quest.location, targetKind: 'prop', targetId: quest.highlight_target };
   }
+}
+
+export interface ActiveQuestStepSummary {
+  label: string;
+  icon: string;
+  targetLocation: string;
+  targetLocationName: string;
+  isOtherLocation: boolean;
+  suggestedHotbar?: string;
+}
+
+const SPEAKER_NAMES: Record<string, string> = {
+  bibo: 'Bibo',
+  mila: 'Mila',
+  lotta: 'Lotta',
+  brumm: 'Brumm',
+  frida: 'Frida',
+  quaki: 'Quaki',
+  pip: 'Pip',
+  zauberbaum: 'Zauberbaum',
+};
+
+const STATION_LABELS: Record<string, string> = {
+  hof_werkzeugkiste: 'Werkzeugkiste',
+  brumms_werkbank: 'Brumms Werkbank',
+  fridas_muehle: 'Fridas Mühle',
+  fridas_backkueche: 'Backofen',
+  lottas_basteltisch: 'Basteltisch',
+};
+
+/**
+ * Produces a concise, kid-friendly one-line step summary & icon for the HUD.
+ */
+export function describeActiveQuestStep(state: GameState): ActiveQuestStepSummary | null {
+  const info = getQuestInfo(state.activeQuestId);
+  const resolved = resolveActiveQuestTarget(state);
+  if (!info || !resolved) return null;
+
+  const locName = story.locations[resolved.location]?.name ?? resolved.location;
+  const isOtherLocation = resolved.location !== state.currentLocation;
+
+  let label = info.chapterTitle;
+  let icon = info.quest.icon || 'star';
+
+  if (resolved.targetKind === 'weed') {
+    label = 'Unkraut zupfen';
+    icon = 'weed';
+  } else if (resolved.targetKind === 'pickup') {
+    label = `${getItemName(resolved.item ?? 'wood')} sammeln`;
+    icon = resolved.item ?? 'wood';
+  } else if (resolved.targetKind === 'plot_empty') {
+    if (resolved.suggestedHotbar === 'hoe') {
+      label = 'Beet lockern (Hacke)';
+      icon = 'hoe';
+    } else {
+      const crop = resolved.item ?? 'carrot';
+      label = `${getItemName(`seed_${crop}`)} säen`;
+      icon = `seed_${crop}`;
+    }
+  } else if (resolved.targetKind === 'plot_dry') {
+    label = 'Beete gießen';
+    icon = 'watering_can';
+  } else if (resolved.targetKind === 'plot_ripe') {
+    const crop = resolved.item ?? 'carrot';
+    const hasRipe = state.gardenPlots.some((p) => p.cropId === crop && p.stage >= 3);
+    label = hasRipe ? `${getItemName(crop)} ernten` : `${getItemName(crop)} wächst…`;
+    icon = crop;
+  } else if (resolved.targetKind === 'wheat_field') {
+    label = 'Weizen ernten';
+    icon = 'wheat';
+  } else if (resolved.targetKind === 'apple_tree') {
+    label = 'Apfelbaum schütteln';
+    icon = 'apple';
+  } else if (resolved.targetId === 'wasserfass') {
+    label = 'Gießkanne füllen';
+    icon = 'watering_can_full';
+  } else if (resolved.targetId === 'wassersteg') {
+    label = 'Teichwasser holen';
+    icon = 'pond_water';
+  } else if (resolved.targetId === 'bienenstock') {
+    label = 'Honig sammeln';
+    icon = 'honey';
+  } else if (resolved.targetId === 'berry_bush_1') {
+    label = 'Waldbeeren pflücken';
+    icon = 'wild_berry';
+  } else if (resolved.targetId === 'heunest_mila') {
+    label = 'Ei aus Heunest holen';
+    icon = 'egg';
+  } else if (resolved.targetId === 'strohecke_lotta') {
+    label = 'Wolle holen';
+    icon = 'wool';
+  } else if (resolved.targetId === 'party_bell') {
+    label = 'Festglocke läuten';
+    icon = 'bell';
+  } else if (resolved.targetId === 'broken_bridge') {
+    label = 'Brücke reparieren';
+    icon = 'hammer';
+  } else if (resolved.targetId?.startsWith('broken_fence')) {
+    label = 'Zaunlücke reparieren';
+    icon = 'hammer';
+  } else if (resolved.targetId && STATION_LABELS[resolved.targetId]) {
+    label = `An ${STATION_LABELS[resolved.targetId]} basteln`;
+    icon = 'hammer';
+  } else if (resolved.targetId && SPEAKER_NAMES[resolved.targetId]) {
+    label = `Mit ${SPEAKER_NAMES[resolved.targetId]} sprechen`;
+    icon = `portrait_${resolved.targetId}`;
+  } else if (resolved.item) {
+    label = `${getItemName(resolved.item)} anbringen`;
+    icon = resolved.item;
+  }
+
+  return {
+    label,
+    icon,
+    targetLocation: resolved.location,
+    targetLocationName: locName,
+    isOtherLocation,
+    suggestedHotbar: resolved.suggestedHotbar,
+  };
 }
 
 /**

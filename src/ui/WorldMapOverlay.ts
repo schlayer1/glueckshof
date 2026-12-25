@@ -71,13 +71,14 @@ export class WorldMapOverlay {
 
       return `
         <button
-          class="map-node ${isCurrent ? 'current' : ''} ${unlocked ? '' : 'locked'}"
+          class="map-node ${isCurrent ? 'current' : ''} ${hasQuest ? 'quest-target' : ''} ${unlocked ? '' : 'locked'}"
           data-loc="${unlocked ? locId : ''}"
           style="cursor:${unlocked ? 'pointer' : 'default'};"
         >
           ${hasQuest ? `<span class="badge-dot">★</span>` : ''}
           <img class="px-icon" src="${getIconUrl(icon)}" width="26" height="26" alt="" style="opacity:${unlocked ? 1 : 0.45};" />
           <span style="font-size:13px;">${loc.name}</span>
+          ${hasQuest && !isCurrent ? `<span style="font-size:11px; color:#8a4f00; font-weight:900;">🎯 Hierhin!</span>` : ''}
           ${!unlocked ? `<span style="font-size:11px;">Kap. ${loc.unlock_chapter}</span>` : ''}
         </button>
       `;

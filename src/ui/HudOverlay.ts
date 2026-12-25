@@ -2,7 +2,7 @@ import { getIconUrl } from '../art/cozyAssetLoader';
 import { audioManager } from '../core/audioManager';
 import { isEvening } from '../core/economy';
 import { SNACK_ITEMS, getItemCount, getWateringCanMax, type GameState } from '../core/gameState';
-import { getActiveTasks, getTaskProgress, getTaskTargetCount } from '../core/questEngine';
+import { describeActiveQuestStep, getActiveTasks, getTaskProgress, getTaskTargetCount } from '../core/questEngine';
 import { SEASON_META, getDayOfSeason, getSeasonFromDay, getWeatherEmoji } from '../core/seasons';
 import { getItemName, getQuestInfo, story } from '../core/storyLoader';
 
@@ -123,7 +123,10 @@ export class HudOverlay {
           <div class="hud-quest-portrait">
             <img class="px-icon" data-quest-portrait src="${getIconUrl('portrait_bibo')}" width="42" height="42" alt="Sprecher" />
           </div>
-          <div class="hud-quest-tasks" data-quest-tasks></div>
+          <div class="hud-quest-body">
+            <div class="hud-quest-hint" data-quest-hint></div>
+            <div class="hud-quest-tasks" data-quest-tasks></div>
+          </div>
         </div>
 
         <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px;">
@@ -287,6 +290,28 @@ export class HudOverlay {
       portrait.src = getIconUrl(`portrait_${qInfo.quest.speaker}`) || getIconUrl('portrait_bibo');
     }
 
+    const stepSummary = describeActiveQuestStep(state);
+    const mapBtn = this.el.querySelector('[data-btn="map"]');
+    if (mapBtn) {
+      mapBtn.classList.toggle('pulse', Boolean(stepSummary?.isOtherLocation));
+    }
+
+    const hintWrap = this.el.querySelector('[data-quest-hint]');
+    if (hintWrap) {
+      if (!qInfo || !stepSummary) {
+        hintWrap.innerHTML = '';
+      } else {
+        hintWrap.innerHTML = `
+          <span>${stepSummary.label}</span>
+          ${
+            stepSummary.isOtherLocation
+              ? `<span class="hud-quest-loc-pill">➡️ ${stepSummary.targetLocationName}</span>`
+              : ''
+          }
+        `;
+      }
+    }
+
     const tasksWrap = this.el.querySelector('[data-quest-tasks]');
     if (tasksWrap) {
       if (!qInfo) {
@@ -355,12 +380,14 @@ export class HudOverlay {
         }
       }
 
+      const suggestedSlot = stepSummary?.suggestedHotbar;
       hotbar.innerHTML = slots
         .map((s) => {
           const sel = state.selectedHotbarItem === s.id ? 'selected' : '';
+          const hint = !sel && suggestedSlot === s.id ? 'quest-hint' : '';
           const magicStyle = s.magic ? 'box-shadow:0 0 0 2px #69d4ff, 0 0 10px rgba(105,212,255,0.65);' : '';
           return `
-            <button class="hotbar-slot ${sel}" data-slot="${s.id}" title="${getItemName(s.id)}" style="${magicStyle}">
+            <button class="hotbar-slot ${sel} ${hint}" data-slot="${s.id}" title="${getItemName(s.id)}" style="${magicStyle}">
               <img class="px-icon" src="${getIconUrl(s.icon) || getIconUrl('star')}" width="40" height="40" alt="${getItemName(s.id)}" />
               ${s.badge ? `<span class="slot-badge">${s.badge}</span>` : ''}
               ${

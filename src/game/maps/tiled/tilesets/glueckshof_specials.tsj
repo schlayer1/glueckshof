@@ -1,0 +1,240 @@
+{
+  "columns": 0,
+  "grid": {
+    "height": 1,
+    "orientation": "orthogonal",
+    "width": 1
+  },
+  "margin": 0,
+  "name": "glueckshof_specials",
+  "spacing": 0,
+  "tilecount": 17,
+  "tiledversion": "1.11.0",
+  "tileheight": 104,
+  "tiles": [
+    {
+      "id": 0,
+      "image": "../../../../../public/assets/extra16/props/treehouse_summer.png",
+      "imagewidth": 82,
+      "imageheight": 104,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_treehouse_summer"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "image": "../../../../../public/assets/extra16/props/sign_star.png",
+      "imagewidth": 24,
+      "imageheight": 34,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_sign_star"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "image": "../../../../../public/assets/extra16/props/map_board_green.png",
+      "imagewidth": 50,
+      "imageheight": 48,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_map_board_green"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "image": "../../../../../public/assets/extra16/props/cave_granite.png",
+      "imagewidth": 72,
+      "imageheight": 56,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_cave_granite"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "image": "../../../../../public/assets/extra16/props/sign_fish.png",
+      "imagewidth": 24,
+      "imageheight": 34,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_sign_fish"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "image": "../../../../../public/assets/extra16/props/red_berry_bush.png",
+      "imagewidth": 28,
+      "imageheight": 22,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_red_berry_bush"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "image": "../../../../../public/assets/extra16/props/blueberry_bush.png",
+      "imagewidth": 28,
+      "imageheight": 22,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_blueberry_bush"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "image": "../../../../../public/assets/extra16/props/stump_with_mushrooms.png",
+      "imagewidth": 20,
+      "imageheight": 19,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_stump_with_mushrooms"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "image": "../../../../../public/assets/extra16/props/sign_mushroom.png",
+      "imagewidth": 24,
+      "imageheight": 34,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_sign_mushroom"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "image": "../../../../../public/assets/extra16/props/mushrooms_red.png",
+      "imagewidth": 16,
+      "imageheight": 14,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_mushrooms_red"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "image": "../../../../../public/assets/extra16/props/dock_up_long.png",
+      "imagewidth": 28,
+      "imageheight": 64,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_dock_up_long"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "image": "../../../../../public/assets/extra16/props/canoe_red.png",
+      "imagewidth": 64,
+      "imageheight": 18,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_canoe_red"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "image": "../../../../../public/assets/extra16/props/fishing_rod.png",
+      "imagewidth": 26,
+      "imageheight": 30,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_fishing_rod"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "image": "../../../../../public/assets/extra16/props/fish_drying_rack.png",
+      "imagewidth": 40,
+      "imageheight": 32,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_fish_drying_rack"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "image": "../../../../../public/assets/extra16/props/sign_water.png",
+      "imagewidth": 24,
+      "imageheight": 34,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_sign_water"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "image": "../../../../../public/assets/extra16/props/chest_oak.png",
+      "imagewidth": 26,
+      "imageheight": 20,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_chest_oak"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "image": "../../../../../public/assets/extra16/props/lily_pads_2.png",
+      "imagewidth": 24,
+      "imageheight": 15,
+      "properties": [
+        {
+          "name": "texture",
+          "type": "string",
+          "value": "ex_lily_pads_2"
+        }
+      ]
+    }
+  ],
+  "tilewidth": 82,
+  "type": "tileset",
+  "version": "1.10"
+}

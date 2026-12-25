@@ -425,28 +425,31 @@ class AudioManager {
     this.playSfx('notification');
   }
 
-  public playSfx(name: SfxName): void {
+  public playSfx(name: SfxName, opts?: { playbackRate?: number; volumeScale?: number }): void {
     if (!this.ctx) return;
     const spec = SFX_FILE_MAP[name];
     if (!spec) return;
     const base = spec.files[Math.floor(Math.random() * spec.files.length)];
     const url = `/assets/sfx/${base}.m4a`;
+    const vol = spec.vol * (opts?.volumeScale ?? 1);
+    const rate = opts?.playbackRate ?? 1;
     const cached = this.bufferCache.get(url);
     if (cached) {
-      this.playBuffer(cached, spec.vol);
+      this.playBuffer(cached, vol, rate);
       return;
     }
     // Load asynchronously for immediate playback once decoded (and play gentle fallback if first hit)
     void this.loadBuffer(url).then((buf) => {
-      if (buf) this.playBuffer(buf, spec.vol);
+      if (buf) this.playBuffer(buf, vol, rate);
     });
   }
 
-  private playBuffer(buf: AudioBuffer, volume: number): void {
+  private playBuffer(buf: AudioBuffer, volume: number, playbackRate = 1): void {
     if (!this.ctx) return;
     try {
       const src = this.ctx.createBufferSource();
       src.buffer = buf;
+      src.playbackRate.value = playbackRate;
       const gain = this.ctx.createGain();
       gain.gain.value = volume;
       src.connect(gain);

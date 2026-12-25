@@ -1,0 +1,1213 @@
+{
+  "columns": 0,
+  "grid": {
+    "height": 1,
+    "orientation": "orthogonal",
+    "width": 1
+  },
+  "margin": 0,
+  "name": "cozy_farm_props",
+  "spacing": 0,
+  "tilecount": 199,
+  "tiledversion": "1.12.2",
+  "tileheight": 103,
+  "tiles": [
+    {
+      "id": 0,
+      "image": "../../../../../public/assets/cozy/props/barn.png",
+      "imageheight": 92,
+      "imagewidth": 96
+    },
+    {
+      "id": 1,
+      "image": "../../../../../public/assets/cozy/props/barrel.png",
+      "imageheight": 20,
+      "imagewidth": 16
+    },
+    {
+      "id": 2,
+      "image": "../../../../../public/assets/cozy/props/barrel_water.png",
+      "imageheight": 20,
+      "imagewidth": 16
+    },
+    {
+      "id": 3,
+      "image": "../../../../../public/assets/cozy/props/basket_eggs.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 4,
+      "image": "../../../../../public/assets/cozy/props/beehive.png",
+      "imageheight": 24,
+      "imagewidth": 18
+    },
+    {
+      "id": 5,
+      "image": "../../../../../public/assets/cozy/props/bench.png",
+      "imageheight": 18,
+      "imagewidth": 30
+    },
+    {
+      "id": 6,
+      "image": "../../../../../public/assets/cozy/props/boulder.png",
+      "imageheight": 30,
+      "imagewidth": 36
+    },
+    {
+      "id": 7,
+      "image": "../../../../../public/assets/cozy/props/bucket.png",
+      "imageheight": 14,
+      "imagewidth": 12
+    },
+    {
+      "id": 8,
+      "image": "../../../../../public/assets/cozy/props/bush.png",
+      "imageheight": 20,
+      "imagewidth": 24
+    },
+    {
+      "id": 9,
+      "image": "../../../../../public/assets/cozy/props/bush_berry.png",
+      "imageheight": 20,
+      "imagewidth": 24
+    },
+    {
+      "id": 10,
+      "image": "../../../../../public/assets/cozy/props/bush_flower_pink.png",
+      "imageheight": 20,
+      "imagewidth": 24
+    },
+    {
+      "id": 11,
+      "image": "../../../../../public/assets/cozy/props/bush_flower_white.png",
+      "imageheight": 20,
+      "imagewidth": 24
+    },
+    {
+      "id": 12,
+      "image": "../../../../../public/assets/cozy/props/bush_raspberry.png",
+      "imageheight": 20,
+      "imagewidth": 24
+    },
+    {
+      "id": 13,
+      "image": "../../../../../public/assets/cozy/props/bush_round.png",
+      "imageheight": 16,
+      "imagewidth": 18
+    },
+    {
+      "id": 14,
+      "image": "../../../../../public/assets/cozy/props/cart.png",
+      "imageheight": 30,
+      "imagewidth": 42
+    },
+    {
+      "id": 15,
+      "image": "../../../../../public/assets/cozy/props/chopping_block.png",
+      "imageheight": 18,
+      "imagewidth": 20
+    },
+    {
+      "id": 16,
+      "image": "../../../../../public/assets/cozy/props/compost.png",
+      "imageheight": 20,
+      "imagewidth": 26
+    },
+    {
+      "id": 17,
+      "image": "../../../../../public/assets/cozy/props/coop.png",
+      "imageheight": 46,
+      "imagewidth": 46
+    },
+    {
+      "id": 18,
+      "image": "../../../../../public/assets/cozy/props/cottage.png",
+      "imageheight": 64,
+      "imagewidth": 56
+    },
+    {
+      "id": 19,
+      "image": "../../../../../public/assets/cozy/props/crate.png",
+      "imageheight": 18,
+      "imagewidth": 18
+    },
+    {
+      "id": 20,
+      "image": "../../../../../public/assets/cozy/props/crate_apples.png",
+      "imageheight": 18,
+      "imagewidth": 18
+    },
+    {
+      "id": 21,
+      "image": "../../../../../public/assets/cozy/props/crop_cabbage_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 22,
+      "image": "../../../../../public/assets/cozy/props/crop_cabbage_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 23,
+      "image": "../../../../../public/assets/cozy/props/crop_cabbage_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 24,
+      "image": "../../../../../public/assets/cozy/props/crop_cabbage_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 25,
+      "image": "../../../../../public/assets/cozy/props/crop_cabbage_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 26,
+      "image": "../../../../../public/assets/cozy/props/crop_carrot_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 27,
+      "image": "../../../../../public/assets/cozy/props/crop_carrot_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 28,
+      "image": "../../../../../public/assets/cozy/props/crop_carrot_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 29,
+      "image": "../../../../../public/assets/cozy/props/crop_carrot_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 30,
+      "image": "../../../../../public/assets/cozy/props/crop_carrot_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 31,
+      "image": "../../../../../public/assets/cozy/props/crop_corn_0.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 32,
+      "image": "../../../../../public/assets/cozy/props/crop_corn_1.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 33,
+      "image": "../../../../../public/assets/cozy/props/crop_corn_2.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 34,
+      "image": "../../../../../public/assets/cozy/props/crop_corn_3.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 35,
+      "image": "../../../../../public/assets/cozy/props/crop_corn_4.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 36,
+      "image": "../../../../../public/assets/cozy/props/crop_eggplant_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 37,
+      "image": "../../../../../public/assets/cozy/props/crop_eggplant_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 38,
+      "image": "../../../../../public/assets/cozy/props/crop_eggplant_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 39,
+      "image": "../../../../../public/assets/cozy/props/crop_eggplant_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 40,
+      "image": "../../../../../public/assets/cozy/props/crop_eggplant_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 41,
+      "image": "../../../../../public/assets/cozy/props/crop_lettuce_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 42,
+      "image": "../../../../../public/assets/cozy/props/crop_lettuce_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 43,
+      "image": "../../../../../public/assets/cozy/props/crop_lettuce_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 44,
+      "image": "../../../../../public/assets/cozy/props/crop_lettuce_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 45,
+      "image": "../../../../../public/assets/cozy/props/crop_lettuce_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 46,
+      "image": "../../../../../public/assets/cozy/props/crop_potato_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 47,
+      "image": "../../../../../public/assets/cozy/props/crop_potato_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 48,
+      "image": "../../../../../public/assets/cozy/props/crop_potato_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 49,
+      "image": "../../../../../public/assets/cozy/props/crop_potato_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 50,
+      "image": "../../../../../public/assets/cozy/props/crop_potato_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 51,
+      "image": "../../../../../public/assets/cozy/props/crop_pumpkin_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 52,
+      "image": "../../../../../public/assets/cozy/props/crop_pumpkin_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 53,
+      "image": "../../../../../public/assets/cozy/props/crop_pumpkin_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 54,
+      "image": "../../../../../public/assets/cozy/props/crop_pumpkin_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 55,
+      "image": "../../../../../public/assets/cozy/props/crop_pumpkin_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 56,
+      "image": "../../../../../public/assets/cozy/props/crop_strawberry_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 57,
+      "image": "../../../../../public/assets/cozy/props/crop_strawberry_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 58,
+      "image": "../../../../../public/assets/cozy/props/crop_strawberry_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 59,
+      "image": "../../../../../public/assets/cozy/props/crop_strawberry_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 60,
+      "image": "../../../../../public/assets/cozy/props/crop_strawberry_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 61,
+      "image": "../../../../../public/assets/cozy/props/crop_sunflower_0.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 62,
+      "image": "../../../../../public/assets/cozy/props/crop_sunflower_1.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 63,
+      "image": "../../../../../public/assets/cozy/props/crop_sunflower_2.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 64,
+      "image": "../../../../../public/assets/cozy/props/crop_sunflower_3.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 65,
+      "image": "../../../../../public/assets/cozy/props/crop_sunflower_4.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 66,
+      "image": "../../../../../public/assets/cozy/props/crop_tomato_0.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 67,
+      "image": "../../../../../public/assets/cozy/props/crop_tomato_1.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 68,
+      "image": "../../../../../public/assets/cozy/props/crop_tomato_2.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 69,
+      "image": "../../../../../public/assets/cozy/props/crop_tomato_3.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 70,
+      "image": "../../../../../public/assets/cozy/props/crop_tomato_4.png",
+      "imageheight": 28,
+      "imagewidth": 16
+    },
+    {
+      "id": 71,
+      "image": "../../../../../public/assets/cozy/props/crop_wheat_0.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 72,
+      "image": "../../../../../public/assets/cozy/props/crop_wheat_1.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 73,
+      "image": "../../../../../public/assets/cozy/props/crop_wheat_2.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 74,
+      "image": "../../../../../public/assets/cozy/props/crop_wheat_3.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 75,
+      "image": "../../../../../public/assets/cozy/props/crop_wheat_4.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 76,
+      "image": "../../../../../public/assets/cozy/props/doghouse.png",
+      "imageheight": 28,
+      "imagewidth": 28
+    },
+    {
+      "id": 77,
+      "image": "../../../../../public/assets/cozy/props/feed_trough.png",
+      "imageheight": 14,
+      "imagewidth": 30
+    },
+    {
+      "id": 78,
+      "image": "../../../../../public/assets/cozy/props/fence_white_0.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 79,
+      "image": "../../../../../public/assets/cozy/props/fence_white_1.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 80,
+      "image": "../../../../../public/assets/cozy/props/fence_white_10.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 81,
+      "image": "../../../../../public/assets/cozy/props/fence_white_11.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 82,
+      "image": "../../../../../public/assets/cozy/props/fence_white_12.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 83,
+      "image": "../../../../../public/assets/cozy/props/fence_white_13.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 84,
+      "image": "../../../../../public/assets/cozy/props/fence_white_14.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 85,
+      "image": "../../../../../public/assets/cozy/props/fence_white_15.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 86,
+      "image": "../../../../../public/assets/cozy/props/fence_white_2.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 87,
+      "image": "../../../../../public/assets/cozy/props/fence_white_3.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 88,
+      "image": "../../../../../public/assets/cozy/props/fence_white_4.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 89,
+      "image": "../../../../../public/assets/cozy/props/fence_white_5.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 90,
+      "image": "../../../../../public/assets/cozy/props/fence_white_6.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 91,
+      "image": "../../../../../public/assets/cozy/props/fence_white_7.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 92,
+      "image": "../../../../../public/assets/cozy/props/fence_white_8.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 93,
+      "image": "../../../../../public/assets/cozy/props/fence_white_9.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 94,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_0.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 95,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_1.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 96,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_10.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 97,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_11.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 98,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_12.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 99,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_13.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 100,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_14.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 101,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_15.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 102,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_2.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 103,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_3.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 104,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_4.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 105,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_5.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 106,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_6.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 107,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_7.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 108,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_8.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 109,
+      "image": "../../../../../public/assets/cozy/props/fence_wood_9.png",
+      "imageheight": 22,
+      "imagewidth": 16
+    },
+    {
+      "id": 110,
+      "image": "../../../../../public/assets/cozy/props/firewood.png",
+      "imageheight": 18,
+      "imagewidth": 26
+    },
+    {
+      "id": 111,
+      "image": "../../../../../public/assets/cozy/props/flowers_blue.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 112,
+      "image": "../../../../../public/assets/cozy/props/flowers_mixed.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 113,
+      "image": "../../../../../public/assets/cozy/props/flowers_pink.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 114,
+      "image": "../../../../../public/assets/cozy/props/flowers_red.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 115,
+      "image": "../../../../../public/assets/cozy/props/flowers_white.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 116,
+      "image": "../../../../../public/assets/cozy/props/flowers_yellow.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 117,
+      "image": "../../../../../public/assets/cozy/props/gate_white.png",
+      "imageheight": 22,
+      "imagewidth": 32
+    },
+    {
+      "id": 118,
+      "image": "../../../../../public/assets/cozy/props/gate_white_open.png",
+      "imageheight": 22,
+      "imagewidth": 32
+    },
+    {
+      "id": 119,
+      "image": "../../../../../public/assets/cozy/props/gate_wood.png",
+      "imageheight": 22,
+      "imagewidth": 32
+    },
+    {
+      "id": 120,
+      "image": "../../../../../public/assets/cozy/props/gate_wood_open.png",
+      "imageheight": 22,
+      "imagewidth": 32
+    },
+    {
+      "id": 121,
+      "image": "../../../../../public/assets/cozy/props/grass_tall.png",
+      "imageheight": 16,
+      "imagewidth": 20
+    },
+    {
+      "id": 122,
+      "image": "../../../../../public/assets/cozy/props/grass_tuft.png",
+      "imageheight": 10,
+      "imagewidth": 12
+    },
+    {
+      "id": 123,
+      "image": "../../../../../public/assets/cozy/props/greenhouse.png",
+      "imageheight": 58,
+      "imagewidth": 72
+    },
+    {
+      "id": 124,
+      "image": "../../../../../public/assets/cozy/props/hay_bale.png",
+      "imageheight": 18,
+      "imagewidth": 22
+    },
+    {
+      "id": 125,
+      "image": "../../../../../public/assets/cozy/props/hay_roll.png",
+      "imageheight": 22,
+      "imagewidth": 22
+    },
+    {
+      "id": 126,
+      "image": "../../../../../public/assets/cozy/props/hedge.png",
+      "imageheight": 24,
+      "imagewidth": 32
+    },
+    {
+      "id": 127,
+      "image": "../../../../../public/assets/cozy/props/house_blue.png",
+      "imageheight": 82,
+      "imagewidth": 80
+    },
+    {
+      "id": 128,
+      "image": "../../../../../public/assets/cozy/props/house_brown.png",
+      "imageheight": 82,
+      "imagewidth": 80
+    },
+    {
+      "id": 129,
+      "image": "../../../../../public/assets/cozy/props/house_green.png",
+      "imageheight": 82,
+      "imagewidth": 80
+    },
+    {
+      "id": 130,
+      "image": "../../../../../public/assets/cozy/props/house_red.png",
+      "imageheight": 82,
+      "imagewidth": 80
+    },
+    {
+      "id": 131,
+      "image": "../../../../../public/assets/cozy/props/icon_apple.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 132,
+      "image": "../../../../../public/assets/cozy/props/icon_cabbage.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 133,
+      "image": "../../../../../public/assets/cozy/props/icon_carrot.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 134,
+      "image": "../../../../../public/assets/cozy/props/icon_cherry.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 135,
+      "image": "../../../../../public/assets/cozy/props/icon_corn.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 136,
+      "image": "../../../../../public/assets/cozy/props/icon_egg.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 137,
+      "image": "../../../../../public/assets/cozy/props/icon_egg_brown.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 138,
+      "image": "../../../../../public/assets/cozy/props/icon_eggplant.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 139,
+      "image": "../../../../../public/assets/cozy/props/icon_fish.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 140,
+      "image": "../../../../../public/assets/cozy/props/icon_honey.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 141,
+      "image": "../../../../../public/assets/cozy/props/icon_lettuce.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 142,
+      "image": "../../../../../public/assets/cozy/props/icon_milk.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 143,
+      "image": "../../../../../public/assets/cozy/props/icon_mushroom.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 144,
+      "image": "../../../../../public/assets/cozy/props/icon_orange.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 145,
+      "image": "../../../../../public/assets/cozy/props/icon_pear.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 146,
+      "image": "../../../../../public/assets/cozy/props/icon_potato.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 147,
+      "image": "../../../../../public/assets/cozy/props/icon_pumpkin.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 148,
+      "image": "../../../../../public/assets/cozy/props/icon_seeds.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 149,
+      "image": "../../../../../public/assets/cozy/props/icon_strawberry.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 150,
+      "image": "../../../../../public/assets/cozy/props/icon_sunflower_seeds.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 151,
+      "image": "../../../../../public/assets/cozy/props/icon_tomato.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 152,
+      "image": "../../../../../public/assets/cozy/props/icon_wheat.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 153,
+      "image": "../../../../../public/assets/cozy/props/icon_wool.png",
+      "imageheight": 16,
+      "imagewidth": 16
+    },
+    {
+      "id": 154,
+      "image": "../../../../../public/assets/cozy/props/lamp_post.png",
+      "imageheight": 38,
+      "imagewidth": 14
+    },
+    {
+      "id": 155,
+      "image": "../../../../../public/assets/cozy/props/lily_flower.png",
+      "imageheight": 12,
+      "imagewidth": 14
+    },
+    {
+      "id": 156,
+      "image": "../../../../../public/assets/cozy/props/lily_pad.png",
+      "imageheight": 10,
+      "imagewidth": 14
+    },
+    {
+      "id": 157,
+      "image": "../../../../../public/assets/cozy/props/log.png",
+      "imageheight": 14,
+      "imagewidth": 30
+    },
+    {
+      "id": 158,
+      "image": "../../../../../public/assets/cozy/props/mailbox.png",
+      "imageheight": 22,
+      "imagewidth": 14
+    },
+    {
+      "id": 159,
+      "image": "../../../../../public/assets/cozy/props/market_stall.png",
+      "imageheight": 44,
+      "imagewidth": 48
+    },
+    {
+      "id": 160,
+      "image": "../../../../../public/assets/cozy/props/milk_can.png",
+      "imageheight": 18,
+      "imagewidth": 12
+    },
+    {
+      "id": 161,
+      "image": "../../../../../public/assets/cozy/props/mushrooms.png",
+      "imageheight": 12,
+      "imagewidth": 16
+    },
+    {
+      "id": 162,
+      "image": "../../../../../public/assets/cozy/props/pebbles.png",
+      "imageheight": 10,
+      "imagewidth": 16
+    },
+    {
+      "id": 163,
+      "image": "../../../../../public/assets/cozy/props/pumpkin.png",
+      "imageheight": 14,
+      "imagewidth": 16
+    },
+    {
+      "id": 164,
+      "image": "../../../../../public/assets/cozy/props/pumpkin_pile.png",
+      "imageheight": 20,
+      "imagewidth": 28
+    },
+    {
+      "id": 165,
+      "image": "../../../../../public/assets/cozy/props/reeds.png",
+      "imageheight": 24,
+      "imagewidth": 18
+    },
+    {
+      "id": 166,
+      "image": "../../../../../public/assets/cozy/props/rock.png",
+      "imageheight": 18,
+      "imagewidth": 22
+    },
+    {
+      "id": 167,
+      "image": "../../../../../public/assets/cozy/props/rock_mossy.png",
+      "imageheight": 18,
+      "imagewidth": 22
+    },
+    {
+      "id": 168,
+      "image": "../../../../../public/assets/cozy/props/rock_small.png",
+      "imageheight": 12,
+      "imagewidth": 14
+    },
+    {
+      "id": 169,
+      "image": "../../../../../public/assets/cozy/props/sack_grain.png",
+      "imageheight": 16,
+      "imagewidth": 14
+    },
+    {
+      "id": 170,
+      "image": "../../../../../public/assets/cozy/props/sacks.png",
+      "imageheight": 18,
+      "imagewidth": 26
+    },
+    {
+      "id": 171,
+      "image": "../../../../../public/assets/cozy/props/scarecrow.png",
+      "imageheight": 34,
+      "imagewidth": 24
+    },
+    {
+      "id": 172,
+      "image": "../../../../../public/assets/cozy/props/shed.png",
+      "imageheight": 48,
+      "imagewidth": 46
+    },
+    {
+      "id": 173,
+      "image": "../../../../../public/assets/cozy/props/shipping_bin.png",
+      "imageheight": 22,
+      "imagewidth": 30
+    },
+    {
+      "id": 174,
+      "image": "../../../../../public/assets/cozy/props/sign.png",
+      "imageheight": 18,
+      "imagewidth": 18
+    },
+    {
+      "id": 175,
+      "image": "../../../../../public/assets/cozy/props/sign_arrow.png",
+      "imageheight": 18,
+      "imagewidth": 20
+    },
+    {
+      "id": 176,
+      "image": "../../../../../public/assets/cozy/props/silo.png",
+      "imageheight": 72,
+      "imagewidth": 30
+    },
+    {
+      "id": 177,
+      "image": "../../../../../public/assets/cozy/props/stepping_stone.png",
+      "imageheight": 12,
+      "imagewidth": 16
+    },
+    {
+      "id": 178,
+      "image": "../../../../../public/assets/cozy/props/stump.png",
+      "imageheight": 16,
+      "imagewidth": 20
+    },
+    {
+      "id": 179,
+      "image": "../../../../../public/assets/cozy/props/sunflower.png",
+      "imageheight": 30,
+      "imagewidth": 16
+    },
+    {
+      "id": 180,
+      "image": "../../../../../public/assets/cozy/props/tool_rack.png",
+      "imageheight": 26,
+      "imagewidth": 30
+    },
+    {
+      "id": 181,
+      "image": "../../../../../public/assets/cozy/props/tree_apple.png",
+      "imageheight": 58,
+      "imagewidth": 48
+    },
+    {
+      "id": 182,
+      "image": "../../../../../public/assets/cozy/props/tree_autumn.png",
+      "imageheight": 58,
+      "imagewidth": 48
+    },
+    {
+      "id": 183,
+      "image": "../../../../../public/assets/cozy/props/tree_birch.png",
+      "imageheight": 62,
+      "imagewidth": 40
+    },
+    {
+      "id": 184,
+      "image": "../../../../../public/assets/cozy/props/tree_blossom.png",
+      "imageheight": 58,
+      "imagewidth": 48
+    },
+    {
+      "id": 185,
+      "image": "../../../../../public/assets/cozy/props/tree_dead.png",
+      "imageheight": 56,
+      "imagewidth": 40
+    },
+    {
+      "id": 186,
+      "image": "../../../../../public/assets/cozy/props/tree_oak.png",
+      "imageheight": 58,
+      "imagewidth": 48
+    },
+    {
+      "id": 187,
+      "image": "../../../../../public/assets/cozy/props/tree_oak_b.png",
+      "imageheight": 58,
+      "imagewidth": 48
+    },
+    {
+      "id": 188,
+      "image": "../../../../../public/assets/cozy/props/tree_orange.png",
+      "imageheight": 58,
+      "imagewidth": 48
+    },
+    {
+      "id": 189,
+      "image": "../../../../../public/assets/cozy/props/tree_pear.png",
+      "imageheight": 58,
+      "imagewidth": 48
+    },
+    {
+      "id": 190,
+      "image": "../../../../../public/assets/cozy/props/tree_pine.png",
+      "imageheight": 60,
+      "imagewidth": 32
+    },
+    {
+      "id": 191,
+      "image": "../../../../../public/assets/cozy/props/tree_pine_small.png",
+      "imageheight": 40,
+      "imagewidth": 24
+    },
+    {
+      "id": 192,
+      "image": "../../../../../public/assets/cozy/props/tree_small.png",
+      "imageheight": 40,
+      "imagewidth": 32
+    },
+    {
+      "id": 193,
+      "image": "../../../../../public/assets/cozy/props/tree_small_fruit.png",
+      "imageheight": 40,
+      "imagewidth": 32
+    },
+    {
+      "id": 194,
+      "image": "../../../../../public/assets/cozy/props/trough.png",
+      "imageheight": 14,
+      "imagewidth": 30
+    },
+    {
+      "id": 195,
+      "image": "../../../../../public/assets/cozy/props/watering_can.png",
+      "imageheight": 14,
+      "imagewidth": 18
+    },
+    {
+      "id": 196,
+      "image": "../../../../../public/assets/cozy/props/watermill.png",
+      "imageheight": 84,
+      "imagewidth": 72
+    },
+    {
+      "id": 197,
+      "image": "../../../../../public/assets/cozy/props/well.png",
+      "imageheight": 40,
+      "imagewidth": 30
+    },
+    {
+      "id": 198,
+      "image": "../../../../../public/assets/cozy/props/wheelbarrow.png",
+      "imageheight": 18,
+      "imagewidth": 28
+    }
+  ],
+  "tilewidth": 96,
+  "type": "tileset",
+  "version": "1.10"
+}
