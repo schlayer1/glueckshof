@@ -12,7 +12,7 @@ export interface OtaManifest {
   publishedAt?: string;
 }
 
-export type OtaPhase = 'idle' | 'checking' | 'downloading' | 'ready' | 'up_to_date' | 'offline' | 'web';
+export type OtaPhase = 'idle' | 'checking' | 'downloading' | 'ready' | 'up_to_date' | 'offline' | 'error' | 'web';
 
 export interface OtaStatus {
   phase: OtaPhase;
@@ -20,6 +20,7 @@ export interface OtaStatus {
   availableVersion: string | null;
   notes: string | null;
   readyBundleId: string | null;
+  error?: string | null;
 }
 
 type OtaListener = (status: OtaStatus) => void;
@@ -53,6 +54,7 @@ let status: OtaStatus = {
   availableVersion: null,
   notes: null,
   readyBundleId: null,
+  error: null,
 };
 
 let initialized = false;
@@ -107,7 +109,7 @@ export async function initOtaUpdater(): Promise<void> {
   try {
     const cur = await CapacitorUpdater.current();
     const activeVer =
-      cur?.bundle?.version && cur.bundle.version !== 'builtin'
+      cur?.bundle?.id && cur.bundle.id !== 'builtin' && cur.bundle.version
         ? cur.bundle.version
         : getBuiltinAppVersion();
     setStatus({ currentVersion: activeVer });
@@ -152,7 +154,7 @@ export async function checkForOtaUpdate(): Promise<OtaStatus> {
 
   checkInFlight = (async () => {
     const native = isNativeApp();
-    setStatus({ phase: 'checking' });
+    setStatus({ phase: 'checking', error: null });
     const manifest = await fetchOtaManifest();
     if (!manifest) {
       return setStatus({ phase: native ? 'offline' : 'web' });
@@ -184,7 +186,7 @@ export async function checkForOtaUpdate(): Promise<OtaStatus> {
 
       const listRes = await CapacitorUpdater.list();
       const existing = listRes.bundles.find(
-        (b: BundleInfo) => b.version === manifest.version && b.status !== 'error',
+        (b: BundleInfo) => b.version === manifest.version && b.status === 'success',
       );
       const bundle =
         existing ??
@@ -199,9 +201,11 @@ export async function checkForOtaUpdate(): Promise<OtaStatus> {
         availableVersion: manifest.version,
         notes: manifest.notes ?? null,
         readyBundleId: bundle.id,
+        error: null,
       });
-    } catch {
-      return setStatus({ phase: 'offline' });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      return setStatus({ phase: 'error', error: msg });
     }
   })().finally(() => {
     checkInFlight = null;

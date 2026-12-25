@@ -7,6 +7,15 @@ def junitVersion = rootProject.ext.junitVersion
 def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
+def pkgFile = file("../../package.json")
+def appVersionName = "1.0.1"
+if (pkgFile.exists()) {
+    def pkgJson = new groovy.json.JsonSlurper().parseText(pkgFile.getText("UTF-8"))
+    if (pkgJson?.version) {
+        appVersionName = pkgJson.version.toString().replaceFirst(/^v/, "")
+    }
+}
+
 android {
     namespace = "de.glueckshof.levi"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -14,7 +23,7 @@ android {
         applicationId "de.glueckshof.levi"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 1
-        versionName "1.0"
+        versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

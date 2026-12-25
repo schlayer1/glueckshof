@@ -249,6 +249,9 @@ export class SaveLoadOverlay {
       } else if (next.availableVersion && next.phase === 'up_to_date') {
         audioManager.playSfx('notification');
         this.statusNote = `✨ Version v${next.availableVersion} ist auf GitHub verfügbar (im Tablet-Modus per OTA installierbar).`;
+      } else if (next.phase === 'error') {
+        audioManager.playSfx('ui_error');
+        this.statusNote = `⚠️ Update fehlgeschlagen${next.error ? `: ${next.error}` : '!'}`;
       } else if (next.phase === 'offline') {
         audioManager.playSfx('ui_error');
         this.statusNote = '📡 Kein WLAN/Internet oder noch kein Release online – lokal alles spielbereit!';
